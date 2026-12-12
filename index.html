@@ -421,36 +421,85 @@
     font-family: 'Orbitron', 'Tektur', system-ui, sans-serif;
     font-size: 34px;
     font-weight: 900;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.11em;
     line-height: 1.05;
-    margin: 6px 0 12px;
+    margin: 6px 0 14px;
     position: relative;
     user-select: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .brand-wordmark .wm-leve {
-    color: #f8fafc;
-    text-shadow: 0 2px 18px rgba(248, 250, 252, 0.24);
+  .brand-wordmark .wm-ch {
+    display: inline-block;
+    transition: transform .25s cubic-bezier(.22,1,.36,1), filter .25s ease;
   }
-  .brand-wordmark .wm-xp {
-    background: linear-gradient(120deg, #22e1ff 0%, #8b5cf6 52%, #e81cff 100%);
+  .brand-wordmark .wm-leve .wm-ch {
+    background: linear-gradient(110deg, #e2e8f0 0%, #ffffff 42%, #94e8ff 50%, #ffffff 58%, #e2e8f0 100%);
+    background-size: 260% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 14px rgba(34, 225, 255, 0.55)) drop-shadow(0 0 8px rgba(232, 28, 255, 0.38));
-    margin-left: 1px;
+    animation: wmSheen 4.8s ease-in-out infinite;
+    filter: drop-shadow(0 2px 14px rgba(248, 250, 252, 0.22));
+  }
+  .brand-wordmark .wm-xp .wm-ch {
+    background: linear-gradient(120deg, #22e1ff 0%, #8b5cf6 35%, #e81cff 68%, #22e1ff 100%);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: wmNeonFlow 3.4s linear infinite;
+    filter: drop-shadow(0 0 14px rgba(34, 225, 255, 0.58)) drop-shadow(0 0 8px rgba(232, 28, 255, 0.42));
+  }
+  .brand-wordmark .wm-l-soft {
+    opacity: 0.88;
+    transition: max-width .35s cubic-bezier(.22,1,.36,1), opacity .3s ease, transform .3s ease;
+    max-width: 24px;
+    overflow: hidden;
+    vertical-align: baseline;
+  }
+  .brand-wordmark.compact .wm-l-soft {
+    max-width: 0;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.6);
+  }
+  .brand-wordmark.wave .wm-ch {
+    animation: wmWave .55s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: calc(var(--i) * 45ms);
   }
   .brand-wordmark::after {
     content: '';
     position: absolute;
-    left: 10%;
-    right: 10%;
+    left: 8%;
+    right: 8%;
     bottom: -6px;
     height: 2px;
     border-radius: 99px;
-    background: linear-gradient(90deg, transparent 0%, rgba(248,250,252,0.32) 28%, #22e1ff 62%, #e81cff 88%, transparent 100%);
-    opacity: 0.8;
+    background: linear-gradient(90deg, transparent 0%, rgba(248,250,252,0.35) 25%, #22e1ff 55%, #e81cff 82%, transparent 100%);
+    background-size: 220% 100%;
+    animation: wmLineGlow 3.6s ease-in-out infinite;
+    opacity: 0.85;
   }
-
+  @keyframes wmSheen {
+    0%, 62% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+  @keyframes wmNeonFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 260% 50%; }
+  }
+  @keyframes wmLineGlow {
+    0%, 100% { background-position: 0% 50%; opacity: .55; transform: scaleX(.92); }
+    50% { background-position: 100% 50%; opacity: 1; transform: scaleX(1.04); }
+  }
+  @keyframes wmWave {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-7px) scale(1.12); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-wordmark .wm-ch, .brand-wordmark::after { animation: none !important; }
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -484,7 +533,7 @@
 <polygon points="0,-18 16,-9 0,0 -16,-9" fill="url(#lxG)" fill-opacity=".25"/>
 </g></svg></div>
     </div>
-    <h1 class="brand-wordmark" aria-label="LEVEXp"><span class="wm-leve">LEVEl</span><span class="wm-xp">Xp</span></h1>
+    <h1 class="brand-wordmark" id="brandWordmark" role="button" tabindex="0" aria-label="LEVElXp"><span class="wm-leve"><span class="wm-ch" style="--i:0">L</span><span class="wm-ch" style="--i:1">E</span><span class="wm-ch" style="--i:2">V</span><span class="wm-ch" style="--i:3">E</span><span class="wm-ch wm-l-soft" style="--i:4">l</span></span><span class="wm-xp"><span class="wm-ch" style="--i:5">X</span><span class="wm-ch" style="--i:6">p</span></span></h1>
     <p class="tagline">ה-RPG שבו החיים האמיתיים הם המשחק.<br>כל משימה אמיתית — עוד רמה.</p>
     <span class="badge-dev">🚧 בשלבי פיתוח</span>
   </header>
@@ -1073,6 +1122,20 @@
     });
     el('simReset').addEventListener('click', function () { hap('light'); reset(); toast('ההדגמה אופסה — אפשר להתחיל מחדש'); });
     reset();
+  })();
+
+  // Interactive wordmark wave + LEVElXp <-> LEVEXp tap morph
+  (function initWordmark() {
+    const wm = document.getElementById('brandWordmark');
+    if (!wm) return;
+    wm.addEventListener('click', () => {
+      wm.classList.remove('wave');
+      void wm.offsetWidth;
+      wm.classList.add('wave');
+      wm.classList.toggle('compact');
+      try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light'); } catch (_) {}
+      setTimeout(() => wm.classList.remove('wave'), 750);
+    });
   })();
 </script>
 </body>
