@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 300 300" overflow="visible" role="img" aria-label="LEVEXp — Level + XP">
+<!-- LEVEXp unified mark: the L of Level flows (base → X diagonal → top bar) into the P of XP; level-cube nestled in the L -->
+<defs>
+<linearGradient id="uxG" gradientUnits="userSpaceOnUse" x1="-110" y1="40" x2="120" y2="-40"><stop offset="0" stop-color="#e81cff"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#22e1ff"/></linearGradient>
+<linearGradient id="uxW" gradientUnits="userSpaceOnUse" x1="30" x2="110"><stop offset="0" stop-color="#e81cff"/><stop offset="1" stop-color="#22e1ff"/></linearGradient>
+<radialGradient id="uxHalo"><stop offset=".3" stop-color="#9f7bff" stop-opacity=".6"/><stop offset="1" stop-color="#22e1ff" stop-opacity="0"/></radialGradient>
+<clipPath id="uxClip"><rect x="-90" y="-85.5" width="160" height="171"/></clipPath>
+</defs><g id="uxSpin"><g transform="translate(-10,0)">
+<g fill="none" stroke-linejoin="miter" stroke-miterlimit="3" stroke-linecap="square">
+<g id="uxBack" clip-path="url(#uxClip)" stroke-linecap="butt"><path d="M-48.7,-95 L32.7,95" stroke="#0b1450" stroke-width="31"/><path d="M-48.7,-95 L32.7,95" stroke="url(#uxG)" stroke-width="20"/><path d="M-48.7,-95 L32.7,95" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" transform="translate(-3,-3)"/></g>
+<g id="uxFlow"><path d="M58,-70 L58,70" stroke="#0b1450" stroke-width="31"/><path d="M-92,-70 L-92,70 L-38,70 L22,-70 L80,-70 A32,32 0 0 1 80,-6 L58,-6" stroke="#0b1450" stroke-width="31"/><path d="M58,-70 L58,70" stroke="url(#uxG)" stroke-width="20"/><path d="M-92,-70 L-92,70 L-38,70 L22,-70 L80,-70 A32,32 0 0 1 80,-6 L58,-6" stroke="url(#uxG)" stroke-width="20"/><path d="M58,-52 L58,70" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" transform="translate(-3,-3)"/><path d="M-92,-70 L-92,70 L-38,70 L22,-70 L80,-70 A32,32 0 0 1 80,-6 L58,-6" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" transform="translate(-3,-3)"/></g>
+</g>
+<circle class="ux-halo" cx="-62" cy="36" r="30" fill="url(#uxHalo)"/>
+<g transform="translate(-62,36)"><g class="ux-cube" id="uxCube" stroke="#0b1450" stroke-width="2" stroke-linejoin="round">
+<polygon points="0,-20 17.3,-10 0,0 -17.3,-10" fill="#7ff3ff"/>
+<polygon points="-17.3,-10 0,0 0,20 -17.3,10" fill="#a03cff"/>
+<polygon points="0,0 17.3,-10 17.3,10 0,20" fill="#1f7bff"/>
+</g></g></g></g></svg>
