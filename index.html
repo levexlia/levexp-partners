@@ -699,29 +699,30 @@
 
   /* === Catchable Neon Shooting Star (+25 XP) === */
   .xp-comet {
-    position: fixed;
-    z-index: 45;
-    top: 18%;
-    left: -90px;
+    position: fixed !important;
+    z-index: 9999 !important;
+    direction: ltr;
+    top: 22%;
+    left: -130px;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 6px 12px;
+    gap: 6px;
+    padding: 8px 14px;
     border-radius: 999px;
-    background: linear-gradient(120deg, rgba(34,225,255,0.28), rgba(232,28,255,0.34));
-    border: 1px solid rgba(34,225,255,0.85);
-    box-shadow: 0 0 22px rgba(34,225,255,0.65), -18px 0 24px rgba(232,28,255,0.45);
+    background: linear-gradient(120deg, rgba(34,225,255,0.36), rgba(232,28,255,0.42));
+    border: 1.5px solid rgba(34,225,255,0.95);
+    box-shadow: 0 0 26px rgba(34,225,255,0.8), -22px 0 28px rgba(232,28,255,0.55);
     color: #fff;
     font-family: 'Orbitron', system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 900;
     letter-spacing: 0.06em;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    animation: cometFly 6.5s linear forwards;
+    animation: cometFly 8.5s linear forwards;
   }
   .xp-comet::before {
     content: '';
@@ -735,10 +736,10 @@
     pointer-events: none;
   }
   @keyframes cometFly {
-    0% { transform: translate(0, 0) rotate(-6deg) scale(0.9); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translate(calc(100vw + 210px), 95px) rotate(-6deg) scale(1); opacity: 0; }
+    0% { left: -130px; transform: translateY(0) rotate(-5deg); opacity: 0; }
+    8% { opacity: 1; }
+    92% { opacity: 1; }
+    100% { left: calc(100vw + 40px); transform: translateY(70px) rotate(-5deg); opacity: 0; }
   }
   .comet-pop {
     position: fixed;
@@ -757,6 +758,62 @@
     100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
   }
 
+
+  .realm-btn {
+    position: fixed;
+    top: 12px;
+    left: 58px;
+    z-index: 40;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 28, 255, 0.36);
+    background: rgba(11, 16, 40, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    transition: transform .18s ease, border-color .25s ease, box-shadow .25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .realm-btn:active { transform: scale(0.88) rotate(45deg); }
+  .energy-pill {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 40;
+    direction: ltr;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(11, 16, 40, 0.74);
+    border: 1px solid rgba(34, 225, 255, 0.38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #5eead4;
+    font-family: 'Orbitron', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease;
+    pointer-events: none;
+  }
+  .energy-pill.bump {
+    transform: scale(1.18);
+    box-shadow: 0 0 22px rgba(34, 225, 255, 0.75);
+  }
+  body.realm-gold {
+    filter: hue-rotate(-145deg) saturate(1.15);
+  }
+  body.realm-emerald {
+    filter: hue-rotate(-72deg) saturate(1.12);
+  }
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -765,6 +822,8 @@
 <body>
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
 <button class="sfx-btn" id="sfxBtn" type="button" aria-label="Sound" title="סאונד משחק">🔇</button>
+<button class="realm-btn" id="realmBtn" type="button" aria-label="Atmosphere" title="החלף אווירה">🌌</button>
+<div class="energy-pill" id="energyPill">⚡ 0 XP</div>
 <div class="overdrive-banner" id="overdriveBanner">⚡ OVERDRIVE · +50 XP</div>
 <div class="wrap">
   <header class="hero" id="heroHeader">
@@ -1726,12 +1785,90 @@
         try { window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred('success'); } catch (_) {}
       });
       document.body.appendChild(comet);
-      setTimeout(() => { if (!caught) comet.remove(); }, 6700);
+      setTimeout(() => { if (!caught) comet.remove(); }, 8800);
     }
 
     // First comet flies across 3.5 seconds after opening so Lia sees it right away, then every 14s!
-    setTimeout(spawnComet, 3500);
+    setTimeout(spawnComet, 2000);
     setInterval(spawnComet, 14000);
+  })();
+
+  // Realm Atmosphere Switcher + Live Energy XP Counter & 100-XP Screen Fireworks
+  (function initMagicRealmAndXP() {
+    const realmBtn = document.getElementById('realmBtn');
+    const pill = document.getElementById('energyPill');
+    const realms = [
+      { cls: '', icon: '🌌' },
+      { cls: 'realm-gold', icon: '🌅' },
+      { cls: 'realm-emerald', icon: '🌿' }
+    ];
+    let rIdx = 0;
+
+    if (realmBtn) {
+      realmBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (realms[rIdx].cls) document.body.classList.remove(realms[rIdx].cls);
+        rIdx = (rIdx + 1) % realms.length;
+        if (realms[rIdx].cls) document.body.classList.add(realms[rIdx].cls);
+        realmBtn.textContent = realms[rIdx].icon;
+        window.dispatchEvent(new PointerEvent('pointerdown', {
+          clientX: window.innerWidth / 2, clientY: window.innerHeight / 3, bubbles: true
+        }));
+        try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('medium'); } catch (_) {}
+      });
+    }
+
+    let liveXP = 0;
+    let nextFirework = 100;
+
+    function fireSalute() {
+      const colors = ['#22e1ff', '#e81cff', '#a855f7', '#5eead4', '#fde047'];
+      for (let b = 0; b < 3; b++) {
+        setTimeout(() => {
+          const cx = window.innerWidth * (0.25 + Math.random() * 0.5);
+          const cy = window.innerHeight * (0.18 + Math.random() * 0.35);
+          for (let i = 0; i < 18; i++) {
+            const sp = document.createElement('span');
+            const ang = (Math.PI * 2 * i) / 18;
+            const dist = 42 + Math.random() * 64;
+            const col = colors[(i + b) % colors.length];
+            sp.style.cssText =
+              `position:fixed;left:${cx}px;top:${cy}px;width:6px;height:6px;border-radius:50%;` +
+              `background:${col};box-shadow:0 0 12px ${col};pointer-events:none;z-index:9998;` +
+              `transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .8s ease;opacity:1;`;
+            document.body.appendChild(sp);
+            requestAnimationFrame(() => {
+              sp.style.transform = `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px) scale(0)`;
+              sp.style.opacity = '0';
+            });
+            setTimeout(() => sp.remove(), 850);
+          }
+        }, b * 240);
+      }
+      try { window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred('success'); } catch (_) {}
+    }
+
+    function addLiveXP(amount) {
+      liveXP += amount;
+      if (pill) {
+        pill.textContent = `⚡ ${liveXP} XP`;
+        pill.classList.remove('bump');
+        void pill.offsetWidth;
+        pill.classList.add('bump');
+        setTimeout(() => pill.classList.remove('bump'), 240);
+      }
+      if (liveXP >= nextFirework) {
+        nextFirework += 100;
+        fireSalute();
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest) return;
+      if (e.target.closest('#logoStage')) addLiveXP(5);
+      else if (e.target.closest('#brandWordmark')) addLiveXP(3);
+      else if (e.target.closest('.xp-comet')) addLiveXP(25);
+    }, { capture: true, passive: true });
   })();
 </script>
 </body>
