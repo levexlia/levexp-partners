@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#04060f">
+<link rel="icon" type="image/png" href="./logo.png" />
 <title>LEVEXp · שותפים ושיתופי פעולה</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -65,7 +66,7 @@
   }
   /* Hero */
   .hero { text-align: center; padding: 8px 4px 18px; }
-  .logo { width: 72px; height: 72px; filter: drop-shadow(0 0 14px rgba(34,225,255,.45)); }
+  .logo { width: 88px; height: 88px; object-fit: contain; filter: drop-shadow(0 0 16px rgba(34,225,255,.45)); }
   .brand {
     margin: 6px 0 2px;
     font-size: 34px; font-weight: 800; letter-spacing: .5px;
@@ -217,22 +218,7 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-      <defs>
-        <linearGradient id="lxStroke" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#A855F7"/><stop offset="0.55" stop-color="#7C3AED"/><stop offset="1" stop-color="#22D3EE"/>
-        </linearGradient>
-        <linearGradient id="lxNode" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#E9D5FF"/><stop offset="1" stop-color="#7C3AED"/>
-        </linearGradient>
-      </defs>
-      <path d="M32 6 L52 17 V39 L32 50 L12 39 V17 Z" fill="none" stroke="url(#lxStroke)" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M20 28 L32 22 L44 28 L44 36 L32 42 L20 36 Z" fill="none" stroke="url(#lxStroke)" stroke-width="3.5" stroke-linejoin="round"/>
-      <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#22D3EE" transform="rotate(45 32 32)"/>
-      <circle cx="32" cy="10" r="4.2" fill="url(#lxNode)"/>
-      <circle cx="14" cy="44" r="4.2" fill="#C084FC"/>
-      <circle cx="50" cy="44" r="4.2" fill="#22D3EE"/>
-    </svg>
+    <img class="logo" src="./logo.png" alt="LEVEXp" />
     <h1 class="brand">LEVEX<span>p</span></h1>
     <p class="tagline">משחק RPG שמחובר לחיים האמיתיים · שותפים ושיתופי פעולה</p>
     <span class="badge-dev">🚧 בשלבי פיתוח</span>
