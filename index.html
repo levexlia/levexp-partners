@@ -897,6 +897,51 @@
   .rm.active .rm-dot::after { border-radius: 50%; inset: -2px; }
   @keyframes corePulse { 0%,100% { opacity: .8; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
   @media (prefers-reduced-motion: reduce) { .rm.active .rm-dot .lx-ico { animation: none; } }
+
+  /* === visual preview showcase === */
+  .vp-card { padding: 14px; border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(11,18,54,.94), rgba(4,6,15,.94)) padding-box, linear-gradient(120deg, rgba(34,225,255,.75), rgba(232,28,255,.6) 55%, rgba(251,191,36,.7)) border-box; }
+  .vp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 12px; }
+  .vp-head h2 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+  .vp-head .vp-hint { font-size: 12px; color: var(--lx-text-muted); white-space: nowrap; }
+  .vp-stage { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; padding: 0; border: 0; cursor: zoom-in; background: #050818; box-shadow: 0 0 0 1px rgba(127,243,255,.18), 0 14px 40px rgba(34,225,255,.16), 0 6px 30px rgba(232,28,255,.12); -webkit-tap-highlight-color: transparent; }
+  .vp-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.035); transition: opacity .7s ease, transform 1.2s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+  .vp-layer.on { opacity: 1; transform: none; }
+  .vp-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(3,4,12,0) 45%, rgba(3,4,12,.82) 100%); }
+  .vp-badge { position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: #e6f0ff; padding: 5px 10px; border-radius: 99px; background: rgba(8,12,36,.45); border: 1px solid rgba(127,243,255,.35); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); }
+  .vp-live { position: absolute; top: 10px; left: 10px; z-index: 2; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #e6f0ff; padding: 5px 9px; border-radius: 99px; background: rgba(8,12,36,.45); border: 1px solid rgba(232,28,255,.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: opacity .4s ease; }
+  .vp-live i { width: 7px; height: 7px; border-radius: 50%; background: #e81cff; box-shadow: 0 0 8px #e81cff; animation: vpPulse 1.6s ease-in-out infinite; }
+  .vp-live.off { opacity: 0; }
+  @keyframes vpPulse { 50% { opacity: .35; transform: scale(.8); } }
+  .vp-cap { position: absolute; right: 14px; left: 52px; bottom: 11px; z-index: 2; text-align: right; pointer-events: none; }
+  .vp-cap b { display: block; font-size: 16px; line-height: 1.3; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+  .vp-cap span { display: block; font-size: 12.5px; line-height: 1.4; color: #cfe0ff; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+  .vp-cap.swap { animation: vpCap .5s ease; }
+  @keyframes vpCap { from { opacity: 0; transform: translateY(6px); } }
+  .vp-zoom { position: absolute; bottom: 12px; left: 12px; z-index: 3; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(8,12,36,.5); border: 1px solid rgba(127,243,255,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .vp-zoom svg { width: 15px; height: 15px; fill: none; stroke: #7ff3ff; stroke-width: 2; stroke-linecap: round; }
+  .vp-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .vp-th { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 5px; padding: 0 0 6px; border-radius: 12px; overflow: hidden; cursor: pointer; font: inherit; color: var(--lx-text-2); background: rgba(10,16,48,.7); border: 1px solid #1b2660; transition: border-color .25s ease, box-shadow .25s ease, color .25s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+  .vp-th:active { transform: scale(.96); }
+  .vp-th img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: saturate(.75) brightness(.8); transition: filter .3s ease; }
+  .vp-th span { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; line-height: 1.2; padding: 0 3px; text-align: center; min-height: 2.4em; }
+  .vp-th .lx-ico { width: 13px; height: 13px; flex: 0 0 13px; color: var(--lx-cyan); }
+  .vp-th[aria-selected="true"] { color: #fff; border-color: rgba(34,225,255,.85); box-shadow: 0 0 0 1px rgba(34,225,255,.4), 0 0 16px rgba(34,225,255,.3); }
+  .vp-th[aria-selected="true"] img { filter: none; }
+  .vp-th .vp-play { position: absolute; top: 5px; left: 5px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: rgba(4,6,15,.6); border: 1px solid rgba(232,28,255,.6); }
+  .vp-th .vp-play::before { content: ""; border-style: solid; border-width: 4px 0 4px 6px; border-color: transparent transparent transparent #fff; margin-left: 2px; }
+  .vp-note { margin: 10px 2px 0; font-size: 11.5px; color: var(--lx-text-muted); }
+  .vp-lb { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: calc(20px + var(--safe-top)) 14px calc(20px + var(--safe-bottom)); background: rgba(3,4,12,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+  .vp-lb.open { opacity: 1; visibility: visible; }
+  .vp-lb-media { width: 100%; max-width: 1100px; max-height: 72vh; display: flex; justify-content: center; }
+  .vp-lb-media img, .vp-lb-media video { max-width: 100%; max-height: 72vh; border-radius: 14px; box-shadow: 0 0 0 1px rgba(127,243,255,.25), 0 20px 60px rgba(34,225,255,.2); transform: scale(.96); transition: transform .35s cubic-bezier(.22,1,.36,1); }
+  .vp-lb.open .vp-lb-media img, .vp-lb.open .vp-lb-media video { transform: none; }
+  .vp-lb-cap { max-width: 560px; text-align: center; direction: rtl; }
+  .vp-lb-cap b { display: block; font-size: 18px; color: #fff; }
+  .vp-lb-cap span { display: block; font-size: 14px; color: var(--lx-text-2); margin-top: 3px; }
+  .vp-lb-cap small { display: inline-block; margin-top: 8px; font-size: 11.5px; color: var(--lx-text-muted); padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(127,243,255,.25); }
+  .vp-lb-x { position: absolute; top: calc(14px + var(--safe-top)); right: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(10,16,48,.8); border: 1px solid rgba(127,243,255,.4); }
+  .vp-lb-x svg { width: 18px; height: 18px; fill: none; stroke: #7ff3ff; stroke-width: 2.2; stroke-linecap: round; }
+  @media (prefers-reduced-motion: reduce) { .vp-layer, .vp-lb, .vp-lb-media img, .vp-lb-media video { transition: none; } .vp-live i { animation: none; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1005,6 +1050,35 @@
 
   <!-- ABOUT -->
   <section class="panel active" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+    <div class="card vp-card" id="visualPreview">
+      <div class="vp-head">
+        <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>הצצה לעולם המשחק</h2>
+        <span class="vp-hint">הקישו להגדלה</span>
+      </div>
+      <button type="button" class="vp-stage" id="vpStage" aria-label="פתיחה במסך מלא">
+        <video class="vp-layer on" id="vpVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/preview/scene-map.webp" aria-hidden="true"><source src="assets/preview/levexp-world-preview.mp4" type="video/mp4"></video>
+        <img class="vp-layer" data-vp="1" src="assets/preview/scene-map.webp" alt="מפת שכונה ישראלית מעוצבת כעולם משחק, עם כיפות אנרגיה זוהרות מעל ארבעה מקומות" decoding="async" onerror="this.onerror=null;this.src='assets/preview/scene-map.jpg'">
+        <img class="vp-layer" data-vp="2" src="assets/preview/scene-quest.webp" alt="שלושה בני נוער חוקרים יחד בפארק עירוני בשעת דמדומים" decoding="async" onerror="this.onerror=null;this.src='assets/preview/scene-quest.jpg'">
+        <img class="vp-layer" data-vp="3" src="assets/preview/scene-studio.webp" alt="סדנת יצירה לנוער עם סקיצות, כלי נגינה ותג קריסטל זוהר" decoding="async" onerror="this.onerror=null;this.src='assets/preview/scene-studio.jpg'">
+        <span class="vp-badge">קונספט ויזואלי · תצוגה מקדימה</span>
+        <span class="vp-live" id="vpLive"><i></i>אנימציה</span>
+        <span class="vp-cap" id="vpCap"><b>השכונה מתעוררת לחיים</b><span>כל מקום אמיתי בשכונה הופך לנקודה במפה.</span></span>
+        <span class="vp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
+      </button>
+      <div class="vp-strip" role="tablist" aria-label="בחירת תצוגה">
+        <button type="button" class="vp-th" role="tab" aria-selected="true" data-vp="0"><img src="assets/preview/scene-map-thumb.webp" alt="" decoding="async"><i class="vp-play" aria-hidden="true"></i><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>אנימציית המפה</span></button>
+        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="1"><img src="assets/preview/scene-map-thumb.webp" alt="" decoding="async"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</span></button>
+        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="2"><img src="assets/preview/scene-quest-thumb.webp" alt="" decoding="async"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>קווסטים בחוץ</span></button>
+        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="3"><img src="assets/preview/scene-studio-thumb.webp" alt="" decoding="async"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg>סדנת היצירה</span></button>
+      </div>
+      <p class="vp-note">הדמיות קונספט שמראות את הכיוון האמנותי והחוויה של <bdi>LEVEXp</bdi>, לא צילומי מסך מהמשחק.</p>
+    </div>
+    <div class="vp-lb" id="vpLb" role="dialog" aria-modal="true" aria-label="תצוגה מקדימה במסך מלא" aria-hidden="true">
+      <button type="button" class="vp-lb-x" id="vpLbX" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="vp-lb-media" id="vpLbMedia"></div>
+      <div class="vp-lb-cap" id="vpLbCap"></div>
+    </div>
+
     <div class="card">
       <h2>מה זה <bdi>LEVEXp</bdi>?</h2>
       <p><bdi>LEVEXp</bdi> הוא RPG שיוצא מהמסך. כל מה שבני נוער עושים באמת — לומדים, זזים, יוצרים ועוזרים לשכן — הופך למשימה, ל-XP, לפריטים ולמיומנויות.</p>
@@ -2165,6 +2239,72 @@
       });
     });
   })();
+
+// ===== visual preview showcase =====
+(function () {
+  var root = document.getElementById('visualPreview');
+  if (!root) return;
+  var P = 'assets/preview/';
+  var items = [
+    { t: 'השכונה מתעוררת לחיים', d: 'כל מקום אמיתי בשכונה הופך לנקודה במפה.', l: 'כל מקום אמיתי בשכונה הופך לנקודה במפה, והדרכים ביניהן נדלקות ב-XP.', video: P + 'levexp-world-preview.mp4', poster: P + 'scene-map.webp' },
+    { t: 'מפת השכונה', d: 'ארבעה תחומי חיים, ארבע כיפות אנרגיה.', l: 'בית, מרכז לימוד, פארק וסדנה: ארבעה תחומי חיים, ארבע כיפות אנרגיה, מסלול אחד שמחבר ביניהם.', img: P + 'scene-map.webp' },
+    { t: 'קווסטים בחוץ', d: 'משימות בעולם האמיתי, לא מול המסך.', l: 'המשימות קורות בעולם האמיתי, יחד עם חברים, ולא מול המסך.', img: P + 'scene-quest.webp' },
+    { t: 'סדנת היצירה', d: 'מה שיוצרים באמת הופך לרמה ולמיומנות.', l: 'מה שבונים, מנגנים ויוצרים באמת הופך לרמה, למיומנות ולתג.', img: P + 'scene-studio.webp' }
+  ];
+  var stage = document.getElementById('vpStage');
+  var video = document.getElementById('vpVideo');
+  var live = document.getElementById('vpLive');
+  var cap = document.getElementById('vpCap');
+  var layers = [video].concat(Array.prototype.slice.call(stage.querySelectorAll('img.vp-layer')));
+  var thumbs = Array.prototype.slice.call(root.querySelectorAll('.vp-th'));
+  var lb = document.getElementById('vpLb'), lbMedia = document.getElementById('vpLbMedia'), lbCap = document.getElementById('vpLbCap');
+  var cur = 0;
+  function light() { try { var h = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback; if (h) h.impactOccurred('light'); } catch (e) {} }
+  function tryPlay(v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function select(i) {
+    if (i === cur) return;
+    cur = i;
+    layers.forEach(function (l, k) { l.classList.toggle('on', k === i); });
+    thumbs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    live.classList.toggle('off', i !== 0);
+    if (i === 0) { tryPlay(video); } else { setTimeout(function () { if (cur !== 0) video.pause(); }, 700); }
+    cap.innerHTML = '<b>' + esc(items[i].t) + '</b><span>' + esc(items[i].d) + '</span>';
+    cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    light();
+  }
+  thumbs.forEach(function (b) { b.addEventListener('click', function () { select(+b.dataset.vp); }); });
+  function openLb() {
+    var it = items[cur];
+    lbMedia.innerHTML = it.video
+      ? '<video src="' + it.video + '" poster="' + it.poster + '" autoplay muted loop playsinline webkit-playsinline></video>'
+      : '<img src="' + it.img + '" alt="' + esc(it.t) + '">';
+    lbCap.innerHTML = '<b>' + esc(it.t) + '</b><span>' + esc(it.l || it.d) + '</span><small>קונספט ויזואלי · תצוגה מקדימה</small>';
+    var v = lbMedia.querySelector('video'); if (v) tryPlay(v);
+    lb.setAttribute('aria-hidden', 'false');
+    lb.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    light();
+  }
+  function closeLb() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    setTimeout(function () { if (!lb.classList.contains('open')) lbMedia.innerHTML = ''; }, 320);
+  }
+  stage.addEventListener('click', openLb);
+  document.getElementById('vpLbX').addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbMedia) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+  try { var tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.BackButton && tg.onEvent) { var obs = new MutationObserver(function () { if (lb.classList.contains('open')) tg.BackButton.show(); }); obs.observe(lb, { attributes: true, attributeFilter: ['class'] }); tg.onEvent('backButtonClicked', function () { if (lb.classList.contains('open')) closeLb(); }); } } catch (e) {}
+  // keep the video playing only while visible; resume after iOS suspends it
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { en.forEach(function (x) { if (cur !== 0) return; if (x.isIntersecting) tryPlay(video); else video.pause(); }); }, { threshold: 0.2 }).observe(stage);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && cur === 0) tryPlay(video); });
+  document.addEventListener('touchstart', function once() { if (cur === 0) tryPlay(video); document.removeEventListener('touchstart', once); }, { passive: true });
+  tryPlay(video);
+})();
 </script>
 </body>
 </html>
