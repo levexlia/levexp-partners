@@ -518,6 +518,7 @@
   .hero {
     position: relative;
     overflow: visible;
+    overflow-x: clip;
   }
   .hero-portal {
     position: absolute;
@@ -860,7 +861,7 @@
   .hud-avatar .lx-ico { width: 32px; height: 32px; color: #bff6ff; }
   .hud-stats span { display: inline-flex; align-items: center; gap: 4px; }
   .hud-stats .lx-ico { width: 15px; height: 15px; }
-  .hud-stats .ic-spark { color: var(--lx-gold); } .hud-stats .ic-flame { color: #ff7a45; } .hud-stats .ic-pack { color: var(--lx-cyan); }
+  .hud-stats .ic-spark { color: var(--lx-gold); } .hud-stats .ic-proof { color: #7ff3ff; } .hud-stats .ic-pack { color: var(--lx-cyan); }
   .loc-ic { display: block; line-height: 1; margin-bottom: 4px; }
   .loc-ic .lx-ico { width: 30px; height: 30px; color: var(--c); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 55%, transparent)); }
   .loc-s { display: inline-flex; align-items: center; gap: 5px; }
@@ -974,6 +975,120 @@
   .fd-steps b { font-size: 12px; line-height: 1.25; color: #fff; }
   .fd-steps small { font-size: 10.5px; line-height: 1.3; color: var(--lx-text-2); }
   .fd-flow { margin: 12px 0 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--lx-text-2); letter-spacing: .01em; }
+
+  /* ===== PROJECT DECK (מצגת הפרויקט) ===== */
+  .dk-open { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px auto 0; padding: 11px 18px; min-height: 46px; max-width: 100%; font: inherit; font-size: 15px; font-weight: 700; color: #e9fbff; border: 1px solid transparent; border-radius: 14px; cursor: pointer; background: linear-gradient(rgba(14,20,56,.66), rgba(10,14,40,.66)) padding-box, linear-gradient(120deg, rgba(180,123,255,.85), rgba(34,225,255,.85)) border-box; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 6px 24px rgba(34,225,255,.16), inset 0 1px 0 rgba(255,255,255,.08); -webkit-tap-highlight-color: transparent; transition: transform .15s ease, box-shadow .25s ease; position: relative; z-index: 2; }
+  .dk-open:active { transform: scale(.98); }
+  .dk-open:hover { box-shadow: 0 8px 30px rgba(34,225,255,.28), inset 0 1px 0 rgba(255,255,255,.1); }
+  .dk-open .lx-ico { width: 20px; height: 20px; margin: 0; color: var(--lx-cyan-soft); }
+  .dk-open .dk-chev { width: 16px; height: 16px; margin: 0; color: var(--lx-text-2); }
+
+  #dkDeck.dk { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; direction: rtl; color: var(--lx-text); font-family: var(--lx-font); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; background: radial-gradient(120% 55% at 50% -8%, rgba(180,123,255,.26), transparent 62%), radial-gradient(90% 45% at 100% 72%, rgba(34,225,255,.12), transparent 60%), linear-gradient(180deg, #03040c, #0a0d2e 55%, #04061a); }
+  #dkDeck.dk.open { opacity: 1; visibility: visible; }
+  .dk::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(75,63,191,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(75,63,191,.12) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 65%); mask-image: linear-gradient(to bottom, #000, transparent 65%); }
+  .dk-top { position: relative; z-index: 2; padding: calc(8px + var(--safe-top)) 16px 0; }
+  .dk-prog { display: flex; gap: 5px; }
+  .dk-seg { flex: 1; height: 16px; padding: 0; border: 0; background: none; display: flex; align-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .dk-seg i { display: block; position: relative; width: 100%; height: 4px; border-radius: 3px; overflow: hidden; background: rgba(127,243,255,.16); }
+  .dk-seg i::after { content: ""; position: absolute; inset: 0; border-radius: 3px; background: var(--lx-grad-neon); transform: scaleX(0); transform-origin: right center; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+  .dk-seg.done i::after, .dk-seg.cur i::after { transform: scaleX(1); }
+  .dk-seg.cur i { box-shadow: 0 0 10px rgba(34,225,255,.55); }
+  .dk-bar { display: flex; align-items: center; gap: 10px; min-height: 42px; }
+  .dk-count { min-width: 52px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--lx-cyan-soft); font-variant-numeric: tabular-nums; text-align: right; }
+  .dk-name { flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: var(--lx-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dk-x { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; padding: 0; background: rgba(10,16,48,.8); border: 1px solid rgba(127,243,255,.4); -webkit-tap-highlight-color: transparent; }
+  .dk-x svg { width: 18px; height: 18px; fill: none; stroke: #7ff3ff; stroke-width: 2.2; stroke-linecap: round; }
+  .dk-view { position: relative; z-index: 1; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+  .dk-slide { display: none; max-width: 560px; margin: 0 auto; padding: 10px 20px 22px; }
+  .dk-slide.on { display: block; animation: dkInNext .5s cubic-bezier(.22,1,.36,1) both; }
+  .dk.back .dk-slide.on { animation-name: dkInPrev; }
+  @keyframes dkInNext { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+  @keyframes dkInPrev { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  @keyframes dkUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .dk-slide.on .dk-in > * { animation: dkUp .6s cubic-bezier(.22,1,.36,1) both; }
+  .dk-slide.on .dk-in > *:nth-child(1) { animation-delay: .04s; } .dk-slide.on .dk-in > *:nth-child(2) { animation-delay: .1s; } .dk-slide.on .dk-in > *:nth-child(3) { animation-delay: .16s; } .dk-slide.on .dk-in > *:nth-child(4) { animation-delay: .22s; } .dk-slide.on .dk-in > *:nth-child(5) { animation-delay: .28s; } .dk-slide.on .dk-in > *:nth-child(6) { animation-delay: .34s; } .dk-slide.on .dk-in > *:nth-child(n+7) { animation-delay: .4s; }
+
+  .dk-k { display: flex; align-items: center; gap: 9px; margin: 6px 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--lx-cyan); }
+  .dk-k b { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 6px; border-radius: 6px; font-size: 12px; letter-spacing: .04em; color: #061024; background: var(--lx-grad-neon); }
+  .dk-h { margin: 0 0 10px; font-size: 26px; line-height: 1.25; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+  .dk-h em { font-style: normal; background: var(--lx-grad-neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dk-p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.65; color: #b9c6ee; }
+  .dk-p b { color: #fff; font-weight: 700; }
+  .dk-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--lx-text-muted); }
+  .dk-logo-row { display: flex; justify-content: center; margin: 2px 0 8px; position: relative; }
+  .dk-logo-row::before { content: ""; position: absolute; width: 150px; height: 150px; top: 50%; left: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(124,58,237,.42), rgba(34,225,255,.12) 55%, transparent 70%); filter: blur(6px); }
+  .dk-logo { position: relative; width: 104px; height: 104px; filter: drop-shadow(0 0 14px rgba(124,58,237,.55)); }
+
+  .dk-media { position: relative; margin: 0 0 16px; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #070b22; box-shadow: 0 0 0 1px rgba(127,243,255,.25), 0 18px 50px rgba(34,225,255,.16); }
+  .dk-media.tall { aspect-ratio: 5 / 4; }
+  .dk-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .dk-media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 38%; pointer-events: none; background: linear-gradient(to top, rgba(3,4,12,.55), transparent); }
+  .dk-media.tall::after { display: none; }
+  .dk-badge { position: absolute; z-index: 2; top: 10px; inset-inline-start: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #d8f6ff; background: rgba(8,12,36,.78); border: 1px solid rgba(127,243,255,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .dk-badge.real { color: #ffe9a8; border-color: rgba(255,210,61,.75); box-shadow: 0 0 14px rgba(255,210,61,.22); }
+  .dk-badge .lx-ico { width: 13px; height: 13px; margin: 0; }
+
+  .dk-cards { display: grid; gap: 10px; margin: 0 0 6px; }
+  .dk-cards.two { grid-template-columns: 1fr 1fr; }
+  .dk-card { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(127,243,255,.18); background: linear-gradient(180deg, rgba(16,24,66,.62), rgba(9,14,40,.62)); }
+  .dk-cards.two .dk-card { flex-direction: column; gap: 8px; padding: 12px; }
+  .dk-card.dim { border-style: dashed; border-color: rgba(143,160,216,.3); background: rgba(10,14,40,.4); }
+  .dk-card.glow { border-color: rgba(34,225,255,.55); box-shadow: 0 0 22px rgba(34,225,255,.14), inset 0 0 0 1px rgba(180,123,255,.12); }
+  .dk-card.gold { border-color: rgba(255,210,61,.45); background: linear-gradient(180deg, rgba(255,210,61,.09), rgba(255,210,61,.02)); }
+  .dk-ic { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: var(--lx-cyan-soft); background: rgba(34,225,255,.08); border: 1px solid rgba(34,225,255,.28); }
+  .dk-card.dim .dk-ic { color: #8fa0d8; background: rgba(143,160,216,.07); border-color: rgba(143,160,216,.25); }
+  .dk-card.gold .dk-ic { color: var(--lx-gold); background: rgba(255,210,61,.08); border-color: rgba(255,210,61,.4); }
+  .dk .dk-ic .lx-ico { width: 20px; height: 20px; margin: 0; }
+  .dk-tx b { display: block; font-size: 15px; line-height: 1.35; color: #fff; }
+  .dk-tx span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: var(--lx-text-2); }
+  .dk-tx bdi { font-weight: 700; }
+  .dk-card.dim .dk-tx b { color: #b9c6ee; }
+
+  .dk-loop { position: relative; display: flex; justify-content: space-between; margin: 4px 0 18px; }
+  .dk-loop::before { content: ""; position: absolute; top: 26px; inset-inline: 12.5%; height: 2px; background: linear-gradient(270deg, #b47bff, #22e1ff); opacity: .6; }
+  .dk-node { position: relative; width: 25%; text-align: center; font-size: 12.5px; font-weight: 700; line-height: 1.3; color: #d6e4ff; }
+  .dk-hex { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 8px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(135deg, #b47bff, #22e1ff); }
+  .dk-hex i { display: grid; place-items: center; width: 51px; height: 51px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #0a1236; color: var(--lx-cyan-soft); }
+  .dk .dk-hex .lx-ico { width: 22px; height: 22px; margin: 0; }
+  .dk-node small { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: var(--lx-text-muted); }
+
+  .dk-chat { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 0; padding: 12px; border-radius: 14px; border: 1px solid rgba(127,243,255,.14); background: rgba(6,10,30,.55); }
+  .dk-chat-t { font-size: 11.5px; font-weight: 600; letter-spacing: .04em; color: var(--lx-text-muted); }
+  .dk-msg { max-width: 88%; padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
+  .dk-msg.me { align-self: flex-start; color: #e6f0ff; background: rgba(143,160,216,.16); border-end-start-radius: 4px; }
+  .dk-msg.ai { align-self: flex-end; color: #eaffff; background: linear-gradient(135deg, rgba(124,58,237,.38), rgba(34,225,255,.24)); border: 1px solid rgba(127,243,255,.3); border-end-end-radius: 4px; }
+
+  .dk-tl { position: relative; margin: 6px 0 14px; }
+  .dk-st { position: relative; display: flex; align-items: center; gap: 14px; padding: 0 0 12px; }
+  .dk-st:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: 24px; top: 48px; bottom: -4px; width: 2px; background: linear-gradient(180deg, #b47bff, #22e1ff); opacity: .55; }
+  .dk-st .dk-hex { margin: 0; width: 50px; height: 50px; flex: 0 0 auto; }
+  .dk-st .dk-hex i { width: 47px; height: 47px; }
+  .dk-st-t b { display: block; font-size: 17px; color: #fff; }
+  .dk-st-t span { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--lx-cyan); }
+  .dk-tag { display: inline-block; margin: 0 0 10px; padding: 4px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; color: #ffe9a8; border: 1px solid rgba(255,210,61,.5); background: rgba(255,210,61,.07); direction: ltr; }
+  .dk-quote { margin: 4px 0 12px; padding: 14px 16px; border-radius: 14px; text-align: center; font-size: 19px; font-weight: 800; line-height: 1.4; color: #fff; border: 1px solid rgba(255,210,61,.4); background: linear-gradient(180deg, rgba(255,210,61,.1), rgba(255,210,61,.02)); }
+
+  .dk-cta { display: grid; gap: 10px; margin: 16px 0 0; }
+  .dk-cta button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 10px 16px; font: inherit; font-size: 16px; font-weight: 700; border-radius: 14px; cursor: pointer; color: #fff; -webkit-tap-highlight-color: transparent; }
+  .dk-cta .lx-ico { width: 20px; height: 20px; margin: 0; }
+  .dk-cta .main { border: 1px solid transparent; background: linear-gradient(90deg, #2a1068, #0b2d6b) padding-box, var(--lx-grad-neon) border-box; box-shadow: 0 0 20px rgba(130,120,255,.4); }
+  .dk-cta .ghost { background: rgba(14,20,56,.6); border: 1px solid rgba(127,243,255,.45); color: var(--lx-cyan-soft); }
+
+  .dk-nav { position: relative; z-index: 2; display: flex; gap: 12px; padding: 10px 16px calc(14px + var(--safe-bottom)); }
+  .dk-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 700; border-radius: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .2s ease, transform .12s ease; }
+  .dk-btn:active { transform: scale(.97); }
+  .dk-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .dk-btn.prev { color: var(--lx-text-2); background: rgba(14,20,56,.6); border: 1px solid rgba(143,160,216,.35); }
+  .dk-btn.prev[disabled] { opacity: .35; cursor: default; }
+  .dk-btn.next { flex: 1.5; color: #fff; border: 1px solid transparent; background: linear-gradient(90deg, #2a1068, #0b2d6b) padding-box, var(--lx-grad-neon) border-box; box-shadow: 0 0 18px rgba(130,120,255,.35); }
+  .dk button:focus-visible, .dk-open:focus-visible { outline: 2px solid var(--lx-cyan); outline-offset: 2px; }
+  @media (max-width: 360px) { .dk-h { font-size: 23px; } .dk-cards.two { grid-template-columns: 1fr; } .dk-node { font-size: 11.5px; } }
+  @media (min-height: 900px) { .dk-slide { padding-top: 22px; } }
+  @media (prefers-reduced-motion: reduce) { .dk, .dk-seg i::after { transition: none; } .dk-slide.on, .dk-slide.on .dk-in > * { animation: none; } }
+  .dk-h { text-wrap: balance; }
+  .sfx-hint { max-width: calc(100vw - 74px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body { overflow-x: clip; }
+  body > .float-xp:not(#fxCanvas), body > .confetti:not(#fxCanvas) { position: fixed; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1034,6 +1149,7 @@
 <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10.5v10.5H9z"/><path d="M15 9V4.5H4.5V15H9" stroke="#22e1ff"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/><circle cx="12" cy="10" r="2.6" stroke="#22e1ff"/><path d="M7.2 17c.8-2.2 2.6-3.4 4.8-3.4s4 1.2 4.8 3.4"/></symbol>
 <symbol id="i-check2" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-deck" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M8 20.5h8M12 16v4.5" stroke="#22e1ff"/><path d="m8.2 12.6 2.6-3 1.9 2 2.9-3.4" stroke="#e81cff"/></symbol>
 </svg>
 <script>window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidden="true" focusable="false"><use href="#i-'+n+'"/></svg>';};</script>
 <script>
@@ -1255,6 +1371,7 @@
     <h1 class="brand-wordmark" id="brandWordmark" role="button" tabindex="0" aria-label="LEVElXp"><span class="wm-leve"><span class="wm-ch" style="--i:0">L</span><span class="wm-ch" style="--i:1">E</span><span class="wm-ch" style="--i:2">V</span><span class="wm-ch" style="--i:3">E</span><span class="wm-ch wm-l-soft" style="--i:4">l</span></span><span class="wm-xp"><span class="wm-ch" style="--i:5">X</span><span class="wm-ch" style="--i:6">p</span></span></h1>
     <p class="tagline">ה-RPG שהשכונה האמיתית שלך היא המפה שלו.<span class="tag-sub">לימוד, תנועה, יצירה ועזרה לאחרים הופכים למשימות, XP ורמות. משחק שמוציא בני נוער החוצה, לא שואב אותם פנימה.</span></p>
     <span class="badge-dev"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg>בפיתוח פעיל</span>
+    <button type="button" class="dk-open" id="dkOpen" aria-haspopup="dialog"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-deck"/></svg><span>מצגת מלאה · 7 שקפים</span><svg class="lx-ico dk-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="ניווט">
@@ -1382,7 +1499,7 @@
         <div class="xpbar"><i id="xpFill"></i></div>
         <div class="hud-stats">
           <span title="ניצוצות"><svg class="lx-ico ic-spark" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="hudCoins">0</b> ניצוצות</span>
-          <span title="התמדה"><svg class="lx-ico ic-flame" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg><b>3</b> ימי התמדה</span>
+          <span title="הוכחות מיומנות"><svg class="lx-ico ic-proof" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg><b id="hudProofs">0</b> הוכחות מיומנות</span>
           <span title="פריטים"><svg class="lx-ico ic-pack" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="hudItems">0</b> פריטים</span>
         </div>
       </div>
@@ -1415,7 +1532,7 @@
         <div>
           <div class="pb-k"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>כרטיס שחקן · <bdi>LEVEXp</bdi></div>
           <h3 id="pbTitle">רמה 2 · חוקר השכונה</h3>
-          <p class="muted small" id="pbText">הרמות האלה הגיעו ממשימות אמיתיות. ככה נראית התמדה ב-<bdi>LEVEXp</bdi>.</p>
+          <p class="muted small" id="pbText">הרמות האלה הגיעו ממשימות אמיתיות. ככה נראות הוכחות מיומנות ב-<bdi>LEVEXp</bdi>.</p>
           <div class="pb-meta"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg><b id="pbDone">0</b>/5 משימות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="pbCoins">0</b> ניצוצות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="pbItems">0</b> פריטים</span></div>
         </div>
       </div>
@@ -1901,6 +2018,7 @@
       el('xpFill').style.width = inLv + '%';
       el('hudCoins').textContent = S.coins;
       el('hudItems').textContent = S.items.length;
+      el('hudProofs').textContent = Object.keys(S.done).length;
       Array.prototype.forEach.call(root.querySelectorAll('.loc[data-need]'), function (l) {
         var need = +l.dataset.need, open = lv >= need;
         l.classList.toggle('locked', !open);
@@ -1928,7 +2046,7 @@
     function floatXP(text, ev) {
       var f = document.createElement('div');
       f.className = 'float-xp'; f.textContent = text;
-      f.style.left = (ev && ev.clientX ? ev.clientX : innerWidth / 2) + 'px';
+      f.style.left = Math.max(48, Math.min(innerWidth - 72, (ev && ev.clientX ? ev.clientX : innerWidth / 2))) + 'px';
       f.style.top = ((ev && ev.clientY ? ev.clientY : innerHeight / 2) - 20) + 'px';
       document.body.appendChild(f);
       setTimeout(function () { f.remove(); }, 1250);
@@ -2532,6 +2650,226 @@
   fit(); tryPlay(video);
 })();
 
+</script>
+<!-- PROJECT DECK -->
+<div class="dk" id="dkDeck" role="dialog" aria-modal="true" aria-label="מצגת הפרויקט" aria-hidden="true" dir="rtl">
+<div class="dk-top">
+<div class="dk-prog" id="dkProg"><button type="button" class="dk-seg" data-i="0" aria-label="שקף 1: החזון"><i></i></button><button type="button" class="dk-seg" data-i="1" aria-label="שקף 2: המנוע"><i></i></button><button type="button" class="dk-seg" data-i="2" aria-label="שקף 3: השטח"><i></i></button><button type="button" class="dk-seg" data-i="3" aria-label="שקף 4: הפיילוט"><i></i></button><button type="button" class="dk-seg" data-i="4" aria-label="שקף 5: העתיד"><i></i></button><button type="button" class="dk-seg" data-i="5" aria-label="שקף 6: המייסדת"><i></i></button><button type="button" class="dk-seg" data-i="6" aria-label="שקף 7: בואו נבנה יחד"><i></i></button></div>
+<div class="dk-bar"><span class="dk-count" id="dkCount" dir="ltr" aria-live="polite">1 / 7</span><span class="dk-name" id="dkName">החזון</span><button type="button" class="dk-x" id="dkClose" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+</div>
+<div class="dk-view" id="dkView">
+<section class="dk-slide" aria-label="החזון" aria-hidden="true"><div class="dk-in">
+<p class="dk-k"><b>01</b>החזון · <bdi>LEVEX / LEVEXp</bdi></p>
+<div class="dk-logo-row"><img class="dk-logo" src="logo-unified.svg" alt="" width="104" height="104"></div>
+<h2 class="dk-h">איך נשארים <em>היוצרים</em> של החיים שלנו בעידן ה-AI?</h2>
+<p class="dk-p">ה-AI כבר יודע לכתוב, לתכנן ולהחליט בשבילנו. האתגר האמיתי הוא <b>ההאצלה הגדולה</b>: שנמסור לו בהדרגה את הלמידה, היצירה והבחירות, ונשכח איך עושים אותן בעצמנו.</p>
+<div class="dk-cards">
+<div class="dk-card dim"><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><div class="dk-tx"><b>גלילה פסיבית</b><span>הקשב נשאב פנימה, ובסוף לא נשאר כלום בעולם האמיתי.</span></div></div>
+<div class="dk-card glow"><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-boot"/></svg></span><div class="dk-tx"><b>פעולה אמיתית</b><span>לצאת, ללמוד, ליצור ולעזור, ולראות שזה נספר.</span></div></div>
+</div>
+<p class="dk-p" style="margin-top:14px"><bdi>LEVEX</bdi> בונה RPG מתמשך בעולם האמיתי. השכונה היא המפה, והמשימות הן דברים שבאמת קורים.</p>
+</div></section>
+<section class="dk-slide" aria-label="המנוע" aria-hidden="true"><div class="dk-in">
+<p class="dk-k"><b>02</b>המנוע · איך המשחק עובד</p>
+<h2 class="dk-h">מפעולה אמיתית <em>למיומנות</em> שנשארת</h2>
+<div class="dk-loop" role="list" aria-label="מעגל ההתקדמות">
+<div class="dk-node" role="listitem"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-boot"/></svg></i></span>פעולה אמיתית</div>
+<div class="dk-node" role="listitem"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i></span>הוכחה</div>
+<div class="dk-node" role="listitem"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></i></span>מיומנות</div>
+<div class="dk-node" role="listitem"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg></i></span>התקדמות</div>
+</div>
+<div class="dk-cards">
+<div class="dk-card gold"><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><div class="dk-tx"><b>הוכחה לפני פרס</b><span>XP, פריטים ורמות נפתחים רק אחרי שיש הוכחה שמשהו באמת קרה. בלי סטריקים עונשיים ובלי לחץ להיכנס כל יום.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg></span><div class="dk-tx"><b>Aria · אריה, מנטור AI</b><span>שואל, מכוון ונותן רמז, כדי שבני נוער יהפכו ליכולים. הוא לא עושה את העבודה במקומם.</span></div></div>
+</div>
+<div class="dk-chat" aria-label="דוגמה להמחשה">
+<span class="dk-chat-t">דוגמה להמחשה</span>
+<div class="dk-msg me">תכתוב לי את החיבור.</div>
+<div class="dk-msg ai">בוא נתחיל ממך: מה הדבר הכי מעניין שגילית השבוע? משם נבנה את הפתיחה יחד.</div>
+</div>
+</div></section>
+<section class="dk-slide" aria-label="השטח" aria-hidden="true"><div class="dk-in">
+<p class="dk-k"><b>03</b>השטח · הכיפות במציאות</p>
+<figure class="dk-media" style="margin-inline:0"><img src="assets/preview/real-domes-park.webp" alt="שתי כיפות גאודזיות אמיתיות בפארק בשעת דמדומים" decoding="async"><span class="dk-badge real"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>צילום אמיתי מהשטח</span></figure>
+<h2 class="dk-h">שתי כיפות אמיתיות. <em>בפארק אמיתי.</em></h2>
+<p class="dk-p">זה לא רק רנדר ולא רק רעיון. שתי כיפות גאודזיות בפארק בישראל הן העוגן הפיזי של <bdi>PILOT 2026</bdi>: המקום שבו המשחק ייפגש עם השכונה.</p>
+<div class="dk-card"><img src="assets/preview/real-dome-inside-thumb.webp" alt="הצילום מבפנים: חלל הכיפה" width="64" height="85" style="width:64px;height:85px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,210,61,.5);flex:0 0 auto" decoding="async" loading="lazy"><div class="dk-tx"><b>גם מבפנים</b><span>חלל אמיתי שאפשר ללמוד, ליצור ולהיפגש בו. צילום מהשטח, לא הדמיה.</span></div></div>
+</div></section>
+<section class="dk-slide" aria-label="הפיילוט" aria-hidden="true"><div class="dk-in">
+<p class="dk-k"><b>04</b>הפיילוט · חזון המתחם</p>
+<figure class="dk-media" style="margin-inline:0"><img src="assets/preview/concept-hub-domes.webp" alt="הדמיית קונספט: שתי הכיפות כמתחם חי, מבחוץ ומבפנים" decoding="async"><span class="dk-badge"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>הדמיית קונספט</span></figure>
+<h2 class="dk-h">משתי כיפות <em>למתחם חי</em></h2>
+<p class="dk-p">הכיוון: להפוך את הכיפות למקום אחד שבו משימות, למידה, חונכות וקהילה אמיתית נפגשים.</p>
+<div class="dk-cards two">
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg></span><div class="dk-tx"><b>משימות</b><span>יוצאים מהמסך אל הפארק והשכונה.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><div class="dk-tx"><b>למידה</b><span>מתנסים בידיים, בקצב אישי.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></span><div class="dk-tx"><b>חונכות</b><span>מבוגרים ו-Aria מלווים ולא עושים במקום.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></span><div class="dk-tx"><b>קהילה</b><span>בני נוער, משפחות ומתנדבים במקום אחד.</span></div></div>
+</div>
+<p class="dk-note">ההדמיה מראה כיוון ולא תוצר סופי.</p>
+</div></section>
+<section class="dk-slide" aria-label="העתיד" aria-hidden="true"><div class="dk-in">
+<p class="dk-k"><b>05</b>העתיד · קמפוס <bdi>LEVEX</bdi></p>
+<figure class="dk-media tall" style="margin-inline:0"><img src="assets/preview/concept-campus-masterplan.webp" alt="הדמיית קונספט: תוכנית אב לקמפוס LEVEX של כמה כיפות" decoding="async"><span class="dk-badge"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>חזון עתידי · קונספט</span></figure>
+<h2 class="dk-h">קמפוס מודולרי, <em>כיפה אחרי כיפה</em></h2>
+<p class="dk-p">אם הפיילוט יצליח, אפשר לגדול למתחם של כמה כיפות, ולכל אחת תפקיד משלה.</p>
+<div class="dk-cards">
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></span><div class="dk-tx"><b><bdi>AI &amp; Engineering</bdi></b><span>להבין ולבנות טכנולוגיה, לא רק להשתמש בה.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-brush"/></svg></span><div class="dk-tx"><b><bdi>Media &amp; Content</bdi></b><span>סיפור, וידאו ותוכן שבני נוער יוצרים בעצמם.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg></span><div class="dk-tx"><b><bdi>Labs / Robotics / XR</bdi></b><span>מעבדות לניסוי ולבנייה בידיים.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><div class="dk-tx"><b><bdi>Founders Residency</bdi></b><span>מסלול ליזמים צעירים שבונים משהו משלהם.</span></div></div>
+<div class="dk-card glow"><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-core"/></svg></span><div class="dk-tx"><b><bdi>Nexus Dome</bdi></b><span>הכיפה המרכזית שמחברת בין כולן.</span></div></div>
+</div>
+<p class="dk-note">חזון לטווח ארוך. בשלב זה הוא קיים כקונספט בלבד.</p>
+</div></section>
+<section class="dk-slide" aria-label="המייסדת" aria-hidden="true"><div class="dk-in">
+<p class="dk-k"><b>06</b>המייסדת · ליה חרנס</p>
+<span class="dk-tag">FUTURE EQUAL FOR ALL</span>
+<h2 class="dk-h">מהסיפור האישי <em>אל חזון העתיד</em></h2>
+<div class="dk-tl">
+<div class="dk-st"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></i></span><div class="dk-st-t"><span>01</span><b>פנימייה</b></div></div>
+<div class="dk-st"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></i></span><div class="dk-st-t"><span>02</span><b>קידום נוער</b></div></div>
+<div class="dk-st"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></i></span><div class="dk-st-t"><span>03</span><b>צה״ל</b></div></div>
+<div class="dk-st"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></i></span><div class="dk-st-t"><span>04</span><b>עיצוב וטכנולוגיה</b></div></div>
+</div>
+<div class="dk-quote">העבר לא חייב לקבוע את העתיד.</div>
+<p class="dk-p">מכאן נולד <bdi>LEVEX</bdi>: כשיש מערכת תמיכה אמיתית, כל נער וכל נערה יכולים לבנות את הדרך שלהם.</p>
+</div></section>
+<section class="dk-slide" aria-label="בואו נבנה יחד" aria-hidden="true"><div class="dk-in">
+<p class="dk-k"><b>07</b>בואו נבנה יחד · <bdi>PILOT 2026</bdi></p>
+<h2 class="dk-h">שלושה מסלולים <em>להיכנס אליהם</em></h2>
+<div class="dk-cards">
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg></span><div class="dk-tx"><b>בתי ספר ורשויות</b><span>להביא את הפיילוט לשכונה: מקום, בני נוער ומנטורים מקומיים.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg></span><div class="dk-tx"><b>מותגים</b><span>חסות עם משמעות: להיות חלק ממסע של בני נוער, בלי לחטוף להם את הקשב.</span></div></div>
+<div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg></span><div class="dk-tx"><b>מענקים ואנג׳לים</b><span>לממן את בניית הפיילוט הראשון ואת המשחק עצמו.</span></div></div>
+</div>
+<div class="dk-cta">
+<button type="button" class="main" data-dk-go="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>נסו את הסימולטור</button>
+<button type="button" class="ghost" data-dk-go="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>הצטרפו לשיחה</button>
+</div>
+<p class="dk-note">הפרויקט בפיתוח פעיל. הדמיות מסומנות כקונספט, והסימולטור הוא הדגמה בלבד.</p>
+</div></section>
+</div>
+<div class="dk-nav"><button type="button" class="dk-btn prev" id="dkPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>הקודם</span></button><button type="button" class="dk-btn next" id="dkNext"><span id="dkNextT">הבא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+</div>
+
+<script>
+/* ===== Project deck (מצגת הפרויקט) ===== */
+(function initProjectDeck() {
+  "use strict";
+  var deck = document.getElementById("dkDeck");
+  if (!deck) return;
+  var openBtn = document.getElementById("dkOpen");
+  var closeBtn = document.getElementById("dkClose");
+  var view = document.getElementById("dkView");
+  var slides = Array.prototype.slice.call(deck.querySelectorAll(".dk-slide"));
+  var segs = Array.prototype.slice.call(deck.querySelectorAll(".dk-seg"));
+  var count = document.getElementById("dkCount");
+  var nameEl = document.getElementById("dkName");
+  var prevB = document.getElementById("dkPrev");
+  var nextB = document.getElementById("dkNext");
+  var nextT = document.getElementById("dkNextT");
+  var N = slides.length, cur = 0, opened = false, lastFocus = null;
+  var NAMES = ["החזון", "המנוע", "השטח", "הפיילוט", "העתיד", "המייסדת", "בואו נבנה יחד"];
+  var tg = (window.Telegram && window.Telegram.WebApp) || null;
+
+  function S(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
+  function hap(k) {
+    try {
+      var h = tg && tg.HapticFeedback; if (!h) return;
+      if (k === "select" && h.selectionChanged) h.selectionChanged(); else if (h.impactOccurred) h.impactOccurred("light");
+    } catch (e) {}
+  }
+  function render(back) {
+    slides.forEach(function (s, k) { var on = k === cur; s.classList.toggle("on", on); s.setAttribute("aria-hidden", on ? "false" : "true"); });
+    deck.classList.toggle("back", !!back);
+    segs.forEach(function (g, k) { g.classList.toggle("done", k < cur); g.classList.toggle("cur", k === cur); g.setAttribute("aria-current", k === cur ? "step" : "false"); });
+    count.textContent = (cur + 1) + " / " + N;
+    nameEl.textContent = NAMES[cur];
+    prevB.disabled = cur === 0;
+    nextT.textContent = cur === N - 1 ? "שוב מההתחלה" : "הבא";
+    view.scrollTop = 0;
+  }
+  function go(i, quiet) {
+    if (i < 0 || i >= N || i === cur) return;
+    var back = i < cur;
+    cur = i; render(back);
+    if (!quiet) { S("vp", i); hap("select"); }
+  }
+  function next() { if (cur === N - 1) go(0); else go(cur + 1); }
+  function prev() { go(cur - 1); }
+
+  function open(start, quiet) {
+    if (opened) return;
+    opened = true;
+    lastFocus = document.activeElement;
+    cur = Math.max(0, Math.min(N - 1, start || 0));
+    render(false);
+    deck.classList.add("open");
+    deck.setAttribute("aria-hidden", "false");
+    document.documentElement.style.overflow = "hidden";
+    if (!quiet) { S("lbOpen"); hap("light"); }
+    try { if (tg && tg.BackButton && tg.BackButton.show) tg.BackButton.show(); } catch (e) {}
+    try { if (tg && tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
+    [2, 3, 4].forEach(function (k) { var im = slides[k].querySelector(".dk-media img"); if (im) { var p = new Image(); p.src = im.getAttribute("src"); } });
+    setTimeout(function () { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  function close(quiet) {
+    if (!opened) return;
+    opened = false;
+    deck.classList.remove("open");
+    deck.setAttribute("aria-hidden", "true");
+    document.documentElement.style.overflow = "";
+    if (!quiet) S("lbClose");
+    try { if (tg && tg.BackButton && tg.BackButton.hide) tg.BackButton.hide(); } catch (e) {}
+    try { if (tg && tg.enableVerticalSwipes) tg.enableVerticalSwipes(); } catch (e) {}
+    try { if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  openBtn.addEventListener("click", function () { open(0); });
+  closeBtn.addEventListener("click", function (e) { e.stopPropagation(); close(); });
+  prevB.addEventListener("click", prev);
+  nextB.addEventListener("click", next);
+  segs.forEach(function (g) { g.addEventListener("click", function () { go(+g.dataset.i); }); });
+  Array.prototype.forEach.call(deck.querySelectorAll("[data-dk-go]"), function (b) {
+    b.addEventListener("click", function () {
+      var t = document.getElementById("tab-" + b.dataset.dkGo);
+      close(true); S("forward"); hap("light");
+      if (t) t.click();
+    });
+  });
+
+  /* keyboard: in RTL the left arrow moves forward */
+  document.addEventListener("keydown", function (e) {
+    if (!opened) return;
+    if (e.key === "Escape") { close(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); prev(); }
+  });
+
+  /* touch swipe: dragging the slide to the right reveals the next one (right-to-left reading) */
+  var sx = 0, sy = 0, st = 0, tracking = false;
+  view.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); tracking = true;
+  }, { passive: true });
+  view.addEventListener("touchend", function (e) {
+    if (!tracking) return; tracking = false;
+    var t = e.changedTouches[0]; if (!t) return;
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4 || Date.now() - st > 900) return;
+    if (dx > 0) next(); else prev();
+  }, { passive: true });
+  view.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+
+  /* Telegram Back button closes the deck */
+  try { if (tg && tg.onEvent) tg.onEvent("backButtonClicked", function () { if (opened) close(); }); } catch (e) {}
+
+  /* deep link: #deck or #deck-3 */
+  var m = /^#deck(?:-(\d))?$/.exec(location.hash || "");
+  if (m) { open(m[1] ? (+m[1]) - 1 : 0, true); }
+  window.lxDeck = { open: open, close: close, go: go };
+})();
 </script>
 </body>
 </html>
