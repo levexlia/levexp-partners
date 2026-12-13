@@ -608,8 +608,10 @@ var MS=[
  {t:"Уровень 3",ic:"crystal",f:function(s){return lvl(s.xp)>=3}},
  {t:"10 доказательств",ic:"vault",f:function(s){return s.proofs>=10}}
 ];
-function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
-function weekKey(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);var w1=new Date(d.getFullYear(),0,4);return d.getFullYear()+"-W"+(1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7))}
+/* The game day runs 5:00 → 4:59 local: 0:00–4:59 still belongs to the previous day (night-owl rhythm, bed by 2:00). Same key format as before, so saved data stays compatible. */
+function dayNow(){return new Date(Date.now()-5*3600*1000)}
+function today(){var d=dayNow();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function weekKey(){var d=dayNow();d.setHours(0,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);var w1=new Date(d.getFullYear(),0,4);return d.getFullYear()+"-W"+(1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7))}
 function weekNum(){return parseInt(weekKey().split("W")[1],10)||0}
 function freshDay(){return {date:today(),done:{},notes:{},kcal:0,p:0,f:0,c:0,clean:{},studySec:0,timerStart:null,flags:{}}}
 function def(){return {v:1,xp:0,proofs:0,sound:false,act:1,base:"dev",habits:[],pausedCore:{},lastHabitAt:0,vault:[],stats:{hours:0,full:0,clean:0},week:{key:weekKey(),free:0,track:weekNum()%5},day:freshDay(),visited:false}}
