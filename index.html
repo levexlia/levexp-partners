@@ -823,6 +823,80 @@
   .pb-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .pb-meta span { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(34,225,255,.3); background: rgba(34,225,255,.08); color: var(--lx-text); }
   .player-badge .btn { margin-top: 14px; font-size: 16px; }
+  /* === LEVEXp brand icon system (inline SVG sprite) === */
+  .lx-ico { width: 1.15em; height: 1.15em; flex: 0 0 auto; vertical-align: -.15em; margin-inline-end: .3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .lx-ico.sm { width: 1em; height: 1em; vertical-align: -.13em; }
+  .tab .lx-ico, .loc-ic .lx-ico, .q-ic .lx-ico, .icon .lx-ico, .fund-ic .lx-ico, .rm-dot .lx-ico, .hud-avatar .lx-ico, .sfx-btn .lx-ico, .has-ico .lx-ico, .hud-stats .lx-ico, .pb-meta .lx-ico, .chip .lx-ico, .place .lx-ico, .item .lx-ico, .loc-s .lx-ico, .toast .lx-ico { margin: 0; }
+  .has-ico { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn.has-ico { display: flex; }
+  .has-ico .lx-ico { width: 1.2em; height: 1.2em; vertical-align: 0; }
+  h2 > .lx-ico, h3 > .lx-ico { color: var(--lx-cyan); width: 1.1em; height: 1.1em; }
+  .subhead > span > .lx-ico { color: var(--lx-cyan); }
+  .linkbtn .lx-ico { vertical-align: -.2em; }
+  .badge-dev { display: inline-flex; align-items: center; gap: 6px; }
+  .badge-dev .lx-ico { margin: 0; color: var(--lx-gold); }
+  /* tabs: icon above label */
+  .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11.5px; padding: 8px 1px 7px; line-height: 1.1; }
+  .tab .lx-ico { width: 22px; height: 22px; }
+  .tab > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .tab[aria-selected="true"] .lx-ico { filter: drop-shadow(0 0 4px rgba(34,225,255,.7)); }
+  .tab-sub { display: block; }
+  /* hero copy */
+  .tagline { font-weight: 700; }
+  .tagline .tag-sub { display: block; margin: 6px auto 0; max-width: 32ch; font-size: 13.5px; font-weight: 500; line-height: 1.5; color: var(--lx-text-2); }
+  /* sfx */
+  .sfx-btn .lx-ico { width: 20px; height: 20px; }
+  .sfx-btn:not(.on) { color: #8fa0d8; }
+  .sfx-btn.on { color: #fff; }
+  /* generic icon tiles */
+  .icon .lx-ico { width: 26px; height: 26px; color: #dfe6ff; }
+  .pkg .icon .lx-ico { color: var(--c); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 55%, transparent)); }
+  .fund-ic .lx-ico { width: 24px; height: 24px; color: #e8d9ff; }
+  .share-strip .icon .lx-ico { color: var(--lx-cyan); }
+  .place { display: flex; align-items: center; gap: 8px; }
+  .place .lx-ico { width: 20px; height: 20px; color: var(--c); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; }
+  .chip .lx-ico { width: 16px; height: 16px; color: var(--lx-cyan); }
+  .hud-avatar .lx-ico { width: 32px; height: 32px; color: #bff6ff; }
+  .hud-stats span { display: inline-flex; align-items: center; gap: 4px; }
+  .hud-stats .lx-ico { width: 15px; height: 15px; }
+  .hud-stats .ic-spark { color: var(--lx-gold); } .hud-stats .ic-flame { color: #ff7a45; } .hud-stats .ic-pack { color: var(--lx-cyan); }
+  .loc-ic { display: block; line-height: 1; margin-bottom: 4px; }
+  .loc-ic .lx-ico { width: 30px; height: 30px; color: var(--c); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 55%, transparent)); }
+  .loc-s { display: inline-flex; align-items: center; gap: 5px; }
+  .loc-s .lx-ico { width: 14px; height: 14px; }
+  .quest .q-ic { flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+  .quest .q-ic .lx-ico { width: 21px; height: 21px; color: var(--c); }
+  .q-t small { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+  .q-t small .lx-ico { width: 13px; height: 13px; margin: 0; }
+  .q-xp .lx-ico { width: 12px; height: 12px; margin: 0 0 0 3px; vertical-align: -.1em; }
+  .item { display: inline-flex; align-items: center; gap: 7px; }
+  .item .lx-ico { width: 18px; height: 18px; color: var(--lx-gold); }
+  .pb-k { display: flex; align-items: center; gap: 5px; }
+  .pb-k .lx-ico { width: 14px; height: 14px; margin: 0; }
+  .pb-meta span { display: inline-flex; align-items: center; gap: 5px; }
+  .pb-meta .lx-ico { width: 14px; height: 14px; color: var(--lx-cyan); }
+  .lvlup-star { display: grid; place-items: center; color: #ffd23d; }
+  .lvlup-star .lx-ico { width: 64px; height: 64px; margin: 0; stroke-width: 1.5; fill: rgba(255,210,61,.16); }
+  .sfx-btn { position: absolute !important; top: 12px; left: 12px; }
+  .success .big { display: grid; place-items: center; color: var(--lx-cyan-soft); }
+  .success .big .lx-ico { width: 60px; height: 60px; margin: 0 0 4px; stroke-width: 1.5; }
+  .toast .lx-ico { vertical-align: -.17em; margin-inline-end: 6px; color: var(--lx-cyan-soft); }
+  .overdrive-banner .lx-ico { margin-inline-end: 6px; }
+  .calc-pill { display: inline-flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; }
+  .calc-pill .lx-ico { width: 20px; height: 20px; margin: 0; }
+  .cta-chip { display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .cta-chip .lx-ico { margin: 0; color: var(--lx-cyan); }
+  .share-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  .share-actions button .lx-ico { margin: 0; width: 1.15em; height: 1.15em; vertical-align: 0; }
+  /* roadmap milestones as hex icons */
+  .rm-dot { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--lx-bg) !important; border: 0 !important; box-shadow: none !important; color: rgba(143,160,216,.85); }
+  .rm-dot .lx-ico { width: 32px; height: 32px; }
+  .rm.done .rm-dot { color: #2ef2c4; } .rm.done .rm-dot .lx-ico { filter: drop-shadow(0 0 6px rgba(46,242,196,.55)); }
+  .rm.active .rm-dot { color: var(--lx-cyan-soft); } .rm.active .rm-dot .lx-ico { filter: drop-shadow(0 0 8px rgba(34,225,255,.8)); animation: corePulse 1.8s ease-in-out infinite; }
+  .rm.active .rm-dot::after { border-radius: 50%; inset: -2px; }
+  @keyframes corePulse { 0%,100% { opacity: .8; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .rm.active .rm-dot .lx-ico { animation: none; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -831,9 +905,63 @@
 <body>
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
 <div id="scrollProgress" aria-hidden="true"><i></i></div>
-<button class="sfx-btn" id="sfxBtn" type="button" aria-label="Sound" title="סאונד משחק">🔇</button>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+<symbol id="i-shield" viewBox="0 0 24 24"><polygon points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25"/><path d="M12 7.8 13.2 10.8 16.2 12 13.2 13.2 12 16.2 10.8 13.2 7.8 12 10.8 10.8z" stroke="#22e1ff"/></symbol>
+<symbol id="i-portal" viewBox="0 0 24 24"><path d="M7 7.5h10a4 4 0 0 1 3.9 4.9l-.7 3a2.2 2.2 0 0 1-3.7 1L14.8 14.5H9.2l-1.7 1.9a2.2 2.2 0 0 1-3.7-1l-.7-3A4 4 0 0 1 7 7.5z"/><path d="M8.2 10.2v3M6.7 11.7h3" stroke="#22e1ff"/><circle cx="15.3" cy="10.9" r=".7" stroke="#e81cff"/><circle cx="17.3" cy="12.9" r=".7" stroke="#e81cff"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4h11l3.5 5-9 11-9-11z"/><path d="M3 9h18" stroke="#fbbf24"/><path d="M9.5 9 12 20l2.5-11L12 4z" stroke="#22e1ff"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6" stroke="#22e1ff"/><path d="M12 12 18.4 5.6" stroke="#e81cff"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-signal" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M10 13 21 3" stroke="#22e1ff"/></symbol>
+<symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.5 7.5 0 0 1 0 10.4" stroke="#22e1ff"/></symbol>
+<symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5" stroke="#e81cff"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14.6 9.4 21.5 12l-6.9 2.6L12 21.5 9.4 14.6 2.5 12l6.9-2.6z"/><polygon points="12,9.4 14.25,10.7 14.25,13.3 12,14.6 9.75,13.3 9.75,10.7" stroke="#22e1ff"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21.5c-3.9 0-6.5-2.6-6.5-6.2 0-3 1.8-4.6 3.2-6.4.9-1.1 1.4-2.4 1.5-4.4 3.6 1.9 5.2 4.8 5.2 7.2 1.1-.6 1.7-1.7 1.9-3 1.4 1.7 1.7 3.2 1.7 4.6 0 3.6-3.1 6.2-7 6.2z"/><path d="M12 21.5c-1.6 0-2.8-1.1-2.8-2.7 0-1.5 1.3-2.2 2.8-4 1.5 1.8 2.8 2.5 2.8 4 0 1.6-1.2 2.7-2.8 2.7z" stroke="#fbbf24"/></symbol>
+<symbol id="i-pack" viewBox="0 0 24 24"><path d="M8.5 7h7L18 9.5V19l-2.5 2h-7L6 19V9.5z"/><path d="M9.5 7V5.5a2.5 2.5 0 0 1 5 0V7" stroke="#22e1ff"/><path d="M9.5 14.5h5" stroke="#22e1ff"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.8 10v9.5h12.4V10"/><path d="M10 19.5v-5h4v5" stroke="#22e1ff"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5z"/><path d="M12 6.5v13" stroke="#22e1ff"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 11 10 5.5 20 4.5c0 9-5 15-12.5 14.5z"/><path d="M5 19c3-5 6-8 10-10" stroke="#22e1ff"/></symbol>
+<symbol id="i-forge" viewBox="0 0 24 24"><polygon points="12,2.6999999999999993 20.05,7.35 20.05,16.65 12,21.3 3.95,16.65 3.95,7.35"/><circle cx="12" cy="12" r="3" stroke="#22e1ff"/><path d="M12 2.7v3M12 18.3v3" stroke="#e81cff"/></symbol>
+<symbol id="i-hub" viewBox="0 0 24 24"><polygon points="12,2.6999999999999993 20.05,7.35 20.05,16.65 12,21.3 3.95,16.65 3.95,7.35"/><path d="M8.6 10.1 12 12l3.4-1.9M12 12v3.9" stroke="#22e1ff"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2" stroke="#22e1ff"/><path d="M8 18h5.5a3.5 3.5 0 0 0 0-7h-3a3.5 3.5 0 0 1 0-7H16" stroke-dasharray="0.1 3" /></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.5 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15.5 12 20.5 12 20.5z"/><path d="M7.5 11.5h2l1.2-2 1.8 4 1.2-2h2" stroke="#22e1ff"/></symbol>
+<symbol id="i-brush" viewBox="0 0 24 24"><path d="M20 4c-5 1-9 5-10.5 9.5l2 2C16 14 19 10 20 4z"/><path d="M9.5 13.5c-2.3-.3-4 1.3-4 3.3 0 1.4-.8 2.4-2 3 3.5 1.3 7.5.3 8.5-3" stroke="#22e1ff"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" stroke="#22e1ff"/><circle cx="12" cy="12" r="1.2" stroke="#e81cff"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z" stroke="#22e1ff"/></symbol>
+<symbol id="i-boot" viewBox="0 0 24 24"><path d="M5 4.5h6v6.2l3.1 1.4c2.5 1.1 4.9 1.5 4.9 3.6V19H5z"/><path d="M5 15.5h14M8 8h3" stroke="#22e1ff"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><polygon points="12,2.6999999999999993 20.05,7.35 20.05,16.65 12,21.3 3.95,16.65 3.95,7.35"/><path d="m12 7.6 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" stroke="#fbbf24"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s6.5-5.8 6.5-11a6.5 6.5 0 0 0-13 0c0 5.2 6.5 11 6.5 11z"/><circle cx="12" cy="10.2" r="2.3" stroke="#22e1ff"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6.5 11h11v9.5h-11z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/><path d="M12 15v2" stroke="#22e1ff"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polygon points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25"/><path d="m8.3 12.3 2.6 2.6 4.9-5.4" stroke="#22e1ff"/></symbol>
+<symbol id="i-core" viewBox="0 0 24 24"><polygon points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25" stroke="#22e1ff"/><circle cx="12" cy="12" r="3.2" fill="currentColor" fill-opacity=".35"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.5c3.5 2 5 5.5 5 9l-2.5 3h-5L7 11.5c0-3.5 1.5-7 5-9z"/><circle cx="12" cy="9.2" r="1.7" stroke="#22e1ff"/><path d="m9.5 14.5-2.5 4 3-1M14.5 14.5l2.5 4-3-1" stroke="#22e1ff"/><path d="M12 17.5v3.5" stroke="#e81cff"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 3.5h9V9a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3V7a3 3 0 0 0 3 3M16.5 5.5h3V7a3 3 0 0 1-3 3"/><path d="M12 13.5V17M8.5 20.5h7M9.5 17h5" stroke="#fbbf24"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4.5 22 9.5 12 14.5 2 9.5z"/><path d="M6 11.8V16c1.5 1.6 3.7 2.5 6 2.5s4.5-.9 6-2.5v-4.2"/><path d="M22 9.5V15" stroke="#22e1ff"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v3H4zM5.5 13v7.5h13V13"/><path d="M12 10v10.5" stroke="#22e1ff"/><path d="M12 10C9 10 7.5 8.5 7.5 7a2 2 0 0 1 4-.2zM12 10c3 0 4.5-1.5 4.5-3a2 2 0 0 0-4-.2" stroke="#e81cff"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4-2.5-6-6.5-6 0 4 2 6 6.5 6z" stroke="#22e1ff"/><path d="M12 14.5c0-3.5 2.5-5.5 6.5-5.5 0 3.5-2 5.5-6.5 5.5z"/></symbol>
+<symbol id="i-partner" viewBox="0 0 24 24"><polygon points="8.5,6 13.70,9 13.70,15 8.5,18 3.30,15 3.30,9"/><polygon points="15.5,6 20.70,9 20.70,15 15.5,18 10.30,15 10.30,9" stroke="#22e1ff"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M3.5 20.5h17M5 20.5V10L12 5l7 5v10.5"/><path d="M9 20.5v-5h6v5" stroke="#22e1ff"/><path d="M12 5V2.5" stroke="#e81cff"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="m5.5 16 4.5-4.5 3 3 6-7" stroke="#22e1ff"/><path d="M15.5 7.5h4v4" stroke="#22e1ff"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/><path d="m13.5 5-3 14" stroke="#22e1ff"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6z"/><path d="M8.5 7h7v3h-7z" stroke="#22e1ff"/><path d="M9 13.5h.01M12 13.5h.01M15 13.5h.01M9 17h.01M12 17h.01M15 17h.01" stroke-width="2.4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3.5 6.5 5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13" stroke="#22e1ff"/></symbol>
+<symbol id="i-tasks" viewBox="0 0 24 24"><path d="M9 4.5h6v3H9z"/><path d="M7 6h-.5A1.5 1.5 0 0 0 5 7.5v12A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 17.5 6H17"/><path d="m8.7 14 2.2 2.2 4.3-4.6" stroke="#22e1ff"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M5 8.5h14a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17v-7A1.5 1.5 0 0 1 5 8.5z"/><path d="M12 8.5V5" /><path d="M12 4h.01" stroke-width="2.4" stroke="#e81cff"/><path d="M8.5 13h.01M15.5 13h.01" stroke-width="2.6" stroke="#22e1ff"/><path d="M10 16h4"/></symbol>
+<symbol id="i-mind" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" /><path d="M12 7.5v4" stroke="#22e1ff"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3.5 8.5h17v11h-17z"/><path d="M9 8.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2.5"/><path d="M3.5 13h17" stroke="#22e1ff"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><polygon points="12,2.6999999999999993 20.05,7.35 20.05,16.65 12,21.3 3.95,16.65 3.95,7.35"/><path d="M12 7v10M14.4 9.5h-3.2a1.7 1.7 0 0 0 0 3.4h1.6a1.7 1.7 0 0 1 0 3.4H9.6" stroke="#fbbf24"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11h-7.5L8 20v-3.5H4z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.4" stroke="#22e1ff"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M16 4.5v3M14.5 6h3" stroke="#22e1ff"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.6 5.8 6.3.7-4.7 4.3 1.3 6.2-5.5-3.1-5.5 3.1 1.3-6.2-4.7-4.3 6.3-.7z"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5V9h4.5" stroke="#22e1ff"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9" stroke="#22e1ff"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10.5v10.5H9z"/><path d="M15 9V4.5H4.5V15H9" stroke="#22e1ff"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/><circle cx="12" cy="10" r="2.6" stroke="#22e1ff"/><path d="M7.2 17c.8-2.2 2.6-3.4 4.8-3.4s4 1.2 4.8 3.4"/></symbol>
+<symbol id="i-check2" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+<script>window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidden="true" focusable="false"><use href="#i-'+n+'"/></svg>';};</script>
+<button class="sfx-btn" id="sfxBtn" type="button" aria-label="סאונד" aria-pressed="false" title="סאונד משחק"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg></button>
 
-<div class="overdrive-banner" id="overdriveBanner">⚡ OVERDRIVE · +50 XP</div>
+<div class="overdrive-banner" id="overdriveBanner"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>OVERDRIVE · +50 XP</div>
 <div class="wrap">
   <header class="hero" id="heroHeader">
     <div class="hero-portal" aria-hidden="true"><div class="portal-aurora"></div><div class="portal-orbit outer"></div><div class="portal-orbit inner"></div></div>
@@ -863,72 +991,72 @@
 </g></svg></div>
     </div>
     <h1 class="brand-wordmark" id="brandWordmark" role="button" tabindex="0" aria-label="LEVElXp"><span class="wm-leve"><span class="wm-ch" style="--i:0">L</span><span class="wm-ch" style="--i:1">E</span><span class="wm-ch" style="--i:2">V</span><span class="wm-ch" style="--i:3">E</span><span class="wm-ch wm-l-soft" style="--i:4">l</span></span><span class="wm-xp"><span class="wm-ch" style="--i:5">X</span><span class="wm-ch" style="--i:6">p</span></span></h1>
-    <p class="tagline">ה-RPG שבו החיים האמיתיים הם המשחק.<br>כל משימה אמיתית — עוד רמה.</p>
-    <span class="badge-dev">🚧 בשלבי פיתוח</span>
+    <p class="tagline">ה-RPG שהשכונה האמיתית שלך היא המפה שלו.<span class="tag-sub">לימוד, תנועה, יצירה ועזרה לאחרים הופכים למשימות, XP ורמות. משחק שמוציא בני נוער החוצה, לא שואב אותם פנימה.</span></p>
+    <span class="badge-dev"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg>בפיתוח פעיל</span>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="ניווט">
-    <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about">המשחק</button>
-    <button class="tab hot" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" data-tab="sim">🎮 נסו</button>
-    <button class="tab" role="tab" id="tab-partners" aria-controls="panel-partners" aria-selected="false" data-tab="partners">💼 מימון</button>
-    <button class="tab" role="tab" id="tab-updates" aria-controls="panel-updates" aria-selected="false" data-tab="updates">עדכונים</button>
-    <button class="tab" role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" data-tab="form">✉️ הצעה</button>
+    <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>המשחק</span></button>
+    <button class="tab hot" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" data-tab="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg><span>נסו</span></button>
+    <button class="tab" role="tab" id="tab-partners" aria-controls="panel-partners" aria-selected="false" data-tab="partners"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg><span>מימון</span></button>
+    <button class="tab" role="tab" id="tab-updates" aria-controls="panel-updates" aria-selected="false" data-tab="updates"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg><span>עדכונים</span></button>
+    <button class="tab" role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" data-tab="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg><span>הצעה</span></button>
   </nav>
 
   <!-- ABOUT -->
   <section class="panel active" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
     <div class="card">
       <h2>מה זה <bdi>LEVEXp</bdi>?</h2>
-      <p><bdi>LEVEXp</bdi> הוא משחק RPG שמחובר לחיים האמיתיים: לומדים, זזים, יוצרים ועוזרים לאחרים — ומקבלים על זה רמות, פריטים ומיומנויות.</p>
-      <p class="muted">במקום עוד אפליקציה שגונבת זמן מסך, <bdi>LEVEXp</bdi> הופך את הזמן הזה לדחיפה קדימה: עוזר לבני נוער ולצעירים לעשות סדר בכל תחומי החיים, להציב מטרות ולהתמיד בהן — בשפה שהם כבר מכירים, שפת המשחק.</p>
-      <button class="btn cta-sim" data-goto="sim">🎮 נסו את הסימולטור — 30 שניות</button>
+      <p><bdi>LEVEXp</bdi> הוא RPG שיוצא מהמסך. כל מה שבני נוער עושים באמת — לומדים, זזים, יוצרים ועוזרים לשכן — הופך למשימה, ל-XP, לפריטים ולמיומנויות.</p>
+      <p class="muted">במקום עוד אפליקציה שאוכלת זמן מסך, <bdi>LEVEXp</bdi> מדברת בשפה שהם כבר מכירים, שפת המשחק, כדי לעזור להם לסדר את החיים, להציב מטרות ולהתמיד בהן.</p>
+      <button class="btn cta-sim has-ico" data-goto="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>נסו את הסימולטור · 30 שניות</button>
     </div>
     <div class="card">
-      <h3>🗺️ מפה של מקומות</h3>
-      <p class="muted small">מקומות שנפתחים ככל שעולים ברמה:</p>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</h3>
+      <p class="muted small">כל מקום במפה הוא תחום בחיים האמיתיים. ככל שעולים ברמה, נפתחים עוד מקומות:</p>
       <div class="places">
-        <div class="place" style="--c:#ff7a45">בית</div>
-        <div class="place" style="--c:#38bdf8">מרכז לימוד</div>
-        <div class="place" style="--c:#2ef2c4">פארק</div>
-        <div class="place" style="--c:#ffc23d">סדנה</div>
-        <div class="place" style="--c:#b47bff">מרכז LEVEX</div>
+        <div class="place" style="--c:#ff7a45"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>בית</span></div>
+        <div class="place" style="--c:#38bdf8"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span>מרכז לימוד</span></div>
+        <div class="place" style="--c:#2ef2c4"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg><span>פארק קהילתי</span></div>
+        <div class="place" style="--c:#ffc23d"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg><span>סדנת היצירה</span></div>
+        <div class="place" style="--c:#b47bff"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-hub"/></svg><span>מרכז LEVEX</span></div>
       </div>
     </div>
     <div class="card">
-      <h3>✅ משימות ותוכנית יומית</h3>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg>משימות ותוכנית יומית</h3>
       <ul class="clean muted">
-        <li>מסך «היום»: משימות ליום ותוכנית יומית.</li>
-        <li>משימות של המקומות, משימות «בלי מקום במפה» (קריירה, כספים, קשרים) ומשימות אישיות.</li>
-        <li>התחלה עם טיימר או צעדים, ובסוף שאלה קצרה: «איך היה?»</li>
-        <li>יומן שבועי שמראה את ההתקדמות לאורך השבוע.</li>
+        <li>מסך «היום»: משימות לכל יום ותוכנית יומית ברורה.</li>
+        <li>משימות מכל מקום במפה, משימות «בלי מקום» (קריירה, כספים, קשרים) ומשימות אישיות.</li>
+        <li>מתחילים בטיימר או בספירת צעדים, ובסוף שאלה קצרה: «איך היה?»</li>
+        <li>יומן שבועי שמראה איך ההתמדה נבנית.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>🤖 עוזר AI</h3>
-      <p class="muted">עוזר שמלווה את השחקן במפה, ותגובת שמחה של הרובוט אחרי סימון משימה.</p>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg>עוזר AI</h3>
+      <p class="muted">עוזר שמלווה את השחקן לאורך המפה. הרובוט גם שמח איתו אחרי כל משימה שמסומנת.</p>
     </div>
     <div class="card">
-      <h3>🌱 תחומי חיים</h3>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg>שמונה תחומי חיים, מפה אחת</h3>
       <div class="chips">
-        <span class="chip">בריאות</span><span class="chip">חשיבה</span><span class="chip">עבודה וקריירה</span>
-        <span class="chip">כספים</span><span class="chip">קשרים</span><span class="chip">יצירה</span>
-        <span class="chip">רוח</span><span class="chip">קהילה</span>
+        <span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>בריאות</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-mind"/></svg>חשיבה</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>עבודה וקריירה</span>
+        <span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg>כספים</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>קשרים</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-brush"/></svg>יצירה</span>
+        <span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>רוח</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg>קהילה</span>
       </div>
     </div>
     <div class="card">
-      <h3>🚧 סטטוס</h3>
-      <p class="muted">המשחק בשלבי פיתוח פעילים: הגרסה הנוכחית היא לשחקן יחיד ועדיין לא פתוחה לציבור. זה בדיוק הרגע להצטרף — שותפים מוקדמים משפיעים על המוצר מהיום הראשון.</p>
-      <button class="linkbtn" data-goto="form">רוצים לשתף פעולה? שליחת הצעה ←</button>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>סטטוס: בפיתוח פעיל</h3>
+      <p class="muted">הגרסה הנוכחית היא לשחקן יחיד, והיא עדיין לא פתוחה לציבור. זה הרגע להצטרף: שותפים מוקדמים מעצבים את המוצר מהיום הראשון.</p>
+      <button class="linkbtn" data-goto="form">רוצים להצטרף? שלחו הצעה ←</button>
     </div>
     <div class="card share-strip">
-      <div class="icon" aria-hidden="true">🤝</div>
+      <div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></div>
       <div class="share-txt">
-        <h3>שתפו את <bdi>LEVEXp</bdi> עם שותף</h3>
-        <p class="muted small">מכירים מישהו שכדאי לו להכיר את <bdi>LEVEXp</bdi>? שלחו לו הזמנה מוכנה לערוץ השותפים.</p>
+        <h3>מכירים שותף שצריך להכיר את <bdi>LEVEXp</bdi>?</h3>
+        <p class="muted small">שולחים לו הזמנה מוכנה לערוץ השותפים, בלחיצה אחת.</p>
       </div>
       <div class="share-actions">
-        <button type="button" class="share-go" data-share>↗️ שתפו</button>
-        <button type="button" class="share-copy" data-copy-invite>העתיקו טקסט לשליחה</button>
+        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>שתפו</button>
+        <button type="button" class="share-copy" data-copy-invite><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>העתקת ההזמנה</button>
       </div>
     </div>
 
@@ -938,64 +1066,65 @@
   <!-- SIMULATOR -->
   <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim">
     <div class="sim-head">
-      <h2>🎮 יום אחד ב-<bdi>LEVEXp</bdi></h2>
-      <p class="muted small">כך שחקן צעיר חווה את <bdi>LEVEXp</bdi> ביום-יום — משימות אמיתיות הופכות להתקדמות, פריטים וקהילה. השלימו משימות ותראו מה קורה.</p>
+      <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>יום אחד ב-<bdi>LEVEXp</bdi></h2>
+      <p class="muted small">ככה נראה יום של שחקן צעיר: משימות אמיתיות הופכות לרמות, לפריטים ולקהילה. סמנו משימה ותראו מה קורה.</p>
     </div>
     <div class="hud" id="hud">
-      <div class="hud-avatar" aria-hidden="true"><span>🧑‍🚀</span><b id="hudLvlBadge">1</b></div>
+      <div class="hud-avatar" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><b id="hudLvlBadge">1</b></div>
       <div class="hud-main">
         <div class="hud-row"><strong id="hudLevel">רמה 1</strong><span class="hud-xp" dir="ltr" id="hudXpText">XP 0 / 100</span></div>
         <div class="xpbar"><i id="xpFill"></i></div>
         <div class="hud-stats">
-          <span title="ניצוצות">✨ <b id="hudCoins">0</b> ניצוצות</span>
-          <span title="רצף">🔥 <b>3</b> ימים</span>
-          <span title="פריטים">🎒 <b id="hudItems">0</b> פריטים</span>
+          <span title="ניצוצות"><svg class="lx-ico ic-spark" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="hudCoins">0</b> ניצוצות</span>
+          <span title="התמדה"><svg class="lx-ico ic-flame" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg><b>3</b> ימי התמדה</span>
+          <span title="פריטים"><svg class="lx-ico ic-pack" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="hudItems">0</b> פריטים</span>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h3>🗺️ מפת השכונה</h3>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</h3>
       <div class="map" id="map">
-        <button class="loc" data-loc="home" style="--c:#ff7a45"><span class="loc-ic">🏠</span><span class="loc-n">בית</span><span class="loc-s">פתוח</span></button>
-        <button class="loc" data-loc="study" style="--c:#38bdf8"><span class="loc-ic">📚</span><span class="loc-n">מרכז לימוד</span><span class="loc-s">פתוח</span></button>
-        <button class="loc locked" data-loc="park" data-need="2" style="--c:#2ef2c4"><span class="loc-ic">🌿</span><span class="loc-n">פארק קהילתי</span><span class="loc-s">🔒 רמה 2</span></button>
-        <button class="loc locked" data-loc="workshop" data-need="3" style="--c:#ffc23d"><span class="loc-ic">⚡</span><span class="loc-n">סדנת היצירה</span><span class="loc-s">🔒 רמה 3</span></button>
+        <button class="loc" data-loc="home" style="--c:#ff7a45"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span><span class="loc-n">בית</span><span class="loc-s">פתוח</span></button>
+        <button class="loc" data-loc="study" style="--c:#38bdf8"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><span class="loc-n">מרכז לימוד</span><span class="loc-s">פתוח</span></button>
+        <button class="loc locked" data-loc="park" data-need="2" style="--c:#2ef2c4"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg></span><span class="loc-n">פארק קהילתי</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>רמה 2</span></button>
+        <button class="loc locked" data-loc="workshop" data-need="3" style="--c:#ffc23d"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg></span><span class="loc-n">סדנת היצירה</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>רמה 3</span></button>
       </div>
     </div>
 
     <div class="card">
-      <h3>✅ משימות היום</h3>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg>המשימות של היום</h3>
+      <p class="muted small" style="margin:0 0 4px">לחצו על משימה כדי לסמן אותה כבוצעה.</p>
       <div class="quests" id="quests"></div>
     </div>
 
     <div class="card">
-      <h3>🎒 התרמיל שלי</h3>
-      <div class="inv" id="inv"><span class="muted small" id="invEmpty">עוד ריק — השלימו משימה ראשונה כדי לקבל פריט.</span></div>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg>התרמיל שלי</h3>
+      <div class="inv" id="inv"><span class="muted small" id="invEmpty">התרמיל עוד ריק. הפריט הראשון מחכה במשימה הראשונה.</span></div>
+    </div>
+
     <div class="card player-badge" id="playerBadge" hidden>
       <div class="pb-top">
         <div class="pb-rank" id="pbRank" aria-hidden="true">II</div>
         <div>
-          <div class="pb-k">כרטיס שחקן · <bdi>LEVEXp</bdi></div>
+          <div class="pb-k"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>כרטיס שחקן · <bdi>LEVEXp</bdi></div>
           <h3 id="pbTitle">רמה 2 · חוקר השכונה</h3>
-          <p class="muted small" id="pbText">התקדמת ברמות דרך משימות אמיתיות — ככה נראית ההתמדה ב-<bdi>LEVEXp</bdi>.</p>
-          <div class="pb-meta"><span>✅ <b id="pbDone">0</b>/5 משימות</span><span>✨ <b id="pbCoins">0</b> ניצוצות</span><span>🎒 <b id="pbItems">0</b> פריטים</span></div>
+          <p class="muted small" id="pbText">הרמות האלה הגיעו ממשימות אמיתיות. ככה נראית התמדה ב-<bdi>LEVEXp</bdi>.</p>
+          <div class="pb-meta"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg><b id="pbDone">0</b>/5 משימות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="pbCoins">0</b> ניצוצות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="pbItems">0</b> פריטים</span></div>
         </div>
       </div>
-      <button class="btn" type="button" data-goto="form">אהבתם את החוויה? בואו נדבר ←</button>
-    </div>
-
+      <button class="btn has-ico" type="button" data-goto="form">אהבתם? בואו נבנה את זה ביחד ←</button>
     </div>
 
     <div class="sim-foot">
-      <button class="btn secondary" type="button" id="simReset">↺ אפס הדגמה</button>
-      <button class="btn" type="button" data-goto="partners">💼 איך שותפים נכנסים לתמונה? ←</button>
+      <button class="btn secondary has-ico" type="button" id="simReset"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>להתחיל את ההדגמה מחדש</button>
+      <button class="btn has-ico" type="button" data-goto="partners"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>איך נכנסים כשותפים? ←</button>
     </div>
     <div class="toast" id="simToast" role="status" aria-live="polite"></div>
     <div class="lvlup" id="lvlUp" hidden>
       <div class="lvlup-card">
-        <div class="lvlup-star">⭐</div>
-        <div class="lvlup-t" id="lvlUpTitle">עלית לרמה 2!</div>
+        <div class="lvlup-star"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></div>
+        <div class="lvlup-t" id="lvlUpTitle">עליתם לרמה 2!</div>
         <div class="lvlup-s" id="lvlUpText">נפתח מקום חדש במפה</div>
         <button class="btn" type="button" id="lvlUpOk">יאללה, ממשיכים</button>
       </div>
@@ -1005,68 +1134,68 @@
   <!-- PARTNERS -->
   <section class="panel" id="panel-partners" role="tabpanel" aria-labelledby="tab-partners">
     <h2>שותפים ומימון</h2>
-    <p class="muted">אנחנו בונים את <bdi>LEVEXp</bdi> יחד עם מי שמאמין שזמן מסך יכול להיות זמן צמיחה. כך זה יכול להיראות:</p>
+    <p class="muted">מחפשים שותפים שיבנו איתנו משחק שבו זמן מסך הופך לזמן צמיחה. ככה שיתוף פעולה יכול להיראות:</p>
 
     <div class="subhead"><span>חבילות לשותפים</span><em class="pill-model">מודל לדוגמה · בשלבי עיצוב</em></div>
     <div class="card pkg" style="--c:#d26bff">
-      <div class="pkg-top"><div class="icon" aria-hidden="true">🏆</div><div><h3>חסות לאתגר קהילתי</h3><p class="muted small">מותג, עירייה או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי — למשל «שבוע של עזרה לשכנים» או «30 יום של קריאה».</p></div></div>
-      <ul class="clean small"><li>פריטים ותגים דיגיטליים ממותגים לשחקנים שמשלימים</li><li>דו״ח השפעה: כמה משימות הושלמו ובאילו תחומים</li><li>בלי פרסומות פולשניות — החסות היא חלק מהחוויה</li></ul>
-      <button class="linkbtn" data-goto="form" data-type="sponsor">לחסות על אתגר ←</button>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי — כמו «שבוע של עזרה לשכנים» או «30 יום של קריאה».</p></div></div>
+      <ul class="clean small"><li>פריטים ותגים ממותגים לשחקנים שמשלימים את האתגר</li><li>דוח השפעה: כמה משימות הושלמו ובאילו תחומים</li><li>בלי פרסומות פולשניות. החסות היא חלק מהחוויה</li></ul>
+      <button class="linkbtn" data-goto="form" data-type="sponsor">רוצים לחסות אתגר ←</button>
     </div>
     <div class="card pkg" style="--c:#38bdf8">
-      <div class="pkg-top"><div class="icon" aria-hidden="true">📍</div><div><h3>מקום ממותג במפה</h3><p class="muted small">מרכז לימוד, מתנ״ס, חנות ספרים או אקדמיית הייטק מקבלים «בית» משלהם בשכונת המשחק — עם משימות ותוכן ייעודיים.</p></div></div>
-      <ul class="clean small"><li>מקום קבוע במפה עם עיצוב ושם של השותף</li><li>משימות שמחברות את השחקן למקום האמיתי</li></ul>
-      <button class="linkbtn" data-goto="form" data-type="sponsor">לבנות מקום במפה ←</button>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg></div><div><h3>מקום ממותג במפה</h3><p class="muted small">מרכז לימוד, מתנ״ס, חנות ספרים או אקדמיית הייטק מקבלים בית משלהם בשכונת המשחק, עם משימות ותוכן שמותאמים להם.</p></div></div>
+      <ul class="clean small"><li>מקום קבוע במפה, בעיצוב ובשם של השותף</li><li>משימות שמחברות את השחקן למקום האמיתי</li></ul>
+      <button class="linkbtn" data-goto="form" data-type="sponsor">בונים מקום במפה ←</button>
     </div>
     <div class="card pkg" style="--c:#2ef2c4">
-      <div class="pkg-top"><div class="icon" aria-hidden="true">🎓</div><div><h3>רישוי לבתי ספר, תנועות נוער ורשויות</h3><p class="muted small">פיילוט מוסדי לכיתה, לשכבה או לתוכנית נוער: קליטה קבוצתית, משימות מותאמות ותמונת התקדמות למדריך.</p></div></div>
-      <ul class="clean small"><li>מתחילים בפיילוט קטן ומודד, מרחיבים לפי התוצאות</li><li>פרטיות ובטיחות של קטינים כברירת מחדל</li></ul>
-      <button class="linkbtn" data-goto="form" data-type="youth">להציע פיילוט מוסדי ←</button>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg></div><div><h3>רישיון לבתי ספר, תנועות נוער ורשויות</h3><p class="muted small">פיילוט מוסדי לכיתה, לשכבה או לתוכנית נוער: קליטה קבוצתית, משימות מותאמות ותמונת התקדמות למדריך.</p></div></div>
+      <ul class="clean small"><li>מתחילים בפיילוט קטן ומדיד, מרחיבים לפי התוצאות</li><li>פרטיות ובטיחות של קטינים כברירת מחדל</li></ul>
+      <button class="linkbtn" data-goto="form" data-type="youth">מציעים פיילוט ←</button>
     </div>
     <div class="card pkg" style="--c:#ffc23d">
-      <div class="pkg-top"><div class="icon" aria-hidden="true">🎁</div><div><h3>פריטים ותגמולים בעולם האמיתי</h3><p class="muted small">הטבות משותפות לבני נוער שהשיגו מטרה חיובית: הנחה בחנות ספרים, סדנה, כרטיס למוזיאון — הישג בחיים, פרס בחיים.</p></div></div>
-      <button class="linkbtn" data-goto="form" data-type="sponsor">להציע תגמול ←</button>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg></div><div><h3>תגמולים בעולם האמיתי</h3><p class="muted small">הטבות לבני נוער שהשיגו מטרה: הנחה בחנות ספרים, סדנה, כרטיס למוזיאון. הישג בחיים, פרס בחיים.</p></div></div>
+      <button class="linkbtn" data-goto="form" data-type="sponsor">מציעים תגמול ←</button>
     </div>
 
     <div class="subhead"><span>מימון והשקעה</span><em class="pill-model">מסלולים שאנחנו פתוחים אליהם</em></div>
     <div class="card fund">
-      <div class="fund-row"><span class="fund-ic">🚀</span><div><h3>Pre-seed / אנג׳לים</h3><p class="muted small">מימון לבניית ה-MVP ולפיילוט סגור עם בני נוער דוברי עברית.</p></div></div>
-      <div class="fund-row"><span class="fund-ic">🌱</span><div><h3>מענקים ומימון אימפקט</h3><p class="muted small">מסלולי רשות החדשנות, קרנות אימפקט ופילנתרופיה לחינוך ולנוער — מסלולי יעד שנשמח לפעול בהם יחד עם שותפים.</p></div></div>
-      <div class="fund-row"><span class="fund-ic">🤝</span><div><h3>שותפים אסטרטגיים</h3><p class="muted small">מנטורינג, ייעוץ משפטי ופרטיות, קהילות נוער, תוכן והפצה — תרומה בידע ובזמן שווה לנו לא פחות מכסף.</p></div></div>
-      <p class="note">הנתונים בעמוד הם מודל לדוגמה בשלבי עיצוב — לא הכנסות חתומות ולא התחייבויות.</p>
+      <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><div><h3>Pre-seed / אנג׳לים</h3><p class="muted small">מימון לבניית ה-MVP ולפיילוט סגור עם בני נוער דוברי עברית.</p></div></div>
+      <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg></span><div><h3>מענקים ומימון אימפקט</h3><p class="muted small">מסלולים של הרשות לחדשנות, קרנות אימפקט ופילנתרופיה בתחומי חינוך ונוער. מסלולים שנשמח לפנות אליהם יחד עם שותפים.</p></div></div>
+      <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></span><div><h3>שותפים אסטרטגיים</h3><p class="muted small">ליווי מקצועי, ייעוץ משפטי ופרטיות, קהילות נוער, תוכן והפצה. ידע וזמן שווים לנו לא פחות מכסף.</p></div></div>
+      <p class="note">החבילות והמספרים בעמוד הם מודל לדוגמה בשלבי עיצוב — לא הכנסות, לא חוזים ולא התחייבויות.</p>
     </div>
 
-    <div class="subhead"><span>🧮 מחשבון פיילוט להדגמה</span><em class="pill-model">הערכה להדגמה · מודל פיילוט</em></div>
+    <div class="subhead"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>מחשבון פיילוט</span><em class="pill-model">הערכה להדגמה · מודל פיילוט</em></div>
     <div class="card calc" id="pilotCalc">
-      <div class="calc-head"><h3>איך יכול להיראות פיילוט אצלכם?</h3></div>
-      <p class="muted small">בחרו סוג שותף והזיזו את הסליידר כדי לראות סדר גודל של פעילות חודשית.</p>
-      <div class="calc-label"><label for="calcSize" style="margin:0">מספר בני נוער בפיילוט</label><output id="calcSizeOut" for="calcSize">200</output></div>
+      <div class="calc-head"><h3>איך ייראה פיילוט אצלכם?</h3></div>
+      <p class="muted small">בחרו סוג שותף והזיזו את הסליידר — תקבלו סדר גודל של פעילות חודשית.</p>
+      <div class="calc-label"><label for="calcSize" style="margin:0">כמה בני נוער בפיילוט?</label><output id="calcSizeOut" for="calcSize">200</output></div>
       <input type="range" id="calcSize" min="50" max="1000" step="50" value="200" aria-label="מספר בני נוער בפיילוט">
       <div class="calc-scale"><span>50</span><span>1,000</span></div>
-      <label style="margin-top:14px">סוג השותף</label>
+      <label style="margin-top:14px">מי אתם?</label>
       <div class="calc-pills" role="group" aria-label="סוג השותף">
-        <button type="button" class="calc-pill" data-ptype="youth" aria-pressed="true">🏫 בית ספר / עירייה</button>
-        <button type="button" class="calc-pill" data-ptype="sponsor" aria-pressed="false">🏆 מותג / נותן חסות</button>
-        <button type="button" class="calc-pill" data-ptype="strategic" aria-pressed="false">🤝 שותף אסטרטגי</button>
+        <button type="button" class="calc-pill" data-ptype="youth" aria-pressed="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg>בית ספר / רשות</button>
+        <button type="button" class="calc-pill" data-ptype="sponsor" aria-pressed="false"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg>מותג / חסות</button>
+        <button type="button" class="calc-pill" data-ptype="strategic" aria-pressed="false"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg>שותף אסטרטגי</button>
       </div>
       <div class="calc-out" aria-live="polite">
         <div class="calc-stat"><b id="calcQuests">0</b><span>משימות אמיתיות שהושלמו בחודש</span></div>
         <div class="calc-stat"><b id="calcHours">0</b><span>שעות פעילות קהילתית אופליין בחודש</span></div>
-        <div class="calc-stat"><b id="calcCohorts">0</b><span>קבוצות רצף פעילות</span></div>
+        <div class="calc-stat"><b id="calcCohorts">0</b><span>קבוצות עם רצף פעיל</span></div>
       </div>
-      <p class="calc-note">מודל הערכה להדגמה בלבד — הנחות תכנון לשיחה על פיילוט, לא נתונים שנמדדו ולא התחייבות לתוצאות.</p>
-      <button type="button" class="btn" id="calcCta">התחילו שיחה על פיילוט כזה ←</button>
+      <p class="calc-note">הערכה להדגמה בלבד: הנחות תכנון לשיחה על פיילוט. לא נתונים שנמדדו ולא הבטחה לתוצאות.</p>
+      <button type="button" class="btn" id="calcCta">בואו נדבר על פיילוט כזה ←</button>
     </div>
 
     <div class="card cta-card">
-      <h3>על מה תרצו לדבר?</h3>
+      <h3>על מה בא לכם לדבר?</h3>
       <div class="cta-grid">
-        <button class="cta-chip" data-goto="form" data-type="invest">💰 השקעה / מענק</button>
-        <button class="cta-chip" data-goto="form" data-type="sponsor">🏆 חסות ומכירות</button>
-        <button class="cta-chip" data-goto="form" data-type="youth">🎓 בית ספר / עמותה</button>
-        <button class="cta-chip" data-goto="form" data-type="content_tech">🧩 תוכן וקהילה</button>
+        <button class="cta-chip" data-goto="form" data-type="invest"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>השקעה / מענק</button>
+        <button class="cta-chip" data-goto="form" data-type="sponsor"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg>חסות ומותגים</button>
+        <button class="cta-chip" data-goto="form" data-type="youth"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg>בית ספר / עמותה</button>
+        <button class="cta-chip" data-goto="form" data-type="content_tech"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>תוכן וקהילה</button>
       </div>
-      <button class="btn" data-goto="form">שליחת הצעה ←</button>
+      <button class="btn" data-goto="form">ספרו לנו מה בראש שלכם ←</button>
     </div>
   </section>
 
@@ -1074,36 +1203,36 @@
   <section class="panel" id="panel-updates" role="tabpanel" aria-labelledby="tab-updates">
     <h2>עדכונים</h2>
     <div class="card roadmap-card">
-      <div class="subhead" style="margin-top:0"><span>🗺️ מפת הדרכים</span><em class="pill-model">כיוון עבודה · ללא תאריכים</em></div>
+      <div class="subhead" style="margin-top:0"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת דרכים</span><em class="pill-model">כיוון עבודה · ללא תאריכים</em></div>
       <ol class="roadmap" id="roadmap">
         <li class="rm done">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true">✓</span><span class="rm-txt"><span class="rm-k">שלב 1 · הושלם</span><span class="rm-t">חזון ליבה ומיתוג</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>גיבוש החזון: RPG שמחובר לחיים האמיתיים, שבו כל משימה אמיתית מקדמת רמה. זהות המותג <bdi>LEVEXp</bdi> — הלוגו, הצבעים והשפה החזותית.</p></div></div>
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 1 · הושלם</span><span class="rm-t">חזון ומיתוג</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>הגדרנו את החזון: RPG שמחובר לחיים האמיתיים, שבו כל משימה אמיתית מקדמת רמה. ובנינו את הזהות של <bdi>LEVEXp</bdi>: לוגו, צבעים ושפה חזותית.</p></div></div>
         </li>
         <li class="rm active">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true">2</span><span class="rm-txt"><span class="rm-k">שלב 2 · עכשיו כאן</span><span class="rm-t">MVP וחלון ראווה לשותפים</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>בניית גרסת MVP לשחקן יחיד, ופיתוח חלון הראווה הזה לשותפים — כולל סימולטור אינטראקטיבי וערוץ שותפים. כאן אנחנו נמצאים עכשיו, וזה הזמן להשפיע על המוצר.</p></div></div>
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-core"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 2 · אנחנו כאן</span><span class="rm-t">MVP וחלון ראווה לשותפים</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>בונים MVP לשחקן יחיד ואת חלון הראווה הזה: סימולטור אינטראקטיבי וערוץ שותפים. זה הזמן להשפיע על המוצר.</p></div></div>
         </li>
         <li class="rm next">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true">3</span><span class="rm-txt"><span class="rm-k">שלב 3 · בהמשך</span><span class="rm-t">פיילוט קהילתי ראשון בישראל</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>פיילוט סגור ומודד עם קבוצה קטנה של בני נוער דוברי עברית, יחד עם שותף מוסדי או קהילתי. דגש על פרטיות ובטיחות של קטינים מהיום הראשון.</p></div></div>
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 3 · בהמשך</span><span class="rm-t">פיילוט ראשון בישראל</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>פיילוט סגור ומדיד עם קבוצה קטנה של בני נוער דוברי עברית, יחד עם שותף מוסדי או קהילתי. פרטיות ובטיחות של קטינים — מהיום הראשון.</p></div></div>
         </li>
         <li class="rm next">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true">4</span><span class="rm-txt"><span class="rm-k">שלב 4 · בהמשך</span><span class="rm-t">מערכת שותפים וצמיחה</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>הרחבה לפי תוצאות הפיילוט: אתגרים בחסות, מקומות ממותגים במפה ותגמולים בעולם האמיתי — יחד עם בתי ספר, רשויות, מותגים ושותפים אסטרטגיים.</p></div></div>
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 4 · בהמשך</span><span class="rm-t">שותפים וצמיחה</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>הרחבה לפי תוצאות הפיילוט: אתגרים בחסות, מקומות ממותגים במפה ותגמולים בעולם האמיתי — עם בתי ספר, רשויות, מותגים ושותפים אסטרטגיים.</p></div></div>
         </li>
       </ol>
     </div>
     <div class="timeline">
       <div class="card event">
         <span class="tag">רשומה ראשונית · טיוטה</span>
-        <h3>פתיחת ערוץ השותפים של LEVEXp</h3>
-        <p class="muted small">כאן יפורסמו עדכוני פיתוח של <bdi>LEVEXp</bdi>. זו רשומת פתיחה ראשונית — עדכונים אמיתיים יתווספו בהמשך.</p>
+        <h3>ערוץ השותפים של LEVEXp נפתח</h3>
+        <p class="muted small">כאן יתפרסמו עדכוני פיתוח של <bdi>LEVEXp</bdi>. זו רשומת פתיחה, ועדכונים אמיתיים יצטרפו בהמשך.</p>
       </div>
       <div class="card event">
         <span class="tag">מקום שמור לעדכון הבא</span>
-        <h3>העדכון הבא יגיע בקרוב</h3>
-        <p class="muted small">עקבו אחרי ערוץ השותפים כדי לא לפספס.</p>
+        <h3>העדכון הבא בדרך</h3>
+        <p class="muted small">הישארו בערוץ השותפים ותקבלו אותו ראשונים.</p>
       </div>
     </div>
   </section>
@@ -1111,57 +1240,57 @@
   <!-- FORM -->
   <section class="panel" id="panel-form" role="tabpanel" aria-labelledby="tab-form">
     <div class="card" id="formCard">
-      <h2>שליחת הצעה</h2>
-      <p class="muted small">ספרו לנו על עצמכם ועל הרעיון. נחזור אליכם בהקדם.</p>
+      <h2>ספרו לנו מה בראש שלכם</h2>
+      <p class="muted small">כמה שורות מספיקות. נחזור אליכם בהקדם.</p>
       <form id="proposalForm" novalidate>
-        <label for="f-name">שם <span class="req">*</span></label>
-        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="השם שלך">
-        <p class="err" data-err="name">נא למלא שם</p>
+        <label for="f-name">איך קוראים לך? <span class="req">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="שם מלא או שם פרטי">
+        <p class="err" data-err="name">נשמח לדעת איך לקרוא לך</p>
 
         <label for="f-org">ארגון / תפקיד</label>
-        <input id="f-org" name="org" type="text" autocomplete="organization" maxlength="120" placeholder="למשל: עמותה, בית ספר, חברה — ותפקיד">
+        <input id="f-org" name="org" type="text" autocomplete="organization" maxlength="120" placeholder="למשל: רכזת נוער ברשות, מייסד סטארטאפ, מורה">
 
-        <label for="f-contact">איש קשר <span class="req">*</span></label>
+        <label for="f-contact">איך נחזור אליכם? <span class="req">*</span></label>
         <input id="f-contact" name="contact" type="text" maxlength="120" placeholder="טלפון, אימייל או @username בטלגרם">
-        <p class="err" data-err="contact">נא להשאיר דרך ליצור קשר</p>
+        <p class="err" data-err="contact">השאירו דרך אחת לחזור אליכם</p>
 
-        <label for="f-type">סוג שיתוף הפעולה <span class="req">*</span></label>
+        <label for="f-type">על מה נדבר? <span class="req">*</span></label>
         <select id="f-type" name="type">
-          <option value="">בחירה…</option>
+          <option value="">בחרו…</option>
           <option value="invest">השקעה / מענק</option>
-          <option value="youth">בית ספר / עמותה / ארגון נוער</option>
-          <option value="sponsor">חסות ומכירות / מותג</option>
+          <option value="youth">בית ספר / עמותה / תנועת נוער</option>
+          <option value="sponsor">חסות ומותגים</option>
           <option value="content_tech">תוכן, קהילה וטכנולוגיה</option>
-          <option value="pilot">פיילוט / בדיקה</option>
-          <option value="other">אחר</option>
+          <option value="pilot">פיילוט / ניסוי משותף</option>
+          <option value="other">משהו אחר</option>
         </select>
-        <p class="err" data-err="type">נא לבחור סוג שיתוף פעולה</p>
+        <p class="err" data-err="type">בחרו על מה נדבר</p>
 
-        <label for="f-details">פירוט ההצעה <span class="req">*</span></label>
-        <textarea id="f-details" name="details" maxlength="1500" placeholder="מה הרעיון? מה הייתם רוצים לעשות יחד?"></textarea>
+        <label for="f-details">מה הרעיון? <span class="req">*</span></label>
+        <textarea id="f-details" name="details" maxlength="1500" placeholder="ספרו בכמה שורות מה בראש שלכם ומה אפשר לבנות ביחד."></textarea>
         <div class="counter"><span id="detailsCount">0</span>/1500</div>
-        <p class="err" data-err="details">נא לפרט את ההצעה (לפחות 10 תווים)</p>
+        <p class="err" data-err="details">עוד כמה מילים, לפחות 10 תווים</p>
 
-        <button class="btn" type="submit" id="submitBtn">שליחת ההצעה</button>
+        <button class="btn has-ico" type="submit" id="submitBtn"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg>שליחת ההצעה</button>
         <p class="note" id="envNote"></p>
       </form>
     </div>
 
     <div class="card share-strip" id="shareStripForm">
-      <div class="icon" aria-hidden="true">🤝</div>
+      <div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></div>
       <div class="share-txt">
-        <h3>שתפו את <bdi>LEVEXp</bdi> עם שותף</h3>
-        <p class="muted small">מכירים מישהו שכדאי לו להכיר את <bdi>LEVEXp</bdi>? שלחו לו הזמנה מוכנה לערוץ השותפים.</p>
+        <h3>מכירים שותף שצריך להכיר את <bdi>LEVEXp</bdi>?</h3>
+        <p class="muted small">שולחים לו הזמנה מוכנה לערוץ השותפים, בלחיצה אחת.</p>
       </div>
       <div class="share-actions">
-        <button type="button" class="share-go" data-share>↗️ שתפו</button>
-        <button type="button" class="share-copy" data-copy-invite>העתיקו טקסט לשליחה</button>
+        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>שתפו</button>
+        <button type="button" class="share-copy" data-copy-invite><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>העתקת ההזמנה</button>
       </div>
     </div>
 
     <div class="card success" id="successCard" hidden>
-      <div class="big" aria-hidden="true">✅</div>
-      <h2 id="successTitle">ההצעה נשלחה!</h2>
+      <div class="big" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></div>
+      <h2 id="successTitle">ההצעה בדרך אלינו!</h2>
       <p class="muted" id="successText"></p>
       <pre class="summary" id="successSummary" hidden></pre>
       <button class="btn secondary" type="button" id="copyBtn" hidden>העתקת ההצעה</button>
@@ -1228,16 +1357,16 @@
 
   var TYPE_LABELS = {
     invest: "השקעה / מענק",
-    youth: "בית ספר / עמותה / ארגון נוער",
-    sponsor: "חסות ומכירות / מותג",
+    youth: "בית ספר / עמותה / תנועת נוער",
+    sponsor: "חסות ומותגים",
     content_tech: "תוכן, קהילה וטכנולוגיה",
-    pilot: "פיילוט / בדיקה",
-    other: "אחר"
+    pilot: "פיילוט / ניסוי משותף",
+    other: "משהו אחר"
   };
 
   envNote.textContent = inTelegram
     ? "ההצעה תישלח ישירות לצוות LEVEXp דרך הבוט."
-    : "הדף נפתח בדפדפן רגיל. כדי לשלוח את ההצעה ישירות, פתחו את הדף מתוך הבוט בטלגרם — או העתיקו את ההצעה ושלחו אותה לבוט.";
+    : "הדף נפתח בדפדפן רגיל. כדי לשלוח ישירות, פתחו אותו מתוך הבוט בטלגרם, או העתיקו את ההצעה ושלחו אותה לבוט.";
 
   details.addEventListener("input", function () { detailsCount.textContent = String(details.value.length); });
 
@@ -1280,12 +1409,12 @@
     var sum = document.getElementById("successSummary");
     var copy = document.getElementById("copyBtn");
     if (mode === "telegram") {
-      title.textContent = "ההצעה נשלחה!";
-      text.textContent = "תודה! ההצעה הועברה לצוות LEVEXp. החלון ייסגר בעוד רגע.";
+      title.textContent = "ההצעה בדרך אלינו!";
+      text.textContent = "תודה! ההצעה הגיעה לצוות LEVEXp ונחזור אליכם בהקדם. החלון ייסגר בעוד רגע.";
       sum.hidden = true; copy.hidden = true;
     } else {
       title.textContent = "ההצעה מוכנה";
-      text.textContent = "הדף נפתח מחוץ לטלגרם, ולכן ההצעה לא נשלחה אוטומטית. אפשר להעתיק אותה ולשלוח לבוט של LEVEXp בטלגרם.";
+      text.textContent = "הדף נפתח מחוץ לטלגרם, ולכן ההצעה לא נשלחה אוטומטית. העתיקו אותה ושלחו לבוט של LEVEXp בטלגרם.";
       sum.textContent = summaryText(d);
       sum.hidden = false; copy.hidden = false;
     }
@@ -1331,11 +1460,11 @@
   document.getElementById("copyBtn").addEventListener("click", function () {
     var txt = document.getElementById("successSummary").textContent;
     var btn = this;
-    function done() { btn.textContent = "הועתק ✓"; haptic("success"); }
+    function done() { btn.textContent = "הועתק"; haptic("success"); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(done, function () { btn.textContent = "אפשר להעתיק ידנית מהתיבה"; });
+      navigator.clipboard.writeText(txt).then(done, function () { btn.textContent = "סמנו והעתיקו ידנית מהתיבה"; });
     } else {
-      btn.textContent = "אפשר להעתיק ידנית מהתיבה";
+      btn.textContent = "סמנו והעתיקו ידנית מהתיבה";
     }
   });
 
@@ -1403,7 +1532,7 @@
       stage.classList.add('burst');
       if (ring) { ring.classList.remove('animate'); void ring.offsetWidth; ring.classList.add('animate'); }
       sparks(bonus ? 18 : 10);
-      xp(bonus ? '✨ +10 XP · שותף סקרן!' : '+1 XP', bonus);
+      xp(bonus ? '+10 XP · שותף סקרן!' : '+1 XP', bonus);
       try { var h = hf(); if (h) { if (bonus) h.notificationOccurred('success'); else h.impactOccurred('light'); } } catch (e) {}
       setTimeout(function () { stage.classList.remove('burst'); }, 260);
     }
@@ -1426,17 +1555,17 @@
     var tgw = (window.Telegram && window.Telegram.WebApp) || null;
     function hap(kind) { try { var h = tgw && tgw.HapticFeedback; if (!h) return; if (kind === 'success') h.notificationOccurred('success'); else if (kind === 'warn') h.notificationOccurred('warning'); else h.impactOccurred(kind || 'light'); } catch (e) {} }
     var QUESTS = [
-      { id: 'study', ic: '📚', c: '#38bdf8', t: 'ללמוד 20 דקות בלי טלפון', p: 'מרכז לימוד', xp: 35, item: '🎒 תרמיל פוקוס' },
-      { id: 'walk', ic: '🚶', c: '#ff7a45', t: 'הליכה של 15 דקות באוויר הפתוח', p: 'בית', xp: 30, item: '👟 נעלי אנרגיה' },
-      { id: 'help', ic: '🤝', c: '#2ef2c4', t: 'לעזור לחבר או לשכן', p: 'פארק קהילתי', xp: 40, item: '🌟 תג עזרה הדדית' },
-      { id: 'create', ic: '🎨', c: '#ffc23d', t: 'ליצור משהו משלך — ציור, קוד או מוזיקה', p: 'סדנת היצירה', xp: 45, item: '🎨 מברשת ניאון' },
-      { id: 'goal', ic: '🎯', c: '#d26bff', t: 'להציב מטרה לשבוע ולשתף חבר', p: 'בית', xp: 50, item: '🧭 מצפן המטרות' }
+      { id: 'study', ic: 'book', c: '#38bdf8', t: '20 דקות של למידה, טלפון בצד', p: 'מרכז לימוד', xp: 35, item: { n: 'תרמיל פוקוס', ic: 'pack' } },
+      { id: 'walk', ic: 'route', c: '#ff7a45', t: '15 דקות הליכה באוויר הפתוח', p: 'בית', xp: 30, item: { n: 'נעלי אנרגיה', ic: 'boot' } },
+      { id: 'help', ic: 'heart', c: '#2ef2c4', t: 'לעזור לחבר או לשכן במשהו אמיתי', p: 'פארק קהילתי', xp: 40, item: { n: 'תג עזרה הדדית', ic: 'medal' } },
+      { id: 'create', ic: 'brush', c: '#ffc23d', t: 'ליצור משהו משלכם: ציור, קוד או מוזיקה', p: 'סדנת היצירה', xp: 45, item: { n: 'מברשת ניאון', ic: 'brush' } },
+      { id: 'goal', ic: 'target', c: '#d26bff', t: 'לקבוע מטרה לשבוע ולשתף חבר', p: 'בית', xp: 50, item: { n: 'מצפן המטרות', ic: 'compass' } }
     ];
     var LOC = {
-      home: { n: 'בית', d: 'כאן מתחילים: תוכנית יומית, הרגלים ומטרות אישיות.' },
-      study: { n: 'מרכז לימוד', d: 'משימות ידע ולמידה — בלי הסחות, בקצב שלך.' },
-      park: { n: 'פארק קהילתי', d: 'תנועה, אוויר פתוח ועזרה לאחרים.' },
-      workshop: { n: 'סדנת היצירה', d: 'ציור, קוד, מוזיקה — מקום לבטא את עצמך.' }
+      home: { n: 'בית', d: 'הבסיס שלך: תוכנית יומית, הרגלים ומטרות אישיות.', ic: 'home' },
+      study: { n: 'מרכז לימוד', d: 'ללמוד בלי הסחות, בקצב שלך.', ic: 'book' },
+      park: { n: 'פארק קהילתי', d: 'לזוז, לנשום אוויר ולעזור למי שבסביבה.', ic: 'leaf' },
+      workshop: { n: 'סדנת היצירה', d: 'ציור, קוד, מוזיקה — כאן יוצרים משהו אמיתי.', ic: 'forge' }
     };
     var S;
     var qWrap = document.getElementById('quests'), inv = document.getElementById('inv');
@@ -1450,7 +1579,7 @@
         b.type = 'button';
         b.className = 'quest' + (S.done[q.id] ? ' done' : '');
         b.style.setProperty('--c', q.c);
-        b.innerHTML = '<span class="q-ic">' + q.ic + '</span><span class="q-t">' + q.t + '<small>📍 ' + q.p + ' · פרס: ' + q.item + '</small></span><span class="q-xp">' + (S.done[q.id] ? '✓ ' : '+') + q.xp + ' XP</span>';
+        b.innerHTML = '<span class="q-ic">' + lxIc(q.ic) + '</span><span class="q-t">' + q.t + '<small>' + lxIc('pin') + q.p + ' · פרס: ' + q.item.n + '</small></span><span class="q-xp">' + (S.done[q.id] ? lxIc('check2', 'sm') : '+') + q.xp + ' XP</span>';
         b.addEventListener('click', function (ev) { complete(q, b, ev); });
         qWrap.appendChild(b);
       });
@@ -1467,7 +1596,7 @@
       Array.prototype.forEach.call(root.querySelectorAll('.loc[data-need]'), function (l) {
         var need = +l.dataset.need, open = lv >= need;
         l.classList.toggle('locked', !open);
-        l.querySelector('.loc-s').textContent = open ? 'נפתח ✨' : '🔒 רמה ' + need;
+        l.querySelector('.loc-s').innerHTML = open ? lxIc('spark', 'sm') + 'נפתח' : lxIc('lock', 'sm') + 'רמה ' + need;
       });
       var pb = el('playerBadge');
       if (pb) {
@@ -1485,7 +1614,7 @@
       }
       if (full) {
         renderQuests();
-        inv.innerHTML = '<span class="muted small" id="invEmpty">עוד ריק — השלימו משימה ראשונה כדי לקבל פריט.</span>';
+        inv.innerHTML = '<span class="muted small" id="invEmpty">התרמיל עוד ריק. הפריט הראשון מחכה במשימה הראשונה.</span>';
       }
     }
     function floatXP(text, ev) {
@@ -1497,7 +1626,7 @@
       setTimeout(function () { f.remove(); }, 1250);
     }
     var tt;
-    function toast(msg) { var t = el('simToast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 2300); }
+    function toast(msg, icon) { var t = el('simToast'); t.innerHTML = (icon ? lxIc(icon) : '') + '<span class="t-msg"></span>'; t.lastChild.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 2300); }
     function confetti() {
       var cs = ['#e81cff', '#7c3aed', '#22e1ff', '#ffd23d', '#2ef2c4'];
       for (var i = 0; i < 40; i++) {
@@ -1509,7 +1638,7 @@
       }
     }
     function complete(q, btn, ev) {
-      if (S.done[q.id]) { hap('warn'); toast('המשימה כבר הושלמה היום ✓'); return; }
+      if (S.done[q.id]) { hap('warn'); toast('המשימה הזו כבר סומנה היום', 'check'); return; }
       var before = level(S.xp);
       S.done[q.id] = true; S.xp += q.xp; S.coins += Math.round(q.xp / 5); S.items.push(q.item);
       hap('medium');
@@ -1517,21 +1646,21 @@
       var hud = el('hud'); hud.classList.remove('flash'); void hud.offsetWidth; hud.classList.add('flash');
       renderQuests(); render(false);
       var empty = el('invEmpty'); if (empty) empty.remove();
-      var it = document.createElement('span'); it.className = 'item'; it.textContent = q.item; inv.appendChild(it);
+      var it = document.createElement('span'); it.className = 'item'; it.innerHTML = lxIc(q.item.ic) + '<span></span>'; it.lastChild.textContent = q.item.n; inv.appendChild(it);
       var after = level(S.xp);
       if (after > before) {
         var loc = after === 2 ? 'park' : 'workshop';
         setTimeout(function () {
           var l = root.querySelector('.loc[data-loc="' + loc + '"]');
           if (l) { l.classList.remove('unlocking'); void l.offsetWidth; l.classList.add('unlocking'); }
-          el('lvlUpTitle').textContent = 'עלית לרמה ' + after + '!';
-          el('lvlUpText').textContent = 'נפתח מקום חדש במפה: ' + LOC[loc].n + ' ' + (loc === 'park' ? '🌿' : '⚡');
+          el('lvlUpTitle').textContent = 'עליתם לרמה ' + after + '!';
+          el('lvlUpText').innerHTML = 'נפתח מקום חדש במפה: <b style="white-space:nowrap">' + lxIc(LOC[loc].ic, 'sm') + LOC[loc].n + '</b>';
           el('lvlUp').hidden = false; confetti(); hap('success');
         }, 650);
       } else if (Object.keys(S.done).length === QUESTS.length) {
-        setTimeout(function () { toast('🏆 כל משימות היום הושלמו — יום מושלם!'); hap('success'); }, 500);
+        setTimeout(function () { toast('יום מושלם! כל המשימות הושלמו', 'trophy'); hap('success'); }, 500);
       } else {
-        toast('קיבלת: ' + q.item + ' · +' + Math.round(q.xp / 5) + ' ניצוצות');
+        toast('קיבלתם: ' + q.item.n + ' · +' + Math.round(q.xp / 5) + ' ניצוצות', q.item.ic);
       }
     }
     el('lvlUpOk').addEventListener('click', function () { el('lvlUp').hidden = true; hap('light'); });
@@ -1539,11 +1668,11 @@
     Array.prototype.forEach.call(root.querySelectorAll('.loc'), function (l) {
       l.addEventListener('click', function () {
         var L = LOC[l.dataset.loc];
-        if (l.classList.contains('locked')) { hap('warn'); toast('🔒 ' + L.n + ' ייפתח ברמה ' + l.dataset.need + ' — השלימו עוד משימות'); }
-        else { hap('light'); toast('📍 ' + L.n + ': ' + L.d); }
+        if (l.classList.contains('locked')) { hap('warn'); toast(L.n + ': נפתח ברמה ' + l.dataset.need + '. עוד כמה משימות ואתם שם.', 'lock'); }
+        else { hap('light'); toast(L.n + ': ' + L.d, L.ic); }
       });
     });
-    el('simReset').addEventListener('click', function () { hap('light'); reset(); toast('ההדגמה אופסה — אפשר להתחיל מחדש'); });
+    el('simReset').addEventListener('click', function () { hap('light'); reset(); toast('ההדגמה אופסה. אפשר לשחק שוב.', 'reset'); });
     reset();
   })();
 
@@ -1748,7 +1877,7 @@
       sfxBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         sfxEnabled = !sfxEnabled;
-        sfxBtn.textContent = sfxEnabled ? '🔊' : '🔇';
+        sfxBtn.innerHTML = lxIc(sfxEnabled ? 'sound-on' : 'sound-off'); sfxBtn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
         sfxBtn.classList.toggle('on', sfxEnabled);
         if (sfxEnabled) playChime();
         try { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged(); } catch (_) {}
@@ -1855,7 +1984,7 @@
     gt.className = 'toast global'; gt.id = 'globalToast'; gt.setAttribute('role', 'status'); gt.setAttribute('aria-live', 'polite');
     document.body.appendChild(gt);
     var gtt;
-    window.lxToast = function (msg) { gt.textContent = msg; gt.classList.add('show'); clearTimeout(gtt); gtt = setTimeout(function () { gt.classList.remove('show'); }, 2400); };
+    window.lxToast = function (msg, icon) { gt.innerHTML = icon ? lxIc(icon) : ''; gt.appendChild(document.createTextNode(msg)); gt.classList.add('show'); clearTimeout(gtt); gtt = setTimeout(function () { gt.classList.remove('show'); }, 2400); };
 
     // scroll progress
     var sp = document.getElementById('scrollProgress');
@@ -1919,7 +2048,7 @@
 
     // share
     var SHARE_URL = 'https://t.me/+CSupudJqdlVjYWVk';
-    var SHARE_TEXT = 'היי! רוצה להכיר את LEVEXp — משחק RPG שבו החיים האמיתיים הם המשחק, וכל משימה אמיתית מקדמת רמה. זה ערוץ השותפים שלנו, שווה להציץ:';
+    var SHARE_TEXT = 'היי! מצאתי את LEVEXp: RPG שהשכונה האמיתית היא המפה שלו. לימוד, תנועה, יצירה ועזרה לאחרים הופכים למשימות, XP ורמות. הוא עדיין בבנייה והצוות פתוח לשיתופי פעולה עם בתי ספר, מותגים וקרנות. שווה הצצה בערוץ השותפים:';
     var INVITE = SHARE_TEXT + '\n' + SHARE_URL;
     function copyText(txt, ok) {
       function fallback() {
@@ -1941,7 +2070,7 @@
           try { tgw.openTelegramLink(tgShare); return; } catch (e) {}
         }
         if (navigator.share) {
-          navigator.share({ title: 'LEVEXp · שותפים', text: SHARE_TEXT, url: SHARE_URL }).catch(function () {});
+          navigator.share({ title: 'LEVEXp · ערוץ השותפים', text: SHARE_TEXT, url: SHARE_URL }).catch(function () {});
           return;
         }
         window.open(tgShare, '_blank', 'noopener');
@@ -1949,7 +2078,7 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy-invite]'), function (b) {
       b.addEventListener('click', function () {
-        copyText(INVITE, function () { hap('success'); window.lxToast('הועתק! מוכן לשליחה ✨'); });
+        copyText(INVITE, function () { hap('success'); window.lxToast('ההזמנה הועתקה, אפשר לשלוח', 'check'); });
       });
     });
 
@@ -1957,8 +2086,8 @@
     var size = document.getElementById('calcSize');
     if (size) {
       var MODEL = {
-        youth: { label: 'בית ספר / עירייה', type: 'youth', q: 7.0, h: 0.45, c: 25 },
-        sponsor: { label: 'מותג / נותן חסות', type: 'sponsor', q: 5.0, h: 0.35, c: 30 },
+        youth: { label: 'בית ספר / רשות', type: 'youth', q: 7.0, h: 0.45, c: 25 },
+        sponsor: { label: 'מותג / חסות', type: 'sponsor', q: 5.0, h: 0.35, c: 30 },
         strategic: { label: 'שותף אסטרטגי', type: 'pilot', q: 6.0, h: 0.40, c: 20 }
       };
       var ptype = 'youth';
@@ -2021,7 +2150,7 @@
           d.dispatchEvent(new Event('input'));
         }
         var tab = document.getElementById('tab-form'); if (tab) tab.click();
-        setTimeout(function () { window.lxToast('מילאנו את הטופס לפי הפיילוט שבחרתם ✨'); }, 350);
+        setTimeout(function () { window.lxToast('מילאנו את הטופס לפי הפיילוט שבחרתם', 'check'); }, 350);
       });
       recalc();
     }
