@@ -903,33 +903,45 @@
   .vp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 12px; }
   .vp-head h2 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; }
   .vp-head .vp-hint { font-size: 12px; color: var(--lx-text-muted); white-space: nowrap; }
-  .vp-stage { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; padding: 0; border: 0; cursor: zoom-in; background: #050818; box-shadow: 0 0 0 1px rgba(127,243,255,.18), 0 14px 40px rgba(34,225,255,.16), 0 6px 30px rgba(232,28,255,.12); -webkit-tap-highlight-color: transparent; }
-  .vp-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.035); transition: opacity .7s ease, transform 1.2s cubic-bezier(.22,1,.36,1); pointer-events: none; }
-  .vp-layer.on { opacity: 1; transform: none; }
-  .vp-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(3,4,12,0) 45%, rgba(3,4,12,.82) 100%); }
-  .vp-badge { position: absolute; top: 10px; right: 10px; z-index: 2; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: #e6f0ff; padding: 5px 10px; border-radius: 99px; background: rgba(8,12,36,.45); border: 1px solid rgba(127,243,255,.35); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); }
-  .vp-live { position: absolute; top: 10px; left: 10px; z-index: 2; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #e6f0ff; padding: 5px 9px; border-radius: 99px; background: rgba(8,12,36,.45); border: 1px solid rgba(232,28,255,.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: opacity .4s ease; }
-  .vp-live i { width: 7px; height: 7px; border-radius: 50%; background: #e81cff; box-shadow: 0 0 8px #e81cff; animation: vpPulse 1.6s ease-in-out infinite; }
-  .vp-live.off { opacity: 0; }
-  @keyframes vpPulse { 50% { opacity: .35; transform: scale(.8); } }
-  .vp-cap { position: absolute; right: 14px; left: 52px; bottom: 11px; z-index: 2; text-align: right; pointer-events: none; }
-  .vp-cap b { display: block; font-size: 16px; line-height: 1.3; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
-  .vp-cap span { display: block; font-size: 12.5px; line-height: 1.4; color: #cfe0ff; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
-  .vp-cap.swap { animation: vpCap .5s ease; }
-  @keyframes vpCap { from { opacity: 0; transform: translateY(6px); } }
-  .vp-zoom { position: absolute; bottom: 12px; left: 12px; z-index: 3; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(8,12,36,.5); border: 1px solid rgba(127,243,255,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .vp-stage { position: relative; width: 100%; height: 440px; border-radius: 16px; overflow: hidden; background: #050818; box-shadow: 0 0 0 1px rgba(127,243,255,.18), 0 14px 40px rgba(34,225,255,.16), 0 6px 30px rgba(232,28,255,.12); transition: height .5s cubic-bezier(.22,1,.36,1); }
+  .vp-layer { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+  .vp-layer.on { opacity: 1; }
+  .vp-bg { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); object-fit: cover; filter: blur(18px) saturate(1.2) brightness(.55); }
+  .vp-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+  .vp-open { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .vp-badge { position: absolute; top: 10px; right: 10px; z-index: 2; pointer-events: none; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #e6f0ff; padding: 5px 11px; border-radius: 99px; background: rgba(8,12,36,.62); border: 1px solid rgba(127,243,255,.4); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); transition: opacity .25s ease; }
+  .vp-badge.kind-real { color: #ffe9a8; border-color: rgba(255,210,61,.75); background: rgba(40,28,4,.62); }
+  .vp-badge.kind-concept { color: #d8eaff; border-color: rgba(180,123,255,.6); }
+  .vp-badge.kind-teaser { color: #ffd6ff; border-color: rgba(232,28,255,.55); }
+  .vp-badge.swap { opacity: 0; }
+  .vp-mute { position: absolute; top: 50px; right: 10px; z-index: 3; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; font: inherit; color: #fff; cursor: pointer; background: rgba(8,12,36,.72); border: 1px solid rgba(232,28,255,.65); box-shadow: 0 0 0 0 rgba(232,28,255,.5); animation: vpMutePulse 2.4s ease-out infinite; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-tap-highlight-color: transparent; transition: opacity .3s ease, transform .15s ease; }
+  .vp-mute:active { transform: scale(.92); }
+  .vp-mute .lx-ico { width: 20px; height: 20px; margin: 0; color: var(--lx-cyan-soft); }
+  .vp-mute span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .vp-mute.on { border-color: rgba(34,225,255,.75); animation: none; }
+  .vp-mute.hide { opacity: 0; pointer-events: none; }
+  @keyframes vpMutePulse { 0% { box-shadow: 0 0 0 0 rgba(232,28,255,.5); } 70%, 100% { box-shadow: 0 0 0 11px rgba(232,28,255,0); } }
+  .vp-zoom { position: absolute; bottom: 10px; left: 10px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; background: rgba(8,12,36,.55); border: 1px solid rgba(127,243,255,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .vp-zoom svg { width: 15px; height: 15px; fill: none; stroke: #7ff3ff; stroke-width: 2; stroke-linecap: round; }
-  .vp-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-  .vp-th { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 5px; padding: 0 0 6px; border-radius: 12px; overflow: hidden; cursor: pointer; font: inherit; color: var(--lx-text-2); background: rgba(10,16,48,.7); border: 1px solid #1b2660; transition: border-color .25s ease, box-shadow .25s ease, color .25s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+  .vp-cap { margin: 12px 2px 0; text-align: right; min-height: 3.9em; }
+  .vp-cap b { display: block; font-size: 16px; line-height: 1.3; color: #fff; }
+  .vp-cap span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--lx-text-2); }
+  .vp-cap.swap { animation: vpCap .5s ease; }
+  @keyframes vpCap { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  .vp-strip { display: flex; gap: 8px; margin: 10px -2px 0; padding: 2px 2px 6px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .vp-strip::-webkit-scrollbar { display: none; }
+  .vp-th { position: relative; flex: 0 0 92px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: stretch; gap: 5px; padding: 0 0 6px; border-radius: 12px; overflow: hidden; cursor: pointer; font: inherit; color: var(--lx-text-2); background: rgba(10,16,48,.7); border: 1px solid #1b2660; transition: border-color .25s ease, box-shadow .25s ease, color .25s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
   .vp-th:active { transform: scale(.96); }
-  .vp-th img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: saturate(.75) brightness(.8); transition: filter .3s ease; }
-  .vp-th span { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; line-height: 1.2; padding: 0 3px; text-align: center; min-height: 2.4em; }
-  .vp-th .lx-ico { width: 13px; height: 13px; flex: 0 0 13px; color: var(--lx-cyan); }
+  .vp-thimg { position: relative; display: block; }
+  .vp-thimg img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: saturate(.75) brightness(.8); transition: filter .3s ease; }
+  .vp-thl { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; line-height: 1.2; padding: 0 4px; text-align: center; min-height: 2.4em; }
+  .vp-th .lx-ico { width: 13px; height: 13px; flex: 0 0 13px; margin: 0; color: var(--lx-cyan); }
   .vp-th[aria-selected="true"] { color: #fff; border-color: rgba(34,225,255,.85); box-shadow: 0 0 0 1px rgba(34,225,255,.4), 0 0 16px rgba(34,225,255,.3); }
   .vp-th[aria-selected="true"] img { filter: none; }
   .vp-th .vp-play { position: absolute; top: 5px; left: 5px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: rgba(4,6,15,.6); border: 1px solid rgba(232,28,255,.6); }
   .vp-th .vp-play::before { content: ""; border-style: solid; border-width: 4px 0 4px 6px; border-color: transparent transparent transparent #fff; margin-left: 2px; }
-  .vp-note { margin: 10px 2px 0; font-size: 11.5px; color: var(--lx-text-muted); }
+  .vp-th .vp-tag { position: absolute; top: 5px; right: 5px; font-style: normal; font-size: 9.5px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 99px; color: #2a1d00; background: linear-gradient(90deg, #ffd23d, #ffb347); }
+  .vp-note { margin: 6px 2px 0; font-size: 11.5px; line-height: 1.5; color: var(--lx-text-muted); }
   .vp-lb { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: calc(20px + var(--safe-top)) 14px calc(20px + var(--safe-bottom)); background: rgba(3,4,12,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
   .vp-lb.open { opacity: 1; visibility: visible; }
   .vp-lb-media { width: 100%; max-width: 1100px; max-height: 72vh; display: flex; justify-content: center; }
@@ -939,9 +951,29 @@
   .vp-lb-cap b { display: block; font-size: 18px; color: #fff; }
   .vp-lb-cap span { display: block; font-size: 14px; color: var(--lx-text-2); margin-top: 3px; }
   .vp-lb-cap small { display: inline-block; margin-top: 8px; font-size: 11.5px; color: var(--lx-text-muted); padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(127,243,255,.25); }
+  .vp-lb-cap small.kind-real { color: #ffe9a8; border-color: rgba(255,210,61,.6); }
   .vp-lb-x { position: absolute; top: calc(14px + var(--safe-top)); right: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(10,16,48,.8); border: 1px solid rgba(127,243,255,.4); }
   .vp-lb-x svg { width: 18px; height: 18px; fill: none; stroke: #7ff3ff; stroke-width: 2.2; stroke-linecap: round; }
-  @media (prefers-reduced-motion: reduce) { .vp-layer, .vp-lb, .vp-lb-media img, .vp-lb-media video { transition: none; } .vp-live i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .vp-layer, .vp-stage, .vp-lb, .vp-lb-media img, .vp-lb-media video { transition: none; } .vp-cap.swap, .vp-mute { animation: none; } }
+
+  /* === founder & vision card === */
+  .founder { position: relative; overflow: hidden; padding: 18px 16px 16px; border: 1px solid rgba(180,123,255,.35); background: radial-gradient(120% 90% at 100% 0%, rgba(180,123,255,.18), transparent 60%), radial-gradient(100% 80% at 0% 100%, rgba(34,225,255,.12), transparent 60%), linear-gradient(180deg, rgba(14,20,58,.72), rgba(6,9,26,.78)); backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 10px 34px rgba(120,60,255,.14); }
+  .fd-eyebrow { direction: ltr; text-align: right; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; color: var(--lx-cyan-soft); margin-bottom: 8px; }
+  .founder h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+  .fd-by { margin: 6px 0 0; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--lx-gold); }
+  .fd-by .lx-ico { width: 16px; height: 16px; margin: 0; }
+  .fd-quote { margin: 14px 0 16px; padding: 2px 12px 2px 0; border-right: 2px solid transparent; border-image: linear-gradient(180deg, #b47bff, #22e1ff) 1; font-size: 14.5px; line-height: 1.65; color: var(--lx-text); }
+  .fd-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: relative; }
+  .fd-steps li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 9px 3px 8px; border-radius: 12px; background: rgba(8,12,36,.55); border: 1px solid rgba(127,243,255,.16); }
+  .fd-n { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--lx-text-muted); direction: ltr; }
+  .fd-ic { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--lx-cyan); background: rgba(34,225,255,.08); border: 1px solid rgba(34,225,255,.3); box-shadow: 0 0 14px rgba(34,225,255,.15); }
+  .fd-steps li:nth-child(2) .fd-ic { color: var(--lx-violet); border-color: rgba(180,123,255,.4); background: rgba(180,123,255,.09); }
+  .fd-steps li:nth-child(3) .fd-ic { color: #2ef2c4; border-color: rgba(46,242,196,.4); background: rgba(46,242,196,.08); }
+  .fd-steps li:nth-child(4) .fd-ic { color: var(--lx-gold); border-color: rgba(255,210,61,.45); background: rgba(255,210,61,.08); }
+  .fd-ic .lx-ico { width: 18px; height: 18px; margin: 0; }
+  .fd-steps b { font-size: 12px; line-height: 1.25; color: #fff; }
+  .fd-steps small { font-size: 10.5px; line-height: 1.3; color: var(--lx-text-2); }
+  .fd-flow { margin: 12px 0 0; text-align: center; font-size: 12px; font-weight: 600; color: var(--lx-text-2); letter-spacing: .01em; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1055,23 +1087,26 @@
         <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>הצצה לעולם המשחק</h2>
         <span class="vp-hint">הקישו להגדלה</span>
       </div>
-      <button type="button" class="vp-stage" id="vpStage" aria-label="פתיחה במסך מלא">
-        <video class="vp-layer on" id="vpVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/preview/scene-map.webp" aria-hidden="true"><source src="assets/preview/levexp-world-preview.mp4" type="video/mp4"></video>
-        <img class="vp-layer" data-vp="1" src="assets/preview/scene-map.webp" alt="מפת שכונה ישראלית מעוצבת כעולם משחק, עם כיפות אנרגיה זוהרות מעל ארבעה מקומות" decoding="async" onerror="this.onerror=null;this.src='assets/preview/scene-map.jpg'">
-        <img class="vp-layer" data-vp="2" src="assets/preview/scene-quest.webp" alt="שלושה בני נוער חוקרים יחד בפארק עירוני בשעת דמדומים" decoding="async" onerror="this.onerror=null;this.src='assets/preview/scene-quest.jpg'">
-        <img class="vp-layer" data-vp="3" src="assets/preview/scene-studio.webp" alt="סדנת יצירה לנוער עם סקיצות, כלי נגינה ותג קריסטל זוהר" decoding="async" onerror="this.onerror=null;this.src='assets/preview/scene-studio.jpg'">
-        <span class="vp-badge">קונספט ויזואלי · תצוגה מקדימה</span>
-        <span class="vp-live" id="vpLive"><i></i>אנימציה</span>
-        <span class="vp-cap" id="vpCap"><b>השכונה מתעוררת לחיים</b><span>כל מקום אמיתי בשכונה הופך לנקודה במפה.</span></span>
+      <div class="vp-stage" id="vpStage">
+        <span class="vp-layer on" data-vp="0"><img class="vp-bg" src="assets/preview/teaser-poster-thumb.webp" alt="" aria-hidden="true" decoding="async"><video class="vp-fg" id="vpVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/preview/teaser-poster.webp" aria-label="טיזר רשמי של LEVEX"><source src="assets/preview/levexp-teaser-he.mp4" type="video/mp4"></video></span>
+        <span class="vp-layer" data-vp="1"><img class="vp-bg" src="assets/preview/real-domes-park-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/real-domes-park.webp" alt="שתי כיפות גאודזיות בפארק בישראל בשעת בין ערביים, תמונה אמיתית מהשטח" decoding="async"></span>
+        <span class="vp-layer" data-vp="2"><img class="vp-bg" src="assets/preview/concept-hub-domes-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/concept-hub-domes.webp" alt="הדמיית קונספט: שתי הכיפות כמתחם LEVEX זוהר, מבחוץ ומבפנים" decoding="async"></span>
+        <span class="vp-layer" data-vp="3"><img class="vp-bg" src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/concept-campus-masterplan.webp" alt="תוכנית קונספט של קמפוס LEVEX: ארבע כיפות ומרכז Nexus" decoding="async"></span>
+        <span class="vp-layer" data-vp="4"><img class="vp-bg" src="assets/preview/real-dome-inside-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/real-dome-inside.webp" alt="פנים כיפה גאודזית אמיתית: רצפת עץ, מנורות קלועות ופאנלים גאודזיים" decoding="async"></span>
+        <button type="button" class="vp-open" id="vpOpen" aria-label="פתיחה במסך מלא"></button>
+        <span class="vp-badge kind-teaser" id="vpBadge">טיזר קונספט</span>
+        <button type="button" class="vp-mute" id="vpMute" aria-label="הפעלת קול" aria-pressed="false"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg><span>הפעלת קול</span></button>
         <span class="vp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
-      </button>
-      <div class="vp-strip" role="tablist" aria-label="בחירת תצוגה">
-        <button type="button" class="vp-th" role="tab" aria-selected="true" data-vp="0"><img src="assets/preview/scene-map-thumb.webp" alt="" decoding="async"><i class="vp-play" aria-hidden="true"></i><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>אנימציית המפה</span></button>
-        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="1"><img src="assets/preview/scene-map-thumb.webp" alt="" decoding="async"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</span></button>
-        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="2"><img src="assets/preview/scene-quest-thumb.webp" alt="" decoding="async"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>קווסטים בחוץ</span></button>
-        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="3"><img src="assets/preview/scene-studio-thumb.webp" alt="" decoding="async"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg>סדנת היצירה</span></button>
       </div>
-      <p class="vp-note">הדמיות קונספט שמראות את הכיוון האמנותי והחוויה של <bdi>LEVEXp</bdi>, לא צילומי מסך מהמשחק.</p>
+      <div class="vp-cap" id="vpCap"><b>טיזר רשמי</b><span>הסיפור של LEVEX בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.</span></div>
+      <div class="vp-strip" id="vpStrip" role="tablist" aria-label="בחירת תצוגה">
+        <button type="button" class="vp-th" role="tab" aria-selected="true" data-vp="0"><span class="vp-thimg"><img src="assets/preview/teaser-poster-thumb.webp" alt="" decoding="async" loading="lazy"><i class="vp-play" aria-hidden="true"></i></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>טיזר רשמי</span></button>
+        <button type="button" class="vp-th is-real" role="tab" aria-selected="false" data-vp="1"><span class="vp-thimg"><img src="assets/preview/real-domes-park-thumb.webp" alt="" decoding="async" loading="lazy"><em class="vp-tag">אמיתי</em></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>הכיפות במציאות</span></button>
+        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="2"><span class="vp-thimg"><img src="assets/preview/concept-hub-domes-thumb.webp" alt="" decoding="async" loading="lazy"></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-hub"/></svg>חזון ההקמה</span></button>
+        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="3"><span class="vp-thimg"><img src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" decoding="async" loading="lazy"></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg>קמפוס LEVEX</span></button>
+        <button type="button" class="vp-th is-real" role="tab" aria-selected="false" data-vp="4"><span class="vp-thimg"><img src="assets/preview/real-dome-inside-thumb.webp" alt="" decoding="async" loading="lazy"><em class="vp-tag">אמיתי</em></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>מבפנים (לפני)</span></button>
+      </div>
+      <p class="vp-note">תמונות המסומנות «צילום אמיתי מהשטח» צולמו בכיפות הקיימות. הדמיות וקונספטים מסומנים במפורש: הם מראים כיוון וחזון, לא מצב קיים ולא צילומי מסך מהמשחק.</p>
     </div>
     <div class="vp-lb" id="vpLb" role="dialog" aria-modal="true" aria-label="תצוגה מקדימה במסך מלא" aria-hidden="true">
       <button type="button" class="vp-lb-x" id="vpLbX" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1121,6 +1156,19 @@
       <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>סטטוס: בפיתוח פעיל</h3>
       <p class="muted">הגרסה הנוכחית היא לשחקן יחיד, והיא עדיין לא פתוחה לציבור. זה הרגע להצטרף: שותפים מוקדמים מעצבים את המוצר מהיום הראשון.</p>
       <button class="linkbtn" data-goto="form">רוצים להצטרף? שלחו הצעה ←</button>
+    </div>
+    <div class="card founder" id="founderCard">
+      <div class="fd-eyebrow">PILOT 2026 · FUTURE EQUAL FOR ALL</div>
+      <h3>מהסיפור האישי אל חזון העתיד</h3>
+      <p class="fd-by"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>ליה חרנס · מייסדת <bdi>LEVEX</bdi></p>
+      <blockquote class="fd-quote">«העבר לא חייב לקבוע את העתיד. תמיכה מערכתית נכונה פותחת מסלול חדש — ובעידן ה-AI, המטרה שלנו היא שכל נער ונערה יישארו היוצרים של החיים שלהם.»</blockquote>
+      <ol class="fd-steps" aria-label="ארבעה שלבים בדרך">
+        <li><span class="fd-n">01</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span><b>פנימייה</b><small>עצמאות ומשמעת</small></li>
+        <li><span class="fd-n">02</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></span><b>קידום נוער</b><small>מנטורים וערך עצמי</small></li>
+        <li><span class="fd-n">03</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><b>צה״ל</b><small>צוות וחוויית משתמש</small></li>
+        <li><span class="fd-n">04</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-brush"/></svg></span><b>עיצוב וטכנולוגיה</b><small>מיתוג ומערכת</small></li>
+      </ol>
+      <p class="fd-flow">פעולה אמיתית ← הוכחה ← מיומנות ← התקדמות</p>
     </div>
     <div class="card share-strip">
       <div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></div>
@@ -2245,66 +2293,103 @@
   var root = document.getElementById('visualPreview');
   if (!root) return;
   var P = 'assets/preview/';
+  var REAL = 'צילום אמיתי מהשטח';
   var items = [
-    { t: 'השכונה מתעוררת לחיים', d: 'כל מקום אמיתי בשכונה הופך לנקודה במפה.', l: 'כל מקום אמיתי בשכונה הופך לנקודה במפה, והדרכים ביניהן נדלקות ב-XP.', video: P + 'levexp-world-preview.mp4', poster: P + 'scene-map.webp' },
-    { t: 'מפת השכונה', d: 'ארבעה תחומי חיים, ארבע כיפות אנרגיה.', l: 'בית, מרכז לימוד, פארק וסדנה: ארבעה תחומי חיים, ארבע כיפות אנרגיה, מסלול אחד שמחבר ביניהם.', img: P + 'scene-map.webp' },
-    { t: 'קווסטים בחוץ', d: 'משימות בעולם האמיתי, לא מול המסך.', l: 'המשימות קורות בעולם האמיתי, יחד עם חברים, ולא מול המסך.', img: P + 'scene-quest.webp' },
-    { t: 'סדנת היצירה', d: 'מה שיוצרים באמת הופך לרמה ולמיומנות.', l: 'מה שבונים, מנגנים ויוצרים באמת הופך לרמה, למיומנות ולתג.', img: P + 'scene-studio.webp' }
+    { t: 'טיזר רשמי', d: 'הסיפור של LEVEX בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.', badge: 'טיזר קונספט', kind: 'teaser', ar: 9 / 16, video: P + 'levexp-teaser-he.mp4', poster: P + 'teaser-poster.webp' },
+    { t: 'הכיפות במציאות', d: 'שתי כיפות קיימות בפארק בישראל — הבסיס הפיזי לפיילוט LEVEX 2026.', badge: REAL, kind: 'real', ar: 16 / 9, img: P + 'real-domes-park.webp' },
+    { t: 'חזון ההקמה', d: 'איך אותן שתי כיפות הופכות למתחם למידה, יצירה וקהילה חי.', badge: 'הדמיית קונספט', kind: 'concept', ar: 16 / 9, img: P + 'concept-hub-domes.webp' },
+    { t: 'קמפוס LEVEX', d: 'קמפוס מודולרי של כיפות: AI והנדסה, מדיה ותוכן, רובוטיקה ו-XR, ומסלול יזמים.', badge: 'חזון עתידי · קונספט', kind: 'concept', ar: 1280 / 1024, img: P + 'concept-campus-masterplan.webp' },
+    { t: 'מבפנים (לפני)', d: 'פנים הכיפה היום — חלל נקי ומוכן להפוך לסביבת פיילוט.', badge: REAL, kind: 'real', ar: 3 / 4, img: P + 'real-dome-inside.webp' }
   ];
+  var MAXH = 440;
   var stage = document.getElementById('vpStage');
   var video = document.getElementById('vpVideo');
-  var live = document.getElementById('vpLive');
   var cap = document.getElementById('vpCap');
-  var layers = [video].concat(Array.prototype.slice.call(stage.querySelectorAll('img.vp-layer')));
+  var badge = document.getElementById('vpBadge');
+  var muteBtn = document.getElementById('vpMute');
+  var layers = Array.prototype.slice.call(stage.querySelectorAll('.vp-layer'));
   var thumbs = Array.prototype.slice.call(root.querySelectorAll('.vp-th'));
+  var strip = document.getElementById('vpStrip');
   var lb = document.getElementById('vpLb'), lbMedia = document.getElementById('vpLbMedia'), lbCap = document.getElementById('vpLbCap');
   var cur = 0;
   function light() { try { var h = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback; if (h) h.impactOccurred('light'); } catch (e) {} }
   function tryPlay(v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fit() { var w = stage.clientWidth || 330; stage.style.height = Math.round(Math.min(MAXH, w / items[cur].ar)) + 'px'; }
+  function setBadge(it) {
+    badge.classList.add('swap');
+    setTimeout(function () { badge.textContent = it.badge; badge.className = 'vp-badge kind-' + it.kind + ' swap'; void badge.offsetWidth; badge.classList.remove('swap'); }, 160);
+  }
+  function syncMute() {
+    var on = !video.muted;
+    muteBtn.classList.toggle('on', on);
+    muteBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    muteBtn.setAttribute('aria-label', on ? 'השתקה' : 'הפעלת קול');
+    muteBtn.querySelector('use').setAttribute('href', on ? '#i-sound-on' : '#i-sound-off');
+    muteBtn.querySelector('span').textContent = on ? 'השתקה' : 'הפעלת קול';
+  }
   function select(i) {
     if (i === cur) return;
     cur = i;
     layers.forEach(function (l, k) { l.classList.toggle('on', k === i); });
     thumbs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-    live.classList.toggle('off', i !== 0);
-    if (i === 0) { tryPlay(video); } else { setTimeout(function () { if (cur !== 0) video.pause(); }, 700); }
+    muteBtn.classList.toggle('hide', i !== 0);
+    fit();
+    setBadge(items[i]);
+    if (i === 0) { tryPlay(video); } else { setTimeout(function () { if (cur !== 0) video.pause(); }, 600); }
     cap.innerHTML = '<b>' + esc(items[i].t) + '</b><span>' + esc(items[i].d) + '</span>';
     cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    var tb = thumbs[i];
+    if (tb && strip.scrollTo) { var target = tb.offsetLeft - (strip.clientWidth - tb.offsetWidth) / 2; strip.scrollTo({ left: Math.max(-1e5, target), behavior: 'smooth' }); }
     light();
   }
   thumbs.forEach(function (b) { b.addEventListener('click', function () { select(+b.dataset.vp); }); });
+  muteBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    video.muted = !video.muted;
+    if (!video.muted) { video.volume = 1; }
+    syncMute(); tryPlay(video); light();
+  });
+  video.addEventListener('volumechange', syncMute);
   function openLb() {
     var it = items[cur];
-    lbMedia.innerHTML = it.video
-      ? '<video src="' + it.video + '" poster="' + it.poster + '" autoplay muted loop playsinline webkit-playsinline></video>'
-      : '<img src="' + it.img + '" alt="' + esc(it.t) + '">';
-    lbCap.innerHTML = '<b>' + esc(it.t) + '</b><span>' + esc(it.l || it.d) + '</span><small>קונספט ויזואלי · תצוגה מקדימה</small>';
-    var v = lbMedia.querySelector('video'); if (v) tryPlay(v);
+    if (it.video) {
+      video.pause();
+      lbMedia.innerHTML = '<video src="' + it.video + '" poster="' + it.poster + '" autoplay loop playsinline webkit-playsinline controls controlsList="nodownload"></video>';
+      var lv = lbMedia.querySelector('video'); lv.muted = video.muted; tryPlay(lv);
+    } else {
+      lbMedia.innerHTML = '<img src="' + it.img + '" alt="' + esc(it.t) + '">';
+    }
+    lbCap.innerHTML = '<b>' + esc(it.t) + '</b><span>' + esc(it.d) + '</span><small class="kind-' + it.kind + '">' + esc(it.badge) + '</small>';
     lb.setAttribute('aria-hidden', 'false');
     lb.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
     light();
   }
   function closeLb() {
+    var lv = lbMedia.querySelector('video');
+    if (lv) { video.muted = lv.muted; syncMute(); lv.pause(); }
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = '';
     setTimeout(function () { if (!lb.classList.contains('open')) lbMedia.innerHTML = ''; }, 320);
+    if (cur === 0) tryPlay(video);
   }
-  stage.addEventListener('click', openLb);
+  document.getElementById('vpOpen').addEventListener('click', openLb);
   document.getElementById('vpLbX').addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbMedia) closeLb(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
   try { var tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.BackButton && tg.onEvent) { var obs = new MutationObserver(function () { if (lb.classList.contains('open')) tg.BackButton.show(); }); obs.observe(lb, { attributes: true, attributeFilter: ['class'] }); tg.onEvent('backButtonClicked', function () { if (lb.classList.contains('open')) closeLb(); }); } } catch (e) {}
-  // keep the video playing only while visible; resume after iOS suspends it
+  // keep the teaser playing only while visible; resume after iOS suspends it
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { en.forEach(function (x) { if (cur !== 0) return; if (x.isIntersecting) tryPlay(video); else video.pause(); }); }, { threshold: 0.2 }).observe(stage);
+    new IntersectionObserver(function (en) { en.forEach(function (x) { if (cur !== 0 || lb.classList.contains('open')) return; if (x.isIntersecting) tryPlay(video); else video.pause(); }); }, { threshold: 0.2 }).observe(stage);
   }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && cur === 0) tryPlay(video); });
-  document.addEventListener('touchstart', function once() { if (cur === 0) tryPlay(video); document.removeEventListener('touchstart', once); }, { passive: true });
-  tryPlay(video);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && cur === 0 && !lb.classList.contains('open')) tryPlay(video); });
+  document.addEventListener('touchstart', function once() { if (cur === 0 && !lb.classList.contains('open')) tryPlay(video); document.removeEventListener('touchstart', once); }, { passive: true });
+  window.addEventListener('resize', fit);
+  fit(); syncMute(); tryPlay(video);
 })();
+
 </script>
 </body>
 </html>
