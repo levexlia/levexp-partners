@@ -879,6 +879,12 @@
   .lvlup-star { display: grid; place-items: center; color: #ffd23d; }
   .lvlup-star .lx-ico { width: 64px; height: 64px; margin: 0; stroke-width: 1.5; fill: rgba(255,210,61,.16); }
   .sfx-btn { position: absolute !important; top: 12px; left: 12px; }
+  .sfx-btn.hint:not(.on) { animation: sfxPulse 2.6s ease-out 1.2s 4; }
+  @keyframes sfxPulse { 0% { box-shadow: 0 0 0 0 rgba(34,225,255,.5), 0 4px 16px rgba(0,0,0,.35); } 70%, 100% { box-shadow: 0 0 0 12px rgba(34,225,255,0), 0 4px 16px rgba(0,0,0,.35); } }
+  .sfx-hint { position: absolute !important; z-index: 40; top: 17px; left: 58px; padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; line-height: 1.3; color: #d8f6ff; background: rgba(11,16,40,.78); border: 1px solid rgba(34,225,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none; opacity: 0; animation: sfxHint 7s ease 1.6s 1 forwards; }
+  .sfx-hint.gone { display: none; }
+  @keyframes sfxHint { 0% { opacity: 0; transform: translateX(-6px); } 8%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .sfx-btn.hint:not(.on) { animation: none; } .sfx-hint { animation-duration: .01s; animation-delay: 0s; opacity: 1; } }
   .success .big { display: grid; place-items: center; color: var(--lx-cyan-soft); }
   .success .big .lx-ico { width: 60px; height: 60px; margin: 0 0 4px; stroke-width: 1.5; }
   .toast .lx-ico { vertical-align: -.17em; margin-inline-end: 6px; color: var(--lx-cyan-soft); }
@@ -908,19 +914,13 @@
   .vp-layer.on { opacity: 1; }
   .vp-bg { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); object-fit: cover; filter: blur(18px) saturate(1.2) brightness(.55); }
   .vp-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+  .vp-cover { object-fit: cover; object-position: 50% 100%; background: #050818; }
   .vp-open { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
   .vp-badge { position: absolute; top: 10px; right: 10px; z-index: 2; pointer-events: none; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #e6f0ff; padding: 5px 11px; border-radius: 99px; background: rgba(8,12,36,.62); border: 1px solid rgba(127,243,255,.4); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); transition: opacity .25s ease; }
   .vp-badge.kind-real { color: #ffe9a8; border-color: rgba(255,210,61,.75); background: rgba(40,28,4,.62); }
   .vp-badge.kind-concept { color: #d8eaff; border-color: rgba(180,123,255,.6); }
   .vp-badge.kind-teaser { color: #ffd6ff; border-color: rgba(232,28,255,.55); }
   .vp-badge.swap { opacity: 0; }
-  .vp-mute { position: absolute; top: 50px; right: 10px; z-index: 3; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; font: inherit; color: #fff; cursor: pointer; background: rgba(8,12,36,.72); border: 1px solid rgba(232,28,255,.65); box-shadow: 0 0 0 0 rgba(232,28,255,.5); animation: vpMutePulse 2.4s ease-out infinite; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-tap-highlight-color: transparent; transition: opacity .3s ease, transform .15s ease; }
-  .vp-mute:active { transform: scale(.92); }
-  .vp-mute .lx-ico { width: 20px; height: 20px; margin: 0; color: var(--lx-cyan-soft); }
-  .vp-mute span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .vp-mute.on { border-color: rgba(34,225,255,.75); animation: none; }
-  .vp-mute.hide { opacity: 0; pointer-events: none; }
-  @keyframes vpMutePulse { 0% { box-shadow: 0 0 0 0 rgba(232,28,255,.5); } 70%, 100% { box-shadow: 0 0 0 11px rgba(232,28,255,0); } }
   .vp-zoom { position: absolute; bottom: 10px; left: 10px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; pointer-events: none; background: rgba(8,12,36,.55); border: 1px solid rgba(127,243,255,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .vp-zoom svg { width: 15px; height: 15px; fill: none; stroke: #7ff3ff; stroke-width: 2; stroke-linecap: round; }
   .vp-cap { margin: 12px 2px 0; text-align: right; min-height: 3.9em; }
@@ -954,7 +954,7 @@
   .vp-lb-cap small.kind-real { color: #ffe9a8; border-color: rgba(255,210,61,.6); }
   .vp-lb-x { position: absolute; top: calc(14px + var(--safe-top)); right: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(10,16,48,.8); border: 1px solid rgba(127,243,255,.4); }
   .vp-lb-x svg { width: 18px; height: 18px; fill: none; stroke: #7ff3ff; stroke-width: 2.2; stroke-linecap: round; }
-  @media (prefers-reduced-motion: reduce) { .vp-layer, .vp-stage, .vp-lb, .vp-lb-media img, .vp-lb-media video { transition: none; } .vp-cap.swap, .vp-mute { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .vp-layer, .vp-stage, .vp-lb, .vp-lb-media img, .vp-lb-media video { transition: none; } .vp-cap.swap { animation: none; } }
 
   /* === founder & vision card === */
   .founder { position: relative; overflow: hidden; padding: 18px 16px 16px; border: 1px solid rgba(180,123,255,.35); background: radial-gradient(120% 90% at 100% 0%, rgba(180,123,255,.18), transparent 60%), radial-gradient(100% 80% at 0% 100%, rgba(34,225,255,.12), transparent 60%), linear-gradient(180deg, rgba(14,20,58,.72), rgba(6,9,26,.78)); backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 10px 34px rgba(120,60,255,.14); }
@@ -1036,7 +1036,192 @@
 <symbol id="i-check2" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 </svg>
 <script>window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidden="true" focusable="false"><use href="#i-'+n+'"/></svg>';};</script>
-<button class="sfx-btn" id="sfxBtn" type="button" aria-label="סאונד" aria-pressed="false" title="סאונד משחק"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg></button>
+<script>
+/* LEVEXp UI soundscape: procedural Web Audio, no audio files. Everything is gated by the header sound toggle. */
+(function () {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = null, dryIn = null, wetIn = null, noiseBuf = null, enabled = false, lastTick = 0;
+  var PENT = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+  function impulse(c, secs, decay) {
+    var n = Math.floor(c.sampleRate * secs), b = c.createBuffer(2, n, c.sampleRate);
+    for (var ch = 0; ch < 2; ch++) { var d = b.getChannelData(ch); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decay); }
+    return b;
+  }
+  function init() {
+    if (ctx || !AC) return;
+    try {
+      ctx = new AC();
+      var master = ctx.createGain(); master.gain.value = 0.85;
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.knee.value = 24; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.2;
+      master.connect(comp); comp.connect(ctx.destination);
+      dryIn = ctx.createGain(); dryIn.connect(master);
+      wetIn = ctx.createGain(); wetIn.gain.value = 1;
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200;
+      var conv = ctx.createConvolver(); conv.buffer = impulse(ctx, 1.5, 2.6);
+      var wet = ctx.createGain(); wet.gain.value = 0.24;
+      wetIn.connect(lp); lp.connect(conv); conv.connect(wet); wet.connect(master);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      var nd = noiseBuf.getChannelData(0); for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    } catch (e) { ctx = null; }
+  }
+  function unlock() {
+    init(); if (!ctx) return false;
+    try {
+      if (ctx.state !== 'running') ctx.resume();
+      var s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0);
+    } catch (e) {}
+    return true;
+  }
+  /* one voice with a real ADSR envelope: attack a, decay d down to s*gain, hold until dur, release r */
+  function tone(f, t, o) {
+    o = o || {};
+    var dur = o.dur != null ? o.dur : 0.2, a = o.a != null ? o.a : 0.006, d = o.d != null ? o.d : 0.1, s = o.s != null ? o.s : 0.0001, r = o.r != null ? o.r : 0.12, g = o.g != null ? o.g : 0.08;
+    var osc = ctx.createOscillator(), amp = ctx.createGain(), node = osc;
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(f, t);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + (o.glide || dur));
+    if (o.detune) osc.detune.value = o.detune;
+    if (o.lp) {
+      var flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.Q.value = 0.7;
+      flt.frequency.setValueAtTime(o.lp, t);
+      if (o.lpTo) flt.frequency.exponentialRampToValueAtTime(o.lpTo, t + dur);
+      osc.connect(flt); node = flt;
+    }
+    var peak = g, sus = Math.max(0.0001, g * s), hold = Math.max(a + d, dur);
+    amp.gain.setValueAtTime(0.0001, t);
+    amp.gain.exponentialRampToValueAtTime(peak, t + a);
+    amp.gain.exponentialRampToValueAtTime(sus, t + a + d);
+    amp.gain.setValueAtTime(sus, t + hold);
+    amp.gain.exponentialRampToValueAtTime(0.0001, t + hold + r);
+    node.connect(amp); amp.connect(dryIn);
+    if (!o.dry) { var snd = ctx.createGain(); snd.gain.value = o.wet != null ? o.wet : 0.7; amp.connect(snd); snd.connect(wetIn); }
+    osc.start(t); osc.stop(t + hold + r + 0.05);
+  }
+  /* glassy bell: fundamental + two inharmonic partials with shorter tails */
+  function bell(f, t, g, len) {
+    len = len || 0.5; g = g || 0.09;
+    tone(f, t, { g: g, d: len * 0.55, r: len * 0.5, dur: 0.01 });
+    tone(f * 2.0, t, { g: g * 0.3, d: len * 0.35, r: len * 0.3, dur: 0.01 });
+    tone(f * 3.01, t, { g: g * 0.1, d: len * 0.2, r: len * 0.2, dur: 0.01 });
+  }
+  function noise(t, o) {
+    var src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    var bp = ctx.createBiquadFilter(); bp.type = o.type || 'bandpass'; bp.Q.value = o.q || 1.1;
+    bp.frequency.setValueAtTime(o.f0, t);
+    if (o.f1) bp.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
+    var amp = ctx.createGain(), a = o.a != null ? o.a : o.dur * 0.35;
+    amp.gain.setValueAtTime(0.0001, t);
+    amp.gain.exponentialRampToValueAtTime(o.g, t + a);
+    amp.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+    src.connect(bp); bp.connect(amp); amp.connect(dryIn);
+    if (o.wet) { var w = ctx.createGain(); w.gain.value = o.wet; amp.connect(w); w.connect(wetIn); }
+    src.start(t, Math.random() * 0.5); src.stop(t + o.dur + 0.05);
+  }
+  function whoosh(t, up, dur, g) { noise(t, { f0: up ? 380 : 2600, f1: up ? 2600 : 380, dur: dur, g: g || 0.05, q: 1.2, wet: 0.5 }); }
+
+  var SOUNDS = {
+    chime: function (t) { bell(587.33, t, 0.075, 0.45); bell(880, t + 0.06, 0.065, 0.55); },
+    welcome: function (t) { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { bell(f, t + i * 0.085, 0.075, 0.7); }); bell(2093, t + 0.34, 0.025, 0.7); },
+    off: function (t) { tone(659.25, t, { g: 0.06, d: 0.09, r: 0.08, dur: 0.01, to: 523.25, glide: 0.12 }); tone(440, t + 0.09, { g: 0.05, d: 0.1, r: 0.1, dur: 0.01, to: 349.23, glide: 0.14 }); },
+    overdrive: function (t) {
+      whoosh(t, true, 0.5, 0.06);
+      tone(130.81, t, { type: 'sine', g: 0.14, a: 0.02, d: 0.4, r: 0.4, dur: 0.1, dry: true });
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+        tone(f, t + i * 0.07, { type: 'triangle', g: 0.065, a: 0.012, d: 0.25, s: 0.35, r: 0.5, dur: 0.45 });
+        tone(f * 2, t + i * 0.07, { g: 0.02, a: 0.01, d: 0.3, r: 0.4, dur: 0.1 });
+      });
+    },
+    tab: function (t, i) {
+      var f = PENT[(i || 0) % 5];
+      tone(f, t, { g: 0.09, a: 0.004, d: 0.1, r: 0.08, dur: 0.02 });
+      tone(f * 2, t, { g: 0.03, a: 0.003, d: 0.07, r: 0.05, dur: 0.01 });
+      tone(f * 2.76, t, { g: 0.012, a: 0.003, d: 0.05, r: 0.04, dur: 0.01 });
+    },
+    vp: function (t, i) {
+      whoosh(t, true, 0.2, 0.04);
+      bell(PENT[((i || 0) + 2) % PENT.length], t + 0.05, 0.07, 0.5);
+    },
+    lbOpen: function (t) { whoosh(t, true, 0.32, 0.05); bell(783.99, t + 0.06, 0.07, 0.6); bell(1174.66, t + 0.17, 0.07, 0.8); },
+    lbClose: function (t) { whoosh(t, false, 0.28, 0.04); bell(1174.66, t, 0.06, 0.4); bell(783.99, t + 0.1, 0.06, 0.6); },
+    pin: function (t, i) {
+      var f = [392, 440, 493.88, 587.33][(i || 0) % 4];
+      tone(f, t, { type: 'triangle', g: 0.13, a: 0.003, d: 0.22, r: 0.15, dur: 0.01, lp: 3200, lpTo: 650 });
+      tone(f / 2, t, { g: 0.07, a: 0.004, d: 0.18, r: 0.1, dur: 0.01, dry: true });
+      tone(f * 2, t + 0.002, { g: 0.02, a: 0.002, d: 0.06, r: 0.05, dur: 0.01 });
+    },
+    lock: function (t) {
+      tone(233, t, { type: 'triangle', g: 0.11, a: 0.004, d: 0.1, r: 0.08, dur: 0.01, lp: 900, dry: true });
+      tone(196, t + 0.09, { type: 'triangle', g: 0.09, a: 0.004, d: 0.12, r: 0.1, dur: 0.01, lp: 800, dry: true });
+    },
+    quest: function (t) { bell(783.99, t, 0.09, 0.5); bell(1174.66, t + 0.1, 0.1, 0.8); },
+    unlock: function (t) {
+      [1046.5, 1318.51, 1567.98].forEach(function (f, i) { bell(f, t + i * 0.11, 0.075, 0.9); tone(f, t + i * 0.11, { g: 0.03, a: 0.006, d: 0.5, r: 0.4, dur: 0.01, detune: 9 }); });
+      bell(2093, t + 0.36, 0.03, 1.0);
+      noise(t + 0.3, { type: 'highpass', f0: 6000, dur: 0.5, g: 0.012, q: 0.5, a: 0.15, wet: 0.8 });
+    },
+    levelUp: function (t) {
+      [392, 523.25, 659.25].forEach(function (f, i) { tone(f, t + i * 0.13, { type: 'triangle', g: 0.085, a: 0.008, d: 0.1, s: 0.4, r: 0.12, dur: 0.12 }); });
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+        tone(f, t + 0.42 + i * 0.012, { type: 'triangle', g: 0.07, a: 0.02, d: 0.3, s: 0.5, r: 0.7, dur: 0.6 });
+        tone(f, t + 0.42 + i * 0.012, { g: 0.035, a: 0.02, d: 0.3, s: 0.5, r: 0.7, dur: 0.6, detune: 7 });
+      });
+      bell(2093, t + 0.5, 0.045, 1.1);
+    },
+    reset: function (t) {
+      tone(659.25, t, { g: 0.07, a: 0.01, d: 0.12, r: 0.12, dur: 0.02, to: 523.25, glide: 0.18 });
+      tone(440, t + 0.13, { g: 0.065, a: 0.01, d: 0.16, r: 0.18, dur: 0.02, to: 329.63, glide: 0.22 });
+    },
+    tick: function (t, n) {
+      var k = Math.max(0, Math.min(1, ((+n || 50) - 50) / 950)), f = 520 + k * 640;
+      tone(f, t, { g: 0.085, a: 0.001, d: 0.03, r: 0.025, dur: 0.004, dry: true });
+      tone(f * 2.01, t, { g: 0.025, a: 0.001, d: 0.02, r: 0.015, dur: 0.002, dry: true });
+      noise(t, { f0: 1800 + k * 1200, dur: 0.02, g: 0.025, q: 3, a: 0.002 });
+    },
+    click: function (t) {
+      tone(360, t, { type: 'triangle', g: 0.08, a: 0.002, d: 0.045, r: 0.03, dur: 0.004, to: 250, glide: 0.05, dry: true });
+      noise(t, { f0: 2400, dur: 0.018, g: 0.02, q: 2, a: 0.002 });
+    },
+    forward: function (t) {
+      tone(783.99, t, { g: 0.08, a: 0.01, d: 0.18, s: 0.2, r: 0.2, dur: 0.12 });
+      tone(783.99, t, { type: 'triangle', g: 0.03, a: 0.01, d: 0.15, r: 0.15, dur: 0.05 });
+      bell(1174.66, t + 0.08, 0.075, 0.7);
+    },
+    rmOpen: function (t) { bell(659.25, t, 0.07, 0.4); bell(987.77, t + 0.07, 0.07, 0.6); },
+    rmClose: function (t) { bell(880, t, 0.055, 0.3); bell(587.33, t + 0.07, 0.05, 0.45); },
+    copy: function (t) { [1318.51, 1567.98, 1975.53, 2637.02].forEach(function (f, i) { tone(f, t + i * 0.05, { g: 0.055, a: 0.003, d: 0.16, r: 0.14, dur: 0.01 }); }); },
+    error: function (t) {
+      tone(180, t, { g: 0.17, a: 0.006, d: 0.16, r: 0.1, dur: 0.01, to: 72, glide: 0.2, lp: 420, dry: true });
+      tone(90, t, { type: 'triangle', g: 0.1, a: 0.006, d: 0.16, r: 0.1, dur: 0.01, lp: 300, dry: true });
+    },
+    send: function (t) {
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach(function (f, i) { bell(f, t + i * 0.08, 0.085, 0.9); });
+      [523.25, 783.99, 1318.51].forEach(function (f) { tone(f, t + 0.5, { type: 'triangle', g: 0.05, a: 0.03, d: 0.4, s: 0.4, r: 0.9, dur: 0.6 }); });
+      bell(2637, t + 0.52, 0.03, 1.2);
+    }
+  };
+
+  function play(name, arg, force) {
+    if (!enabled && !force) return;
+    var fn = SOUNDS[name]; if (!fn) return;
+    if (name === 'tick') { var now = performance.now(); if (now - lastTick < 75) return; lastTick = now; }
+    if (!unlock() || !ctx) return;
+    try { fn(ctx.currentTime + 0.01, arg); } catch (e) { if (window.console) console.warn('sfx', name, e); }
+  }
+  window.lxSfx = {
+    play: play,
+    isOn: function () { return enabled; },
+    set: function (on) {
+      if (on) { enabled = true; if (unlock()) play('welcome'); }
+      else { play('off', null, true); enabled = false; }
+      return enabled;
+    }
+  };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && ctx && enabled && ctx.state === 'suspended') ctx.resume(); });
+})();
+</script>
+<button class="sfx-btn hint" id="sfxBtn" type="button" aria-label="סאונד" aria-pressed="false" title="סאונד משחק"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg></button><span class="sfx-hint" id="sfxHint" aria-hidden="true">הפעילו סאונד</span>
 
 <div class="overdrive-banner" id="overdriveBanner"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>OVERDRIVE · +50 XP</div>
 <div class="wrap">
@@ -1088,14 +1273,13 @@
         <span class="vp-hint">הקישו להגדלה</span>
       </div>
       <div class="vp-stage" id="vpStage">
-        <span class="vp-layer on" data-vp="0"><img class="vp-bg" src="assets/preview/teaser-poster-thumb.webp" alt="" aria-hidden="true" decoding="async"><video class="vp-fg" id="vpVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/preview/teaser-poster.webp" aria-label="טיזר רשמי של LEVEX"><source src="assets/preview/levexp-teaser-he.mp4" type="video/mp4"></video></span>
+        <span class="vp-layer on" data-vp="0"><video class="vp-fg vp-cover" id="vpVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/preview/teaser-poster.webp" aria-label="טיזר רשמי של LEVEX"><source src="assets/preview/levexp-teaser-he.mp4" type="video/mp4"></video></span>
         <span class="vp-layer" data-vp="1"><img class="vp-bg" src="assets/preview/real-domes-park-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/real-domes-park.webp" alt="שתי כיפות גאודזיות בפארק בישראל בשעת בין ערביים, תמונה אמיתית מהשטח" decoding="async"></span>
         <span class="vp-layer" data-vp="2"><img class="vp-bg" src="assets/preview/concept-hub-domes-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/concept-hub-domes.webp" alt="הדמיית קונספט: שתי הכיפות כמתחם LEVEX זוהר, מבחוץ ומבפנים" decoding="async"></span>
         <span class="vp-layer" data-vp="3"><img class="vp-bg" src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/concept-campus-masterplan.webp" alt="תוכנית קונספט של קמפוס LEVEX: ארבע כיפות ומרכז Nexus" decoding="async"></span>
         <span class="vp-layer" data-vp="4"><img class="vp-bg" src="assets/preview/real-dome-inside-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/real-dome-inside.webp" alt="פנים כיפה גאודזית אמיתית: רצפת עץ, מנורות קלועות ופאנלים גאודזיים" decoding="async"></span>
         <button type="button" class="vp-open" id="vpOpen" aria-label="פתיחה במסך מלא"></button>
         <span class="vp-badge kind-teaser" id="vpBadge">טיזר קונספט</span>
-        <button type="button" class="vp-mute" id="vpMute" aria-label="הפעלת קול" aria-pressed="false"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg><span>הפעלת קול</span></button>
         <span class="vp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
       </div>
       <div class="vp-cap" id="vpCap"><b>טיזר רשמי</b><span>הסיפור של LEVEX בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.</span></div>
@@ -1430,6 +1614,7 @@
   var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
   var inTelegram = !!(tg && tg.initData !== undefined && (tg.initData || (tg.platform && tg.platform !== "unknown")));
 
+  function S(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
   function haptic(kind) {
     try {
       if (!tg || !tg.HapticFeedback) return;
@@ -1456,13 +1641,13 @@
     if (scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
   }
   tabs.forEach(function (t) {
-    t.addEventListener("click", function () { haptic("select"); showTab(t.dataset.tab); });
+    t.addEventListener("click", function (ev) { haptic("select"); if (ev.isTrusted !== false) S("tab", tabs.indexOf(t)); showTab(t.dataset.tab); });
   });
 
   var typeSelect = document.getElementById("f-type");
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (b) {
     b.addEventListener("click", function () {
-      haptic("light");
+      haptic("light"); S("forward");
       if (b.dataset.type) typeSelect.value = b.dataset.type;
       showTab(b.dataset.goto);
     });
@@ -1540,7 +1725,7 @@
       sum.textContent = summaryText(d);
       sum.hidden = false; copy.hidden = false;
     }
-    haptic("success");
+    haptic("success"); S("send");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1556,7 +1741,7 @@
       type_label: TYPE_LABELS[typeSelect.value] || "",
       details: details.value.trim()
     };
-    if (!validate(d)) { haptic("error"); return; }
+    if (!validate(d)) { haptic("error"); S("error"); return; }
 
     if (inTelegram && tg && typeof tg.sendData === "function") {
       var payload = JSON.stringify(d);
@@ -1582,7 +1767,7 @@
   document.getElementById("copyBtn").addEventListener("click", function () {
     var txt = document.getElementById("successSummary").textContent;
     var btn = this;
-    function done() { btn.textContent = "הועתק"; haptic("success"); }
+    function done() { btn.textContent = "הועתק"; haptic("success"); S("copy"); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done, function () { btn.textContent = "סמנו והעתיקו ידנית מהתיבה"; });
     } else {
@@ -1591,7 +1776,7 @@
   });
 
   document.getElementById("againBtn").addEventListener("click", function () {
-    haptic("light");
+    haptic("light"); S("click");
     submitted = false;
     document.getElementById("submitBtn").disabled = false;
     document.getElementById("copyBtn").textContent = "העתקת ההצעה";
@@ -1689,6 +1874,7 @@
       park: { n: 'פארק קהילתי', d: 'לזוז, לנשום אוויר ולעזור למי שבסביבה.', ic: 'leaf' },
       workshop: { n: 'סדנת היצירה', d: 'ציור, קוד, מוזיקה — כאן יוצרים משהו אמיתי.', ic: 'forge' }
     };
+    function snd(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
     var S;
     var qWrap = document.getElementById('quests'), inv = document.getElementById('inv');
     var el = function (id) { return document.getElementById(id); };
@@ -1760,10 +1946,10 @@
       }
     }
     function complete(q, btn, ev) {
-      if (S.done[q.id]) { hap('warn'); toast('המשימה הזו כבר סומנה היום', 'check'); return; }
+      if (S.done[q.id]) { hap('warn'); snd('lock'); toast('המשימה הזו כבר סומנה היום', 'check'); return; }
       var before = level(S.xp);
       S.done[q.id] = true; S.xp += q.xp; S.coins += Math.round(q.xp / 5); S.items.push(q.item);
-      hap('medium');
+      hap('medium'); snd('quest');
       floatXP('+' + q.xp + ' XP', ev);
       var hud = el('hud'); hud.classList.remove('flash'); void hud.offsetWidth; hud.classList.add('flash');
       renderQuests(); render(false);
@@ -1778,23 +1964,24 @@
           el('lvlUpTitle').textContent = 'עליתם לרמה ' + after + '!';
           el('lvlUpText').innerHTML = 'נפתח מקום חדש במפה: <b style="white-space:nowrap">' + lxIc(LOC[loc].ic, 'sm') + LOC[loc].n + '</b>';
           el('lvlUp').hidden = false; confetti(); hap('success');
+          snd('unlock'); setTimeout(function () { snd('levelUp'); }, 430);
         }, 650);
       } else if (Object.keys(S.done).length === QUESTS.length) {
-        setTimeout(function () { toast('יום מושלם! כל המשימות הושלמו', 'trophy'); hap('success'); }, 500);
+        setTimeout(function () { toast('יום מושלם! כל המשימות הושלמו', 'trophy'); hap('success'); snd('unlock'); }, 500);
       } else {
         toast('קיבלתם: ' + q.item.n + ' · +' + Math.round(q.xp / 5) + ' ניצוצות', q.item.ic);
       }
     }
-    el('lvlUpOk').addEventListener('click', function () { el('lvlUp').hidden = true; hap('light'); });
+    el('lvlUpOk').addEventListener('click', function () { el('lvlUp').hidden = true; hap('light'); snd('click'); });
     el('lvlUp').addEventListener('click', function (e) { if (e.target === el('lvlUp')) el('lvlUp').hidden = true; });
     Array.prototype.forEach.call(root.querySelectorAll('.loc'), function (l) {
       l.addEventListener('click', function () {
         var L = LOC[l.dataset.loc];
-        if (l.classList.contains('locked')) { hap('warn'); toast(L.n + ': נפתח ברמה ' + l.dataset.need + '. עוד כמה משימות ואתם שם.', 'lock'); }
-        else { hap('light'); toast(L.n + ': ' + L.d, L.ic); }
+        if (l.classList.contains('locked')) { hap('warn'); snd('lock'); toast(L.n + ': נפתח ברמה ' + l.dataset.need + '. עוד כמה משימות ואתם שם.', 'lock'); }
+        else { hap('light'); snd('pin', Array.prototype.indexOf.call(root.querySelectorAll('.loc'), l)); toast(L.n + ': ' + L.d, L.ic); }
       });
     });
-    el('simReset').addEventListener('click', function () { hap('light'); reset(); toast('ההדגמה אופסה. אפשר לשחק שוב.', 'reset'); });
+    el('simReset').addEventListener('click', function () { hap('light'); snd('reset'); reset(); toast('ההדגמה אופסה. אפשר לשחק שוב.', 'reset'); });
     reset();
   })();
 
@@ -1957,51 +2144,16 @@
     const banner = document.getElementById('overdriveBanner');
     const canvas = document.getElementById('fxCanvas');
 
-    function ensureAudio() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
-    function playTone(freq, dur, type = 'sine', gainVal = 0.08, delay = 0) {
-      if (!sfxEnabled) return;
-      ensureAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + dur);
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(gainVal, now + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(g);
-      g.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
-    }
-
-    function playChime() {
-      playTone(587.33, 0.14, 'triangle', 0.07, 0);
-      playTone(880, 0.22, 'sine', 0.06, 0.05);
-    }
-
-    function playOverdriveChord() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-        playTone(f, 0.42, 'triangle', 0.075, idx * 0.065);
-      });
-    }
+    function playChime() { window.lxSfx && window.lxSfx.play('chime'); }
+    function playOverdriveChord() { window.lxSfx && window.lxSfx.play('overdrive'); }
 
     if (sfxBtn) {
       sfxBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        sfxEnabled = !sfxEnabled;
+        sfxEnabled = window.lxSfx ? window.lxSfx.set(!sfxEnabled) : false;
+        var hintEl = document.getElementById('sfxHint'); if (hintEl) hintEl.classList.add('gone'); sfxBtn.classList.remove('hint');
         sfxBtn.innerHTML = lxIc(sfxEnabled ? 'sound-on' : 'sound-off'); sfxBtn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
         sfxBtn.classList.toggle('on', sfxEnabled);
-        if (sfxEnabled) playChime();
         try { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged(); } catch (_) {}
       });
     }
@@ -2009,7 +2161,7 @@
     // Play crystal chime on logo/wordmark/quest taps when sound is enabled
     document.addEventListener('click', (e) => {
       if (!sfxEnabled) return;
-      if (e.target.closest && (e.target.closest('#logoStage') || e.target.closest('#brandWordmark') || e.target.closest('.quest'))) {
+      if (e.target.closest && (e.target.closest('#logoStage') || e.target.closest('#brandWordmark'))) {
         playChime();
       }
     }, { passive: true });
@@ -2172,6 +2324,7 @@
     var SHARE_URL = 'https://t.me/+CSupudJqdlVjYWVk';
     var SHARE_TEXT = 'היי! מצאתי את LEVEXp: RPG שהשכונה האמיתית היא המפה שלו. לימוד, תנועה, יצירה ועזרה לאחרים הופכים למשימות, XP ורמות. הוא עדיין בבנייה והצוות פתוח לשיתופי פעולה עם בתי ספר, מותגים וקרנות. שווה הצצה בערוץ השותפים:';
     var INVITE = SHARE_TEXT + '\n' + SHARE_URL;
+    function snd(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
     function copyText(txt, ok) {
       function fallback() {
         try {
@@ -2185,7 +2338,7 @@
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function (b) {
       b.addEventListener('click', function () {
-        hap('light');
+        hap('light'); snd('click');
         var tgShare = 'https://t.me/share/url?url=' + encodeURIComponent(SHARE_URL) + '&text=' + encodeURIComponent(SHARE_TEXT);
         var inTg = tgw && tgw.initData !== undefined && (tgw.initData || (tgw.platform && tgw.platform !== 'unknown'));
         if (inTg && typeof tgw.openTelegramLink === 'function') {
@@ -2200,7 +2353,7 @@
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy-invite]'), function (b) {
       b.addEventListener('click', function () {
-        copyText(INVITE, function () { hap('success'); window.lxToast('ההזמנה הועתקה, אפשר לשלוח', 'check'); });
+        copyText(INVITE, function () { hap('success'); snd('copy'); window.lxToast('ההזמנה הועתקה, אפשר לשלוח', 'check'); });
       });
     });
 
@@ -2239,17 +2392,18 @@
         animate('calcHours', 'h', quests * m.h);
         animate('calcCohorts', 'c', Math.max(1, Math.round(n / m.c)));
       }
+      size.addEventListener('input', function () { snd('tick', size.value); });
       size.addEventListener('input', recalc);
       size.addEventListener('change', function () { hap('select'); });
       Array.prototype.forEach.call(document.querySelectorAll('.calc-pill'), function (p) {
         p.addEventListener('click', function () {
-          ptype = p.dataset.ptype; hap('select');
+          ptype = p.dataset.ptype; hap('select'); snd('click');
           Array.prototype.forEach.call(document.querySelectorAll('.calc-pill'), function (x) { x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
           recalc();
         });
       });
       document.getElementById('calcCta').addEventListener('click', function () {
-        hap('light');
+        hap('light'); snd('forward');
         var n = +size.value, m = MODEL[ptype];
         var sel = document.getElementById('f-type');
         if (sel) sel.value = m.type;
@@ -2283,7 +2437,7 @@
         var li = b.parentNode, open = !li.classList.contains('open');
         li.classList.toggle('open', open);
         b.setAttribute('aria-expanded', open ? 'true' : 'false');
-        hap('light');
+        hap('light'); snd(open ? 'rmOpen' : 'rmClose');
       });
     });
   })();
@@ -2293,9 +2447,10 @@
   var root = document.getElementById('visualPreview');
   if (!root) return;
   var P = 'assets/preview/';
+  function S(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
   var REAL = 'צילום אמיתי מהשטח';
   var items = [
-    { t: 'טיזר רשמי', d: 'הסיפור של LEVEX בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.', badge: 'טיזר קונספט', kind: 'teaser', ar: 9 / 16, video: P + 'levexp-teaser-he.mp4', poster: P + 'teaser-poster.webp' },
+    { t: 'טיזר רשמי', d: 'הסיפור של LEVEX בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.', badge: 'טיזר קונספט', kind: 'teaser', ar: 3 / 4, maxh: 720, video: P + 'levexp-teaser-he.mp4', poster: P + 'teaser-poster.webp' },
     { t: 'הכיפות במציאות', d: 'שתי כיפות קיימות בפארק בישראל — הבסיס הפיזי לפיילוט LEVEX 2026.', badge: REAL, kind: 'real', ar: 16 / 9, img: P + 'real-domes-park.webp' },
     { t: 'חזון ההקמה', d: 'איך אותן שתי כיפות הופכות למתחם למידה, יצירה וקהילה חי.', badge: 'הדמיית קונספט', kind: 'concept', ar: 16 / 9, img: P + 'concept-hub-domes.webp' },
     { t: 'קמפוס LEVEX', d: 'קמפוס מודולרי של כיפות: AI והנדסה, מדיה ותוכן, רובוטיקה ו-XR, ומסלול יזמים.', badge: 'חזון עתידי · קונספט', kind: 'concept', ar: 1280 / 1024, img: P + 'concept-campus-masterplan.webp' },
@@ -2306,7 +2461,6 @@
   var video = document.getElementById('vpVideo');
   var cap = document.getElementById('vpCap');
   var badge = document.getElementById('vpBadge');
-  var muteBtn = document.getElementById('vpMute');
   var layers = Array.prototype.slice.call(stage.querySelectorAll('.vp-layer'));
   var thumbs = Array.prototype.slice.call(root.querySelectorAll('.vp-th'));
   var strip = document.getElementById('vpStrip');
@@ -2315,25 +2469,17 @@
   function light() { try { var h = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback; if (h) h.impactOccurred('light'); } catch (e) {} }
   function tryPlay(v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function fit() { var w = stage.clientWidth || 330; stage.style.height = Math.round(Math.min(MAXH, w / items[cur].ar)) + 'px'; }
+  function fit() { var w = stage.clientWidth || 330; stage.style.height = Math.round(Math.min(items[cur].maxh || MAXH, w / items[cur].ar)) + 'px'; }
   function setBadge(it) {
     badge.classList.add('swap');
     setTimeout(function () { badge.textContent = it.badge; badge.className = 'vp-badge kind-' + it.kind + ' swap'; void badge.offsetWidth; badge.classList.remove('swap'); }, 160);
-  }
-  function syncMute() {
-    var on = !video.muted;
-    muteBtn.classList.toggle('on', on);
-    muteBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    muteBtn.setAttribute('aria-label', on ? 'השתקה' : 'הפעלת קול');
-    muteBtn.querySelector('use').setAttribute('href', on ? '#i-sound-on' : '#i-sound-off');
-    muteBtn.querySelector('span').textContent = on ? 'השתקה' : 'הפעלת קול';
   }
   function select(i) {
     if (i === cur) return;
     cur = i;
     layers.forEach(function (l, k) { l.classList.toggle('on', k === i); });
     thumbs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-    muteBtn.classList.toggle('hide', i !== 0);
+    S('vp', i);
     fit();
     setBadge(items[i]);
     if (i === 0) { tryPlay(video); } else { setTimeout(function () { if (cur !== 0) video.pause(); }, 600); }
@@ -2344,23 +2490,17 @@
     light();
   }
   thumbs.forEach(function (b) { b.addEventListener('click', function () { select(+b.dataset.vp); }); });
-  muteBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    video.muted = !video.muted;
-    if (!video.muted) { video.volume = 1; }
-    syncMute(); tryPlay(video); light();
-  });
-  video.addEventListener('volumechange', syncMute);
   function openLb() {
     var it = items[cur];
     if (it.video) {
       video.pause();
-      lbMedia.innerHTML = '<video src="' + it.video + '" poster="' + it.poster + '" autoplay loop playsinline webkit-playsinline controls controlsList="nodownload"></video>';
-      var lv = lbMedia.querySelector('video'); lv.muted = video.muted; tryPlay(lv);
+      lbMedia.innerHTML = '<video src="' + it.video + '" poster="' + it.poster + '" autoplay muted loop playsinline webkit-playsinline controls controlsList="nodownload nofullscreen"></video>';
+      var lv = lbMedia.querySelector('video'); lv.muted = true; lv.defaultMuted = true; tryPlay(lv);
     } else {
       lbMedia.innerHTML = '<img src="' + it.img + '" alt="' + esc(it.t) + '">';
     }
     lbCap.innerHTML = '<b>' + esc(it.t) + '</b><span>' + esc(it.d) + '</span><small class="kind-' + it.kind + '">' + esc(it.badge) + '</small>';
+    S('lbOpen');
     lb.setAttribute('aria-hidden', 'false');
     lb.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
@@ -2368,7 +2508,8 @@
   }
   function closeLb() {
     var lv = lbMedia.querySelector('video');
-    if (lv) { video.muted = lv.muted; syncMute(); lv.pause(); }
+    if (lv) { lv.pause(); }
+    S('lbClose');
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = '';
@@ -2387,7 +2528,8 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden && cur === 0 && !lb.classList.contains('open')) tryPlay(video); });
   document.addEventListener('touchstart', function once() { if (cur === 0 && !lb.classList.contains('open')) tryPlay(video); document.removeEventListener('touchstart', once); }, { passive: true });
   window.addEventListener('resize', fit);
-  fit(); syncMute(); tryPlay(video);
+  video.muted = true; video.defaultMuted = true;
+  fit(); tryPlay(video);
 })();
 
 </script>
