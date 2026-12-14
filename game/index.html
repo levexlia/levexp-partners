@@ -52,6 +52,8 @@ h2{font-size:21px}h3{font-size:16px}
 .quote{font-size:14.5px;line-height:1.55;color:#d9dcf5;font-style:italic}
 .quote cite{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .map{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.map .loc:last-child:nth-child(odd){grid-column:1/-1}
+.map .loc:last-child:nth-child(odd) .in{aspect-ratio:16/7.5}
 .loc{display:block;text-align:left;width:100%;--c:14px;transition:transform .25s ease,filter .25s}
 .loc .in{padding:0;position:relative;aspect-ratio:4/3.4;overflow:hidden}
 .loc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
@@ -115,27 +117,6 @@ h2{font-size:21px}h3{font-size:16px}
 .opt .ot{font-weight:650;font-size:14.5px}
 .opt .od{font-size:12.5px;color:var(--mut);margin-top:2px}
 .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:rgba(251,191,36,.14);color:var(--gold);margin-left:6px;vertical-align:2px}
-.act{text-align:left;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);transition:all .2s}
-.act b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
-.act span{font-size:12px;color:var(--mut);line-height:1.35;display:block;margin-top:2px}
-.act.on{border-color:rgba(251,191,36,.7);background:rgba(251,191,36,.08)}
-.act.on b{color:var(--gold)}
-.bar{margin-top:12px}
-.bar .bh{display:flex;justify-content:space-between;font-size:13px}
-.bar .bh b{font-variant-numeric:tabular-nums}
-.bar .tr{height:9px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:6px}
-.bar .tr i{display:block;height:100%;width:0;border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.bar.p i{background:linear-gradient(90deg,#0ea5e9,var(--cyan));box-shadow:0 0 10px rgba(34,225,255,.6)}
-.bar.f i{background:linear-gradient(90deg,#a855f7,#c084fc);box-shadow:0 0 10px rgba(168,85,247,.6)}
-.bar.c i{background:linear-gradient(90deg,#f59e0b,var(--gold));box-shadow:0 0 10px rgba(251,191,36,.6)}
-.bar.k i{background:linear-gradient(90deg,var(--violet),var(--cyan) 70%,var(--gold))}
-.chk{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
-.box{width:24px;height:24px;flex:none;border-radius:7px;border:1.5px solid rgba(34,225,255,.5);display:grid;place-items:center;color:transparent;transition:all .2s}
-.chk.on .box{background:var(--cyan);border-color:var(--cyan);color:#031018}
-.chk.on .ct{color:var(--mut)}
-.tog{display:flex;gap:6px}
-.tog button{width:46px;height:38px;border-radius:10px;font-weight:800;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
-.tog button.on{background:linear-gradient(135deg,#ffd76a,var(--gold));color:#140c00;border-color:transparent}
 .aria{display:flex;gap:14px;align-items:flex-start}
 .orb{width:52px;height:52px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d7f8ff,var(--cyan) 30%,var(--violet) 75%,#1a1150);box-shadow:0 0 22px rgba(34,225,255,.45),0 0 40px rgba(124,58,237,.35);animation:breathe 5s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.06);box-shadow:0 0 30px rgba(34,225,255,.65),0 0 60px rgba(124,58,237,.45)}}
@@ -163,7 +144,7 @@ h2{font-size:21px}h3{font-size:16px}
 .field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,225,255,.12)}
 .empty{font-size:13px;color:var(--dim);padding:6px 0}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(180deg,rgba(6,9,26,.78),rgba(6,9,26,.97));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(124,58,237,.25);padding:6px 8px calc(6px + var(--safe-b))}
-.tabs .tw{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs .tw{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;color:var(--dim);letter-spacing:.02em}
 .tab svg.i{width:22px;height:22px}
 .tab.on{color:var(--cyan)}
@@ -415,7 +396,7 @@ body.insim .hud{padding-bottom:10px}
       </div>
       <div class="xpbar"><i id="todayBar" style="background:linear-gradient(90deg,var(--gold),#ffe08a);box-shadow:0 0 10px rgba(251,191,36,.6)"></i></div>
     </div></div>
-    <div class="lbl" style="margin:22px 2px 10px">Карта мира · четыре купола</div>
+    <div class="lbl" style="margin:22px 2px 10px">Карта мира · три купола</div>
     <div class="map" id="mapGrid"></div>
     <button class="fr simcard mt" data-go="sim" aria-label="Симулятор LEVEXp, открыт для всех"><div class="in">
       <div class="sc-ic"><svg class="h"><use href="#hex"/></svg><svg class="i"><use href="#i-portal"/></svg></div>
@@ -430,9 +411,9 @@ body.insim .hud{padding-bottom:10px}
 
   <section class="view" id="v-rhythm">
     <button class="back" data-go="map"><svg class="i" style="width:16px;height:16px"><use href="#i-back"/></svg>Карта мира</button>
-    <div class="fr hero"><div class="in"><img src="assets/dome-rest.webp" alt="" loading="lazy"><div class="shade"></div><div class="cap"><div class="lbl">Купол Ритма и Утра</div><h2 style="margin-top:4px">Квесты дня</h2><div class="small mut">Четыре опоры дня. Сначала действие — потом награда.</div></div></div></div>
+    <div class="fr hero"><div class="in"><img src="assets/dome-rest.webp" alt="" loading="lazy"><div class="shade"></div><div class="cap"><div class="lbl">Купол Ритма и Утра</div><h2 style="margin-top:4px">Квесты дня</h2><div class="small mut">Опоры дня. Сначала действие — потом награда.</div></div></div></div>
     <div class="fr mt"><div class="in">
-      <div class="row"><div class="lbl g sp">Главные квесты</div><span class="small mut" id="qCount">0 / 4</span></div>
+      <div class="row"><div class="lbl g sp">Главные квесты</div><span class="small mut" id="qCount">0 / 2</span></div>
       <div id="qList" style="margin-top:4px"></div>
       <div class="btns mt">
         <button class="btn sm" id="addHabitBtn"><svg class="i" style="width:16px;height:16px"><use href="#i-plus"/></svg>Новая привычка</button>
@@ -445,7 +426,7 @@ body.insim .hud{padding-bottom:10px}
       <div class="rule mt"><div class="ri"><svg class="h"><use href="#hex"/></svg><svg class="i"><use href="#i-plus"/></svg></div><div class="small">Каждую одну-две недели добавляем одну новую привычку.</div></div>
       <div class="rule mt"><div class="ri"><svg class="h"><use href="#hex"/></svg><svg class="i"><use href="#i-pause"/></svg></div><div class="small">Отказаться от привычки — это стратегия, а не слабость.</div></div>
     </div></div>
-    <div class="fr mt"><div class="in"><div class="quote">«Дисциплина — это не только умение работать, но и умение вовремя отдыхать.»<cite>Поэтому сон до 2:00 — тоже квест</cite></div></div></div>
+    <div class="fr mt"><div class="in"><div class="quote">«Дисциплина — это не только умение работать, но и умение вовремя отдыхать.»<cite>Философия LEVEX</cite></div></div></div>
   </section>
 
   <section class="view" id="v-study">
@@ -475,43 +456,6 @@ body.insim .hud{padding-bottom:10px}
       <div class="lbl v">По очереди · одно в неделю</div>
       <div class="small mut" style="margin:4px 0 10px">Трек этой недели</div>
       <div id="trackList"></div>
-    </div></div>
-    </div>
-  </section>
-
-  <section class="view" id="v-energy">
-    <button class="back" data-go="map"><svg class="i" style="width:16px;height:16px"><use href="#i-back"/></svg>Карта мира</button>
-    <div class="fr hero"><div class="in"><img src="assets/dome-energy.webp" alt="" loading="lazy"><div class="shade"></div><div class="cap"><div class="lbl">Оранжерея Энергии</div><h2 style="margin-top:4px">Питание · правило 80/20</h2><div class="small mut">Без сахара, хлеба, жареного. Без чувства вины.</div></div></div></div>
-    <div class="fr mt"><div class="in">
-      <div class="lbl g">Калории по уровню активности</div>
-      <div class="grid2 mt" id="actList"></div>
-    </div></div>
-    <div class="fr mt"><div class="in">
-      <div class="row"><div class="lbl sp">Энергия дня</div><button class="btn sm gh" id="nReset"><svg class="i" style="width:15px;height:15px"><use href="#i-reset"/></svg>Сбросить</button></div>
-      <div class="bar k"><div class="bh"><span>Калории</span><b id="kTxt"></b></div><div class="tr"><i id="kBar"></i></div></div>
-      <div class="bar p"><div class="bh"><span>Белок</span><b id="pTxt"></b></div><div class="tr"><i id="pBar"></i></div></div>
-      <div class="bar f"><div class="bh"><span>Жиры</span><b id="fTxt"></b></div><div class="tr"><i id="fBar"></i></div></div>
-      <div class="bar c"><div class="bh"><span>Углеводы</span><b id="cTxt"></b></div><div class="tr"><i id="cBar"></i></div></div>
-      <div class="btns mt">
-        <button class="btn sm gh" data-m="p:10">+10 г белка</button>
-        <button class="btn sm gh" data-m="p:25">+25 г белка</button>
-        <button class="btn sm gh" data-m="f:10">+10 г жиров</button>
-        <button class="btn sm gh" data-m="c:25">+25 г углеводов</button>
-        <button class="btn sm gh" data-m="k:200">+200 ккал</button>
-      </div>
-      <div class="tiny mut mt">Граммы макросов сами добавляют калории: 4 / 9 / 4 ккал на грамм.</div>
-    </div></div>
-    <div class="split">
-    <div class="fr mt"><div class="in">
-      <div class="lbl">Чистый день · 80/20</div>
-      <div id="cleanList" style="margin-top:4px"></div>
-    </div></div>
-    <div class="fr gold mt"><div class="in">
-      <div class="row" style="align-items:flex-start">
-        <div class="sp"><div class="lbl g">Свободный приём пищи</div><div style="margin-top:6px;font-weight:600">Один в неделю — нормально.</div><div class="small mut" style="margin-top:2px">Это часть системы, а не срыв.</div></div>
-        <div class="tog" id="freeTog"><button data-v="0">0</button><button data-v="1">1</button></div>
-      </div>
-      <div class="small mt" id="freeTxt" style="color:var(--gold)"></div>
     </div></div>
     </div>
   </section>
@@ -547,7 +491,7 @@ body.insim .hud{padding-bottom:10px}
       <div class="tl mt" id="tl"></div>
     </div></div>
     <div class="fr soft mt"><div class="in">
-      <h3>Новый день</h3><div class="small mut" style="margin-top:4px">Сбросит отметки дня, макросы и таймер. Уровень, XP, хранилище и твои привычки останутся.</div>
+      <h3>Новый день</h3><div class="small mut" style="margin-top:4px">Сбросит отметки дня и таймер. Уровень, XP, хранилище и твои привычки останутся.</div>
       <button class="btn mt" id="newDayBtn" style="width:100%"><svg class="i" style="width:16px;height:16px"><use href="#i-dawn"/></svg>Начать новый день</button>
     </div></div>
   </section>
@@ -557,7 +501,6 @@ body.insim .hud{padding-bottom:10px}
   <button class="tab on" data-go="map"><svg class="i"><use href="#i-map"/></svg>Карта</button>
   <button class="tab" data-go="rhythm"><svg class="i"><use href="#i-rhythm"/></svg>Ритм</button>
   <button class="tab" data-go="study"><svg class="i"><use href="#i-code"/></svg>Учёба</button>
-  <button class="tab" data-go="energy"><svg class="i"><use href="#i-leaf"/></svg>Питание</button>
   <button class="tab" data-go="vault"><svg class="i"><use href="#i-vault"/></svg>Хранилище</button>
 </div></nav>
 
@@ -570,9 +513,7 @@ body.insim .hud{padding-bottom:10px}
 "use strict";
 var KEY="levex-journal-v1", XPL=120;
 var CORE=[
- {id:"sleep",t:"Лечь спать до 2:00",ic:"moon",xp:25,hint:"Во сколько легла?",ph:"Например: легла в 1:45, без телефона"},
- {id:"wake",t:"Подъём в 10:00",ic:"sun",xp:25,hint:"Во сколько встала?",ph:"Например: встала в 10:00, открыла окно"},
- {id:"water",t:"2 стакана воды утром",ic:"water",xp:20,hint:"Как прошло утро?",ph:"Например: два стакана до завтрака"},
+ {id:"water",t:"2 стакана воды утром",ic:"water",xp:20,hint:"Как прошло утро?",ph:"Например: два стакана с утра"},
  {id:"study",t:"1 час учёбы",ic:"book",xp:30,hint:"Что именно изучила?",ph:"Например: час по Unity — собрала экран квестов"}
 ];
 var BASE=[
@@ -586,40 +527,30 @@ var TRACKS=[
  {t:"Психология и когнитивные науки",d:"Мышление, память, мотивация, эмоциональный интеллект, обучение",ic:"brain"},
  {t:"Английский язык",d:"Профессиональный английский для технологий, бизнеса и учёбы",ic:"globe"}
 ];
-var ACTS=[
- {k:1700,t:"Минимальная активность"},
- {k:1950,t:"Прогулки и лёгкая активность",r:"1900–2100"},
- {k:2195,t:"Тренировки 3–5 раз в неделю"},
- {k:2440,t:"Интенсивные ежедневные тренировки"}
-];
-var MAC={p:110,f:65,c:245};
-var CLEAN=[{id:"sugar",t:"Без сахара"},{id:"bread",t:"Без хлеба"},{id:"fried",t:"Без жареного"}];
 var LOCS=[
  {go:"rhythm",img:"dome-rest",t:"Купол Ритма",s:"Квесты дня"},
  {go:"study",img:"dome-study",t:"Лаборатория Кода и ИИ",s:"Учёба · час фокуса"},
- {go:"energy",img:"dome-energy",t:"Оранжерея Энергии",s:"Питание 80/20"},
  {go:"vault",img:"dome-vault",t:"Зал Мастерства",s:"Хранилище и Ария"}
 ];
 var MS=[
  {t:"Первое доказательство",ic:"proof",f:function(s){return s.proofs>=1}},
  {t:"Первый час фокуса",ic:"timer",f:function(s){return s.stats.hours>=1}},
  {t:"Все квесты за день",ic:"star",f:function(s){return s.stats.full>=1}},
- {t:"Чистый день 80/20",ic:"leaf",f:function(s){return s.stats.clean>=1}},
  {t:"Уровень 3",ic:"crystal",f:function(s){return lvl(s.xp)>=3}},
  {t:"10 доказательств",ic:"vault",f:function(s){return s.proofs>=10}}
 ];
-/* The game day runs 5:00 → 4:59 local: 0:00–4:59 still belongs to the previous day (night-owl rhythm, bed by 2:00). Same key format as before, so saved data stays compatible. */
+/* The game day runs 5:00 → 4:59 local. Same key format as before, so saved data stays compatible. */
 function dayNow(){return new Date(Date.now()-5*3600*1000)}
 function today(){var d=dayNow();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function weekKey(){var d=dayNow();d.setHours(0,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);var w1=new Date(d.getFullYear(),0,4);return d.getFullYear()+"-W"+(1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7))}
 function weekNum(){return parseInt(weekKey().split("W")[1],10)||0}
-function freshDay(){return {date:today(),done:{},notes:{},kcal:0,p:0,f:0,c:0,clean:{},studySec:0,timerStart:null,flags:{}}}
-function def(){return {v:1,xp:0,proofs:0,sound:false,act:1,base:"dev",habits:[],pausedCore:{},lastHabitAt:0,vault:[],stats:{hours:0,full:0,clean:0},week:{key:weekKey(),free:0,track:weekNum()%5},day:freshDay(),visited:false}}
+function freshDay(){return {date:today(),done:{},notes:{},studySec:0,timerStart:null,flags:{}}}
+function def(){return {v:1,xp:0,proofs:0,sound:false,base:"dev",habits:[],pausedCore:{},lastHabitAt:0,vault:[],stats:{hours:0,full:0},week:{key:weekKey(),track:weekNum()%5},day:freshDay(),visited:false}}
 var S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||S.v!==1)S=def();
 var D0=def();for(var k in D0)if(!(k in S))S[k]=D0[k];
-if(S.week.key!==weekKey()){S.week={key:weekKey(),free:0,track:(S.week.track+1)%5}}
+if(S.week.key!==weekKey()){S.week={key:weekKey(),track:(S.week.track+1)%5}}
 var firstVisit=!S.visited;S.visited=true;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
@@ -682,21 +613,12 @@ function renderStudy(){$("baseList").innerHTML=BASE.map(function(b){return '<but
  $("studyTrack").onclick=function(){S.base="track";save();sfx("tap");renderStudy();toast("Фокус: "+TRACKS[S.week.track].t)};
  renderTimer()}
 
-function renderEnergy(){var a=ACTS[S.act];$("actList").innerHTML=ACTS.map(function(x,i){return '<button class="act'+(S.act===i?' on':'')+'" data-act="'+i+'"><b>'+x.k+' <small style="font-size:12px;font-weight:600">ккал</small></b><span>'+x.t+(x.r?' · '+x.r:'')+'</span></button>'}).join("");var d=S.day;
- function bar(id,v,max,u){$(id+"Txt").textContent=Math.round(v)+" / "+max+" "+u;$(id+"Bar").style.width=Math.min(100,v/max*100)+"%"}
- bar("k",d.kcal,a.k,"ккал");bar("p",d.p,MAC.p,"г");bar("f",d.f,MAC.f,"г");bar("c",d.c,MAC.c,"г");
- $("cleanList").innerHTML=CLEAN.map(function(c){var on=!!d.clean[c.id];return '<button class="chk'+(on?' on':'')+'" data-clean="'+c.id+'"><span class="box">'+ico("check","width:15px;height:15px;stroke-width:2.4")+'</span><span class="ct">'+c.t+'</span></button>'}).join("")+'<div class="tiny mut" style="margin-top:8px">Три отметки — чистый день: +15 XP.</div>';
- document.querySelectorAll("#freeTog button").forEach(function(b){b.classList.toggle("on",+b.getAttribute("data-v")===S.week.free)});
- $("freeTxt").textContent=S.week.free?"Свободный приём этой недели использован. Наслаждайся — без чувства вины.":"Свободный приём этой недели ещё впереди."}
-function addMacro(k,v,el){var d=S.day;if(k==="k")d.kcal+=v;else{d[k]+=v;d.kcal+=v*(k==="f"?9:4)}sfx("tap");vib();save();renderEnergy();if(k==="p"&&d.p>=MAC.p&&!d.flags.prot){d.flags.prot=true;save();addXP(10,el,"Норма белка · +10 XP")}}
-
 function ariaText(){var h=new Date().getHours(),c=doneCount(),s=studySec(),d=S.day;
- if(c.n>0&&c.d===c.n)return "Все квесты дня закрыты. Это не случайность — это и есть совокупность действий и привычек. Положи артефакт дня в хранилище и отдыхай без вины.";
- if(h>=1&&h<6)return c.d>0?"Уже поздно, Лия. Сегодня ты закрыла "+c.d+" из "+c.n+" — этого достаточно. Дисциплина — это ещё и умение вовремя отдыхать. Телефон в сторону: квест сна ждёт.":"Поздний час. Не нужно догонять день сейчас — лучший ход это сон. Завтра начнём спокойно, с одного квеста.";
+ if(c.n>0&&c.d===c.n)return "Все квесты дня закрыты. Это не случайность — это и есть совокупность действий и привычек. Положи артефакт дня в хранилище и отдохни.";
  if(d.flags.hour&&(S.base==="ai"||d.flags.ai))return "Час в искусственном интеллекте засчитан. Запиши в артефакт одну вещь, которую теперь умеешь делать руками — так знание превращается в мастерство.";
  if(d.flags.hour)return "Час учёбы есть — «"+subjName()+"». Самое трудное за сегодня позади. Осталось "+(c.n-c.d)+" — без спешки.";
  if(s>0)return "Таймер уже набрал "+Math.floor(s/60)+" мин. Не нужно идеально — нужно вернуться к фокусу ещё раз.";
- if(h<12)return d.done.wake?"Подъём засчитан. Два стакана воды — и утро уже работает на тебя.":"Доброе утро. Начни с малого: вода, свет, один квест. Остальное подтянется.";
+ if(h<12)return "Доброе утро. Начни с малого: один квест. Остальное подтянется.";
  if(c.d===0)return "Сегодня ещё ни одной отметки — и это нормально. Выбери самый лёгкий квест и закрой его в ближайшие 15 минут.";
  return "Уже "+c.d+" из "+c.n+". Ты двигаешься. Следующий шаг — час в Лаборатории, трек недели: «"+TRACKS[S.week.track].t+"».";}
 function renderVault(){$("ariaTxt").textContent=ariaText();
@@ -707,28 +629,24 @@ function renderVault(){$("ariaTxt").textContent=ariaText();
 var cur="map";
 function renderMap(){var h=new Date().getHours();var c=doneCount();
  $("greetH").innerHTML="<span>"+(firstVisit?"Привет, Лия":"С возвращением, Лия")+"</span>";
- $("greetSub").textContent=c.n&&c.d===c.n?"День закрыт. Теперь — отдых, он тоже часть дисциплины.":(h>=1&&h<6)?"Время замедлиться: отдых — тоже часть дисциплины.":"Готова к новому дню?";
+ $("greetSub").textContent=c.n&&c.d===c.n?"День закрыт. Теперь — отдых, он тоже часть дисциплины.":"Готова к новому дню?";
  $("todayLine").innerHTML="<b>"+c.d+" из "+c.n+"</b> квестов <span class=\"mut\">·</span> <span style=\"white-space:nowrap\">учёба "+Math.floor(studySec()/60)+"/60 мин</span>";
  $("todayBar").style.width=(c.n?c.d/c.n*100:0)+"%";
- var badges={rhythm:c.d+" / "+c.n,study:Math.floor(studySec()/60)+" мин",energy:Math.round(S.day.kcal)+" ккал",vault:S.proofs+" доказ."};
+ var badges={rhythm:c.d+" / "+c.n,study:Math.floor(studySec()/60)+" мин",vault:S.proofs+" доказ."};
  $("mapGrid").innerHTML=LOCS.map(function(l){return '<button class="fr loc" data-go="'+l.go+'"><div class="in"><img src="assets/'+l.img+'.webp" alt="'+l.t+'"><div class="shade"></div><span class="badge">'+badges[l.go]+'</span><div class="cap"><h3>'+l.t+'</h3><div class="tiny">'+l.s+'</div></div></div></button>'}).join("")}
 function hud(){var L=lvl(S.xp),x=S.xp%XPL;$("hudLvl").textContent="УР. "+L;$("hudXp").style.width=(x/XPL*100)+"%";$("hudXpTxt").textContent=x+" / "+XPL+" XP";$("hudProofs").textContent=S.proofs;var b=$("sndBtn");b.classList.toggle("off",!S.sound);b.querySelector("use").setAttribute("href",S.sound?"#i-snd":"#i-mute");$("hudDate").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"short"})}
-function render(){hud();renderMap();renderQuests();renderStudy();renderEnergy();renderVault()}
+function render(){hud();renderMap();renderQuests();renderStudy();renderVault()}
 function fitSim(){var f=$("simFrame"),w=document.querySelector(".wrap");if(cur!=="sim"){w.style.paddingBottom="";return}var th=document.querySelector(".tabs").offsetHeight,t=f.getBoundingClientRect().top;f.style.height=Math.max(380,Math.round(innerHeight-t-th-6))+"px";w.style.paddingBottom=(th+6)+"px"}
 function openSim(){var f=$("simFrame");if(!f.getAttribute("src"))f.setAttribute("src",f.getAttribute("data-src"));fitSim()}
 function go(v,silent){if(!$("v-"+v))return;cur=v;document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+v)});document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-go")===(v==="sim"?"map":v))});document.body.classList.toggle("insim",v==="sim");if(v==="vault")renderVault();if(v==="map")renderMap();window.scrollTo(0,0);if(v==="sim")openSim();else fitSim();if(!silent)sfx("nav");try{history.replaceState(null,"","#"+v)}catch(e){}}
 
-document.addEventListener("click",function(e){var t=e.target.closest("[data-go],[data-q],[data-pause],[data-resume],[data-base],[data-track],[data-act],[data-m],[data-clean],#freeTog button");if(!t)return;
+document.addEventListener("click",function(e){var t=e.target.closest("[data-go],[data-q],[data-pause],[data-resume],[data-base],[data-track]");if(!t)return;
  if(t.hasAttribute("data-go")){go(t.getAttribute("data-go"));return}
  if(t.hasAttribute("data-q")){var id=t.getAttribute("data-q");if(S.day.done[id]){toast("Уже засчитано сегодня");return}sfx("tap");proofSheet(id,t);return}
  if(t.hasAttribute("data-pause")){pauseSheet(t.getAttribute("data-pause"));return}
  if(t.hasAttribute("data-resume")){var q=setPaused(t.getAttribute("data-resume"),false);if(q)log("art","Возвращение привычки: <em>"+esc(q.t)+"</em>");sfx("soft");toast("Привычка вернулась в журнал");render();return}
  if(t.hasAttribute("data-base")){S.base=t.getAttribute("data-base");save();sfx("tap");renderStudy();return}
  if(t.hasAttribute("data-track")){S.week.track=+t.getAttribute("data-track");save();sfx("tap");renderStudy();toast("Трек недели: "+TRACKS[S.week.track].t);return}
- if(t.hasAttribute("data-act")){S.act=+t.getAttribute("data-act");save();sfx("soft");vib();renderEnergy();toast("Цель дня: "+ACTS[S.act].k+" ккал");return}
- if(t.hasAttribute("data-m")){var p=t.getAttribute("data-m").split(":");addMacro(p[0],+p[1],t);return}
- if(t.hasAttribute("data-clean")){var c=t.getAttribute("data-clean");S.day.clean[c]=!S.day.clean[c];sfx("tap");vib();save();renderEnergy();if(CLEAN.every(function(x){return S.day.clean[x.id]})&&!S.day.flags.clean){S.day.flags.clean=true;S.stats.clean++;proof();log("proof","Чистый день <em>80/20</em>: без сахара, хлеба и жареного");save();sfx("chime");addXP(15,t,"Чистый день · +15 XP")}return}
- if(t.parentNode&&t.parentNode.id==="freeTog"){S.week.free=+t.getAttribute("data-v");if(S.week.free)log("art","Свободный приём пищи недели — <em>по плану, без вины</em>");save();sfx("soft");renderEnergy();return}
 });
 $("sndBtn").onclick=function(){S.sound=!S.sound;save();hud();if(S.sound){ac();sfx("chime")}};
 $("addHabitBtn").onclick=addHabitSheet;
@@ -737,9 +655,8 @@ $("tStart").onclick=function(){var d=S.day;if(d.timerStart){d.studySec=studySec(
 $("tReset").onclick=function(){S.day.studySec=0;S.day.timerStart=null;stopTick();save();sfx("tap");renderTimer()};
 $("tAdd").onclick=function(){S.day.studySec=Math.min(3600,S.day.studySec+900);save();sfx("tap");vib();toast("+15 минут фокуса");renderTimer()};
 $("tDone").onclick=function(){finishHour(true)};
-$("nReset").onclick=function(){var d=S.day;d.kcal=0;d.p=0;d.f=0;d.c=0;save();sfx("tap");renderEnergy()};
 $("artBtn").onclick=function(){var v=$("artIn").value.trim();if(!v){$("artIn").focus();return}log("art","Артефакт дня: <em>"+esc(v)+"</em>");proof();$("artIn").value="";sfx("chime");addXP(15,$("artBtn"),"Артефакт в хранилище · +15 XP");renderVault()};
-$("newDayBtn").onclick=function(){sheet('<div class="lbl">Новый день</div><h3 style="margin-top:8px">Начать с чистого листа?</h3><div class="small mut" style="margin:6px 0 4px">Отметки, макросы и таймер обнулятся. Уровень, XP, хранилище и твои привычки останутся.</div><div class="btns mt"><button class="btn" id="ndYes" style="flex:1">'+ico("dawn","width:16px;height:16px")+'Начать</button><button class="btn gh" id="ndNo">Отмена</button></div>',function(){$("ndNo").onclick=closeSheet;$("ndYes").onclick=function(){var c=doneCount();log("day","Итог дня: <em>"+c.d+" из "+c.n+"</em> квестов · учёба "+Math.floor(studySec()/60)+" мин");S.day=freshDay();stopTick();save();closeSheet();sfx("soft");render();go("map");toast("Новый день. Готова?")}})};
+$("newDayBtn").onclick=function(){sheet('<div class="lbl">Новый день</div><h3 style="margin-top:8px">Начать с чистого листа?</h3><div class="small mut" style="margin:6px 0 4px">Отметки и таймер обнулятся. Уровень, XP, хранилище и твои привычки останутся.</div><div class="btns mt"><button class="btn" id="ndYes" style="flex:1">'+ico("dawn","width:16px;height:16px")+'Начать</button><button class="btn gh" id="ndNo">Отмена</button></div>',function(){$("ndNo").onclick=closeSheet;$("ndYes").onclick=function(){var c=doneCount();log("day","Итог дня: <em>"+c.d+" из "+c.n+"</em> квестов · учёба "+Math.floor(studySec()/60)+" мин");S.day=freshDay();stopTick();save();closeSheet();sfx("soft");render();go("map");toast("Новый день. Готова?")}})};
 window.addEventListener("resize",fitSim);window.addEventListener("orientationchange",function(){setTimeout(fitSim,250)});
 window.addEventListener("hashchange",function(){var h=(location.hash||"").slice(1);if(h&&h!==cur&&$("v-"+h))go(h,true)});
 $("simLink").onclick=function(){var u=location.href.split("#")[0]+"#sim";function ok(){sfx("tap");vib();toast("Ссылка скопирована: симулятор открыт для всех")}
