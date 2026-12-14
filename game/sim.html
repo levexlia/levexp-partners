@@ -268,6 +268,35 @@ body > .float-xp:not(#fxCanvas), body > .confetti:not(#fxCanvas) { position: fix
   html.embed body { background-attachment: scroll; }
   .toast .t-msg { vertical-align: middle; }
 
+
+  /* ---- profiles: guest / founder account (static, device-only) ---- */
+  .acct { padding: 12px; margin-top: 10px; }
+  .acct-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: #070a1a; border: 1px solid #1b2660; }
+  .acct-seg button { appearance: none; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--lx-text-2); min-height: 44px; padding: 8px 10px; border-radius: 11px; border: 1.5px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background .25s, color .25s, border-color .25s, box-shadow .25s; -webkit-tap-highlight-color: transparent; }
+  .acct-seg button:active { transform: scale(.97); }
+  .acct-seg button[aria-pressed="true"] { color: var(--lx-text); background: linear-gradient(135deg, rgba(180,123,255,.22), rgba(34,225,255,.12)); border-color: rgba(34,225,255,.55); box-shadow: 0 0 12px rgba(34,225,255,.25); }
+  .acct-seg button[data-pf="lia"][aria-pressed="true"] { border-color: rgba(255,210,61,.75); box-shadow: 0 0 14px rgba(255,210,61,.3); }
+  .acct-seg button:focus-visible { outline: 2px solid var(--lx-cyan); outline-offset: 2px; }
+  .acct-seg .lx-ico { width: 18px; height: 18px; margin: 0; }
+  .acct-note { margin: 10px 2px 0; }
+  .lia-hero { position: relative; overflow: hidden; margin-top: 10px; border-radius: 14px; border: 1px solid rgba(255,210,61,.45); isolation: isolate; animation: fade .45s ease; box-shadow: 0 0 18px rgba(255,210,61,.14); }
+  .lia-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,6,15,.2), rgba(4,6,15,.94) 82%), url("../assets/preview/real-domes-park-thumb.webp") center / cover no-repeat; transform: scale(1.04); animation: liaDrift 18s ease-in-out infinite alternate; }
+  @keyframes liaDrift { to { transform: scale(1.14) translateX(-2%); } }
+  .lia-row { display: flex; gap: 12px; align-items: center; padding: 58px 12px 12px; }
+  .lia-row h3 { margin: 1px 0 3px; }
+  .lia-row p { margin: 0; }
+  .lia-av { position: relative; flex: 0 0 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #2a1c6e, #0a1030); }
+  .lia-av::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(#ffd23d, #b47bff, #22e1ff, #ffd23d); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); animation: liaRing 7s linear infinite; }
+  @keyframes liaRing { to { transform: rotate(360deg); } }
+  .lia-av .lx-ico { width: 30px; height: 30px; color: #bff6ff; margin: 0; }
+  .hud-name { display: block; font-size: 12px; line-height: 1.2; font-weight: 700; color: var(--lx-gold); letter-spacing: .2px; }
+  .is-lia .hud-avatar { box-shadow: 0 0 0 2px #ffd23d, 0 0 12px rgba(255,210,61,.5); }
+  .swap { animation: fade .45s ease; }
+  #simReset.arm { border-color: #ff7a8a; color: #ffd0d6; }
+  @media (prefers-reduced-motion: reduce) {
+    .lia-bg, .lia-av::before, .lia-hero, .swap, .sfx-btn.hint, .xpbar i::after, .lvlup-star { animation: none !important; }
+    .xpbar i, .acct-seg button { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -298,6 +327,7 @@ body > .float-xp:not(#fxCanvas), body > .confetti:not(#fxCanvas) { position: fix
 <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z" stroke="#22e1ff"/></symbol>
 <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.5 7.5 0 0 1 0 10.4" stroke="#22e1ff"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><polygon points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25"/><path d="m8.3 12.3 2.6 2.6 4.9-5.4" stroke="#22e1ff"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.5 3 10.8l6.2 2.3L11.5 20z"/><path d="m9.2 13.1 11.8-9.6" stroke="#22e1ff"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 3.5h9V9a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5h-3V7a3 3 0 0 0 3 3M16.5 5.5h3V7a3 3 0 0 1-3 3"/><path d="M12 13.5V17M8.5 20.5h7M9.5 17h5" stroke="#fbbf24"/></symbol>
 </svg>
 <script>
@@ -305,7 +335,9 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
 (function(){
   var embedded = false; try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
   if (embedded) document.documentElement.classList.add('embed');
-  else { var s = document.createElement('script'); s.src = 'https://telegram.org/js/telegram-web-app.js'; s.async = true; document.head.appendChild(s); }
+  else { var s = document.createElement('script'); s.src = 'https://telegram.org/js/telegram-web-app.js'; s.async = true;
+    s.onload = function () { try { var tg = window.Telegram && window.Telegram.WebApp; if (!tg) return; tg.ready(); tg.expand(); if (tg.setHeaderColor) tg.setHeaderColor('#04060f'); if (tg.setBackgroundColor) tg.setBackgroundColor('#04060f'); } catch (e) {} };
+    document.head.appendChild(s); }
   /* haptics: Telegram when opened inside it, otherwise a short vibration where the browser supports it */
   window.lxHap = function (kind) {
     try {
@@ -329,10 +361,28 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>יום אחד ב-<bdi>LEVEXp</bdi></h2>
       <p class="muted small">ככה נראה יום של שחקן צעיר: משימות אמיתיות הופכות לרמות, לפריטים ולקהילה. סמנו משימה ותראו מה קורה.</p>
     </div>
+    <div class="card acct" id="acct">
+      <div class="acct-seg" role="group" aria-label="בחירת פרופיל">
+        <button type="button" data-pf="guest" aria-pressed="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>אורח/ת</button>
+        <button type="button" data-pf="lia" aria-pressed="false"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>ליה · מייסדת</button>
+      </div>
+      <div class="lia-hero" id="liaHero" hidden>
+        <div class="lia-bg" aria-hidden="true"></div>
+        <div class="lia-row">
+          <div class="lia-av" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></div>
+          <div>
+            <div class="pb-k"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>חשבון המייסדת</div>
+            <h3>ליה חרנס</h3>
+            <p class="muted small">מייסדת <bdi>LEVEX</bdi>. אותה מפה ואותן משימות: משחקת בעולם שהיא בונה.</p>
+          </div>
+        </div>
+      </div>
+      <p class="muted small acct-note" id="acctNote"></p>
+    </div>
     <div class="hud" id="hud">
       <div class="hud-avatar" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><b id="hudLvlBadge">1</b></div>
       <div class="hud-main">
-        <div class="hud-row"><strong id="hudLevel">רמה 1</strong><span class="hud-xp" dir="ltr" id="hudXpText">XP 0 / 100</span></div>
+        <span class="hud-name" id="hudName" hidden></span><div class="hud-row"><strong id="hudLevel">רמה 1</strong><span class="hud-xp" dir="ltr" id="hudXpText">XP 0 / 100</span></div>
         <div class="xpbar"><i id="xpFill"></i></div>
         <div class="hud-stats">
           <span title="ניצוצות"><svg class="lx-ico ic-spark" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="hudCoins">0</b> ניצוצות</span>
@@ -377,7 +427,8 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     </div>
 
     <div class="sim-foot">
-      <button class="btn secondary has-ico" type="button" id="simReset"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>להתחיל את ההדגמה מחדש</button>
+      <a class="btn secondary has-ico" id="shareTg" target="_blank" rel="noopener" hidden><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>לשתף בטלגרם</a>
+      <button class="btn secondary has-ico" type="button" id="simReset"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg><span id="simResetT">להתחיל את ההדגמה מחדש</span></button>
       <a class="btn has-ico" href="../" target="_blank" rel="noopener"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>איך נכנסים כשותפים? ←</a>
     </div>
     <div class="toast" id="simToast" role="status" aria-live="polite"></div>
@@ -603,7 +654,54 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     var qWrap = document.getElementById('quests'), inv = document.getElementById('inv');
     var el = function (id) { return document.getElementById(id); };
     function level(xp) { return Math.min(3, 1 + Math.floor(xp / 100)); }
-    function reset() { S = { xp: 0, coins: 0, done: {}, items: [] }; render(true); }
+    /* Profiles are device-only: no server, no password. Saved state is just the ordered list of finished quest ids;
+       xp, sparks and backpack are derived from it, so an edited or broken value can never inject text or numbers. */
+    var PF = 'guest', KEY_PF = 'lxsim.profile', KEY_S = 'lxsim.v2.';
+    var byId = {}; QUESTS.forEach(function (q) { byId[q.id] = q; });
+    function store(fn) { try { return fn(window.localStorage); } catch (e) { return null; } }
+    function fresh() { return { xp: 0, coins: 0, done: {}, items: [], order: [] }; }
+    function fromOrder(order) {
+      var st = fresh();
+      (order || []).forEach(function (id) {
+        var q = byId[id]; if (!q || st.done[id]) return;
+        st.done[id] = true; st.order.push(id); st.xp += q.xp; st.coins += Math.round(q.xp / 5); st.items.push(q.item);
+      });
+      return st;
+    }
+    function save() { store(function (ls) { ls.setItem(KEY_S + PF, JSON.stringify({ v: 2, order: S.order })); }); }
+    function load(pf) {
+      var raw = store(function (ls) { return ls.getItem(KEY_S + pf); }), o = null;
+      try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+      return fromOrder(o && o.v === 2 && Array.isArray(o.order) ? o.order.slice(0, 10) : []);
+    }
+    function reset() { S = fresh(); store(function (ls) { ls.removeItem(KEY_S + PF); }); render(true); }
+    function renderInv() {
+      inv.innerHTML = '';
+      if (!S.items.length) { inv.innerHTML = '<span class="muted small" id="invEmpty">התרמיל עוד ריק. הפריט הראשון מחכה במשימה הראשונה.</span>'; return; }
+      S.items.forEach(function (itm) {
+        var sp = document.createElement('span'); sp.className = 'item'; sp.innerHTML = lxIc(itm.ic) + '<span></span>'; sp.lastChild.textContent = itm.n; inv.appendChild(sp);
+      });
+    }
+    var NOTE = {
+      guest: 'אפשר לשחק כאורח/ת: ההתקדמות נשמרת רק במכשיר הזה, בלי הרשמה ובלי שרת.',
+      lia: 'זה פרופיל ההדגמה של המייסדת. אין כאן כניסה עם סיסמה והנתונים נשארים במכשיר הזה.'
+    };
+    function select(pf, quiet) {
+      PF = pf === 'lia' ? 'lia' : 'guest';
+      store(function (ls) { ls.setItem(KEY_PF, PF); });
+      S = load(PF);
+      var isLia = PF === 'lia';
+      root.classList.toggle('is-lia', isLia);
+      Array.prototype.forEach.call(root.querySelectorAll('.acct-seg button'), function (b) { b.setAttribute('aria-pressed', b.dataset.pf === PF ? 'true' : 'false'); });
+      el('liaHero').hidden = !isLia;
+      el('hudName').hidden = !isLia; el('hudName').textContent = isLia ? 'ליה' : '';
+      el('acctNote').textContent = NOTE[PF];
+      el('lvlUp').hidden = true;
+      render(true);
+      if (!quiet) {
+        ['hud', 'map', 'quests', 'inv'].forEach(function (id) { var n = el(id); if (!n) return; n.classList.remove('swap'); void n.offsetWidth; n.classList.add('swap'); });
+      }
+    }
     function renderQuests() {
       qWrap.innerHTML = '';
       QUESTS.forEach(function (q) {
@@ -647,7 +745,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       }
       if (full) {
         renderQuests();
-        inv.innerHTML = '<span class="muted small" id="invEmpty">התרמיל עוד ריק. הפריט הראשון מחכה במשימה הראשונה.</span>';
+        renderInv();
       }
     }
     function floatXP(text, ev) {
@@ -673,7 +771,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     function complete(q, btn, ev) {
       if (S.done[q.id]) { hap('warn'); snd('lock'); toast('המשימה הזו כבר סומנה היום', 'check'); return; }
       var before = level(S.xp);
-      S.done[q.id] = true; S.xp += q.xp; S.coins += Math.round(q.xp / 5); S.items.push(q.item);
+      S.done[q.id] = true; S.xp += q.xp; S.coins += Math.round(q.xp / 5); S.items.push(q.item); S.order.push(q.id); save();
       hap('medium'); snd('quest');
       floatXP('+' + q.xp + ' XP', ev);
       var hud = el('hud'); hud.classList.remove('flash'); void hud.offsetWidth; hud.classList.add('flash');
@@ -706,8 +804,37 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         else { hap('light'); snd('pin', Array.prototype.indexOf.call(root.querySelectorAll('.loc'), l)); toast(L.n + ': ' + L.d, L.ic); }
       });
     });
-    el('simReset').addEventListener('click', function () { hap('light'); snd('reset'); reset(); toast('ההדגמה אופסה. אפשר לשחק שוב.', 'reset'); });
-    reset();
+    var rb = el('simReset'), rbT = el('simResetT'), rbTimer, rbLabel = rbT.textContent;
+    function disarm() { clearTimeout(rbTimer); rb.classList.remove('arm'); rbT.textContent = rbLabel; }
+    rb.addEventListener('click', function () {
+      if (S.order.length && !rb.classList.contains('arm')) {
+        rb.classList.add('arm'); rbT.textContent = 'לחצו שוב כדי לאפס את הפרופיל'; hap('warn');
+        rbTimer = setTimeout(disarm, 3500); return;
+      }
+      disarm(); hap('light'); snd('reset'); reset(); toast('הפרופיל אופס. אפשר לשחק שוב.', 'reset');
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.acct-seg button'), function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.pf === PF) return;
+        disarm(); hap('select'); snd('tab', b.dataset.pf === 'lia' ? 1 : 0);
+        select(b.dataset.pf);
+        toast(PF === 'lia' ? 'עברתם לפרופיל של ליה' : 'עברתם למצב אורח/ת', PF === 'lia' ? 'star' : 'user');
+      });
+    });
+    function fromHash() { var h = (location.hash || '').toLowerCase(); return h === '#lia' ? 'lia' : h === '#guest' ? 'guest' : null; }
+    window.addEventListener('hashchange', function () { var p = fromHash(); if (p && p !== PF) { disarm(); select(p); } });
+    /* share in Telegram: only the plain simulator link, never a profile or progress */
+    var shareBtn = el('shareTg');
+    if (/^https?:$/.test(location.protocol)) {
+      var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(location.origin + location.pathname) + '&text=' + encodeURIComponent('יום אחד ב-LEVEXp: סימולטור קצר של משימות אמיתיות, רמות ומפה שנפתחת.');
+      shareBtn.href = shareUrl; shareBtn.hidden = false;
+      shareBtn.addEventListener('click', function (ev) {
+        var tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && tg.openTelegramLink) { ev.preventDefault(); try { tg.openTelegramLink(shareUrl); } catch (e) { window.open(shareUrl, '_blank', 'noopener'); } }
+        hap('light'); snd('click');
+      });
+    }
+    select(fromHash() || (store(function (ls) { return ls.getItem(KEY_PF); }) === 'lia' ? 'lia' : 'guest'), true);
   })();
   var b = document.getElementById('sfxBtn'), on = false;
   b.addEventListener('click', function () {
