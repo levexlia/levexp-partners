@@ -1126,7 +1126,8 @@
   .dk-seg { height: 44px; margin-block: -14px; }
   .dk-seg i { width: calc(100% - 5px); margin-inline: 2.5px; }
   .dk-x { position: relative; }
-  .dk-x::before, .vp-lb-x::before { content: ""; position: absolute; inset: -3px; }
+  .dk-x::before { content: ""; position: absolute; inset: 0 0 -6px -6px; } /* no growth upward/right: the deck progress segments sit there */
+  .vp-lb-x::before { content: ""; position: absolute; inset: -3px; }
   .share-actions button { position: relative; }
   .share-actions button::before { content: ""; position: absolute; inset: -3px; }
 </style>
