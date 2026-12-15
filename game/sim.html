@@ -673,6 +673,8 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     var S;
     var qWrap = document.getElementById('quests'), inv = document.getElementById('inv');
     var el = function (id) { return document.getElementById(id); };
+    /* level titles mirror LEVEXp apps/web/src/i18n/playText.ts:84 (draft): keep in sync */
+    var LV_TITLES = ['צעדים ראשונים', 'גילוי השכונה', 'קצב אישי', 'לב השכונה', 'מפה אישית'];
     function level(xp) { return Math.min(3, 1 + Math.floor(xp / 100)); }
     /* Profiles are device-only: no server, no password. Saved state is just the ordered list of finished quest ids;
        xp, sparks and backpack are derived from it, so an edited or broken value can never inject text or numbers. */
@@ -767,9 +769,9 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         var show = lv >= 2 || doneN === QUESTS.length;
         pb.hidden = !show;
         if (show) {
-          var romans = { 1: 'I', 2: 'II', 3: 'III' };
+          var romans = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V' };
           el('pbRank').textContent = romans[lv] || String(lv);
-          el('pbTitle').textContent = doneN === QUESTS.length ? 'רמה ' + lv + ' · יום טוב' : (lv >= 3 ? 'רמה 3 · קצב אישי' : 'רמה 2 · גילוי השכונה');
+          el('pbTitle').textContent = doneN === QUESTS.length ? 'רמה ' + lv + ' · יום טוב' : ('רמה ' + lv + ' · ' + LV_TITLES[Math.min(Math.max(lv, 1), LV_TITLES.length) - 1]);
           el('pbCoins').textContent = S.coins;
           el('pbItems').textContent = S.items.length;
         }
