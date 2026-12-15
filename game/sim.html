@@ -303,7 +303,7 @@ body > .float-xp:not(#fxCanvas), body > .confetti:not(#fxCanvas) { position: fix
   .help-line .help-tel { color: var(--lx-cyan-soft); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; padding: 2px 3px; border-radius: 4px; white-space: nowrap; }
   .help-line .help-tel:focus-visible { outline: 2px solid var(--lx-cyan); outline-offset: 2px; }
   /* emergency numbers as a list of 44px call buttons (Critic / Security: strict 44x44, no overlap) */
-  .help-line .help-lead { display: block; margin-bottom: 8px; }
+  .help-line .help-lead { display: block; max-width: 360px; margin: 0 auto 8px; text-align: start; }
   .help-line .help-calls { display: flex; flex-direction: column; gap: 8px; max-width: 360px; margin: 0 auto; }
   .help-line .help-call { display: flex; align-items: center; gap: 10px; text-align: start; }
   .help-line .help-sep { display: none; }
@@ -486,7 +486,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       </div>
     </div>
   </section>
-  <p class="muted small help-line" id="helpLine"><span class="help-lead">אם רע לך או מפחיד:</span> <span class="help-calls"><span class="help-call"><a class="help-tel" href="tel:100" aria-label="להתקשר 100, משטרה, סכנה מיידית"><bdi>100</bdi></a> – משטרה (סכנה מיידית)</span><span class="help-sep" aria-hidden="true"> · </span><span class="help-call"><a class="help-tel" href="tel:105" aria-label="להתקשר 105, המטה הלאומי להגנה על ילדים ברשת"><bdi>105</bdi></a> – המטה הלאומי להגנה על ילדים ברשת</span><span class="help-sep" aria-hidden="true"> · </span><span class="help-call"><a class="help-tel" href="tel:1201" aria-label="להתקשר 1201, ער״ן, עזרה ראשונה נפשית"><bdi>1201</bdi></a> – ער״ן, עזרה ראשונה נפשית.</span></span></p>
+  <p class="muted small help-line" id="helpLine"><span class="help-lead">אם רע לך או מפחיד:</span> <span class="help-calls"><span class="help-call"><a class="help-tel" href="tel:100" aria-label="להתקשר 100, משטרה, סכנה מיידית"><bdi>100</bdi></a><span class="help-sep" aria-hidden="true"> – </span>משטרה (סכנה מיידית)</span><span class="help-sep" aria-hidden="true"> · </span><span class="help-call"><a class="help-tel" href="tel:105" aria-label="להתקשר 105, המטה הלאומי להגנה על ילדים ברשת"><bdi>105</bdi></a><span class="help-sep" aria-hidden="true"> – </span>המטה הלאומי להגנה על ילדים ברשת</span><span class="help-sep" aria-hidden="true"> · </span><span class="help-call"><a class="help-tel" href="tel:1201" aria-label="להתקשר 1201, ער״ן, עזרה ראשונה נפשית"><bdi>1201</bdi></a><span class="help-sep" aria-hidden="true"> – </span>ער״ן, עזרה ראשונה נפשית<span class="help-sep" aria-hidden="true">.</span></span></span></p>
   <div class="page-foot">LEVEXp · הדגמה</div>
 </main>
 <script>
