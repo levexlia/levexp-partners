@@ -1644,7 +1644,7 @@
   <section class="panel" id="panel-form" role="tabpanel" aria-labelledby="tab-form">
     <div class="card" id="formCard">
       <h2>ספרו לנו מה בראש שלכם</h2>
-      <p class="muted small">כמה שורות מספיקות. נחזור אליכם בהקדם.</p>
+      <p class="muted small">כמה שורות מספיקות.</p>
       <form id="proposalForm" novalidate>
         <label for="f-name">איך קוראים לך? <span class="req">*</span></label>
         <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="שם מלא או שם פרטי">
@@ -1820,7 +1820,7 @@
     if (ico) ico.hidden = (mode === "tgerror"); /* no check mark on the failure screen */
     if (mode === "telegram") {
       title.textContent = "ההצעה בדרך אלינו!";
-      text.textContent = "תודה! ההצעה נשלחה לצוות LEVEXp ונחזור אליכם בהקדם. החלון ייסגר בעוד רגע.";
+      text.textContent = "תודה! ההצעה נשלחה לצוות LEVEXp. החלון ייסגר בעוד רגע.";
       sum.hidden = true; copy.hidden = true;
     } else if (mode === "tgerror") {
       title.textContent = "השליחה לא הצליחה";
