@@ -1784,6 +1784,12 @@
     var input = { name: field("f-name"), contact: field("f-contact"), type: typeSelect, details: details }[name];
     if (el) el.classList.toggle("show", on);
     if (input) input.classList.toggle("invalid", on);
+    /* a11y: screen readers announce the error when focus() lands on the field */
+    if (el && input) {
+      if (!el.id) el.id = "err-" + name;
+      if (on) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", el.id); }
+      else { input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); }
+    }
   }
 
   function validate(d) {
