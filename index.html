@@ -204,7 +204,7 @@
   .tab[aria-selected="true"] {
     color: #fff; border-color: transparent;
     background:
-      linear-gradient(var(--lx-grad-btn)) padding-box,
+      var(--lx-grad-btn) padding-box,
       var(--lx-grad-neon) border-box;
     border: 1.5px solid transparent;
     box-shadow: 0 0 14px rgba(130,120,255,.45);
@@ -296,7 +296,7 @@
     min-height: 50px; padding: 12px 18px;
     font: inherit; font-size: 17px; font-weight: 700; color: var(--lx-text);
     border: 1.5px solid transparent; border-radius: 4px; cursor: pointer;
-    background: linear-gradient(var(--lx-grad-btn)) padding-box, var(--lx-grad-neon) border-box;
+    background: var(--lx-grad-btn) padding-box, var(--lx-grad-neon) border-box;
     clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
     filter: drop-shadow(0 0 10px rgba(130,120,255,.5));
   }
@@ -808,7 +808,7 @@
   .share-txt p { margin: 0; }
   .share-actions { display: flex; gap: 8px; flex: 1 1 100%; }
   .share-actions button { flex: 1; appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 42px; border-radius: 12px; padding: 8px 10px; }
-  .share-go { color: #fff; border: 1.5px solid transparent; background: linear-gradient(var(--lx-grad-btn)) padding-box, var(--lx-grad-neon) border-box; box-shadow: 0 0 12px rgba(130,120,255,.35); }
+  .share-go { color: #fff; border: 1.5px solid transparent; background: var(--lx-grad-btn) padding-box, var(--lx-grad-neon) border-box; box-shadow: 0 0 12px rgba(130,120,255,.35); }
   .share-copy { color: var(--lx-text); background: rgba(10,16,48,.85); border: 1px solid rgba(34,225,255,.35); }
   .share-actions button:active { transform: scale(.97); }
   body > #globalToast.toast { position: fixed; z-index: 70; }
@@ -1372,7 +1372,7 @@
     </div>
     <h1 class="brand-wordmark" id="brandWordmark" role="button" tabindex="0" aria-label="LEVElXp"><span class="wm-leve"><span class="wm-ch" style="--i:0">L</span><span class="wm-ch" style="--i:1">E</span><span class="wm-ch" style="--i:2">V</span><span class="wm-ch" style="--i:3">E</span><span class="wm-ch wm-l-soft" style="--i:4">l</span></span><span class="wm-xp"><span class="wm-ch" style="--i:5">X</span><span class="wm-ch" style="--i:6">p</span></span></h1>
     <p class="tagline">ה-RPG שהשכונה האמיתית שלך היא המפה שלו.<span class="tag-sub">לימוד, תנועה, יצירה ועזרה לאחרים הופכים למשימות, XP ורמות. משחק שמוציא בני נוער החוצה, לא שואב אותם פנימה.</span></p>
-    <span class="badge-dev"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg>בפיתוח פעיל</span>
+    <span class="badge-dev"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg>בפיתוח · טרם הושק</span>
     <button type="button" class="dk-open" id="dkOpen" aria-haspopup="dialog"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-deck"/></svg><span>מצגת מלאה · 7 שקפים</span><svg class="lx-ico dk-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </header>
 
@@ -1409,7 +1409,7 @@
         <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="3"><span class="vp-thimg"><img src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" decoding="async" loading="lazy"></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg>קמפוס LEVEX</span></button>
         <button type="button" class="vp-th is-real" role="tab" aria-selected="false" data-vp="4"><span class="vp-thimg"><img src="assets/preview/real-dome-inside-thumb.webp" alt="" decoding="async" loading="lazy"><em class="vp-tag">אמיתי</em></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>מבפנים (לפני)</span></button>
       </div>
-      <p class="vp-note">תמונות המסומנות «צילום אמיתי מהשטח» צולמו בכיפות הקיימות. הדמיות וקונספטים מסומנים במפורש: הם מראים כיוון וחזון, לא מצב קיים ולא צילומי מסך מהמשחק.</p>
+      <p class="vp-note">תמונות המסומנות «צילום אמיתי מהשטח» צולמו בכיפות הקיימות. הוויזואלים והקונספטים מסומנים במפורש: הם מראים כיוון וחזון, לא מצב קיים ולא צילומי מסך מהמשחק.</p>
     </div>
     <div class="vp-lb" id="vpLb" role="dialog" aria-modal="true" aria-label="תצוגה מקדימה במסך מלא" aria-hidden="true">
       <button type="button" class="vp-lb-x" id="vpLbX" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1421,7 +1421,7 @@
       <h2>מה זה <bdi>LEVEXp</bdi>?</h2>
       <p><bdi>LEVEXp</bdi> הוא RPG שיוצא מהמסך. כל מה שבני נוער עושים באמת — לומדים, זזים, יוצרים ועוזרים לשכן — הופך למשימה, ל-XP, לפריטים ולמיומנויות.</p>
       <p class="muted">במקום עוד אפליקציה שאוכלת זמן מסך, <bdi>LEVEXp</bdi> מדברת בשפה שהם כבר מכירים, שפת המשחק, כדי לעזור להם לסדר את החיים, להציב מטרות ולהתמיד בהן.</p>
-      <button class="btn cta-sim has-ico" data-goto="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>נסו את הסימולטור · 30 שניות</button>
+      <button class="btn cta-sim has-ico" data-goto="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>נסו את ההדגמה · 30 שניות</button>
     </div>
     <div class="card">
       <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</h3>
@@ -1456,8 +1456,8 @@
       </div>
     </div>
     <div class="card">
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>סטטוס: בפיתוח פעיל</h3>
-      <p class="muted">הגרסה הנוכחית היא לשחקן יחיד, והיא עדיין לא פתוחה לציבור. זה הרגע להצטרף: שותפים מוקדמים מעצבים את המוצר מהיום הראשון.</p>
+      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>סטטוס: בפיתוח, טרם הושק</h3>
+      <p class="muted">המשחק בפיתוח וטרם הושק, והוא אינו פתוח לציבור. זה הרגע להצטרף: שותפים מוקדמים מעצבים את המוצר מהיום הראשון.</p>
       <button class="linkbtn" data-goto="form">רוצים להצטרף? שלחו הצעה ←</button>
     </div>
     <div class="card founder" id="founderCard">
@@ -1492,67 +1492,11 @@
   <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim">
     <div class="sim-head">
       <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>יום אחד ב-<bdi>LEVEXp</bdi></h2>
-      <p class="muted small">ככה נראה יום של שחקן צעיר: משימות אמיתיות הופכות לרמות, לפריטים ולקהילה. סמנו משימה ותראו מה קורה.</p>
+      <p class="muted small">הדגמה קצרה: משימות אמיתיות הופכות לרמות, לפריטים ולמפה. היא נפתחת בדף נפרד, והמשחק עצמו עוד בפיתוח וטרם הושק.</p>
     </div>
-    <div class="hud" id="hud">
-      <div class="hud-avatar" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><b id="hudLvlBadge">1</b></div>
-      <div class="hud-main">
-        <div class="hud-row"><strong id="hudLevel">רמה 1</strong><span class="hud-xp" dir="ltr" id="hudXpText">XP 0 / 100</span></div>
-        <div class="xpbar"><i id="xpFill"></i></div>
-        <div class="hud-stats">
-          <span title="ניצוצות"><svg class="lx-ico ic-spark" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="hudCoins">0</b> ניצוצות</span>
-          <span title="הוכחות מיומנות"><svg class="lx-ico ic-proof" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg><b id="hudProofs">0</b> הוכחות מיומנות</span>
-          <span title="פריטים"><svg class="lx-ico ic-pack" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="hudItems">0</b> פריטים</span>
-        </div>
-      </div>
-    </div>
-
     <div class="card">
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</h3>
-      <div class="map" id="map">
-        <button class="loc" data-loc="home" style="--c:#ff7a45"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span><span class="loc-n">בית</span><span class="loc-s">פתוח</span></button>
-        <button class="loc" data-loc="study" style="--c:#38bdf8"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><span class="loc-n">מרכז לימוד</span><span class="loc-s">פתוח</span></button>
-        <button class="loc locked" data-loc="park" data-need="2" style="--c:#2ef2c4"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg></span><span class="loc-n">פארק קהילתי</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>רמה 2</span></button>
-        <button class="loc locked" data-loc="workshop" data-need="3" style="--c:#ffc23d"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg></span><span class="loc-n">סדנת היצירה</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>רמה 3</span></button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg>המשימות של היום</h3>
-      <p class="muted small" style="margin:0 0 4px">לחצו על משימה כדי לסמן אותה כבוצעה.</p>
-      <div class="quests" id="quests"></div>
-    </div>
-
-    <div class="card">
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg>התרמיל שלי</h3>
-      <div class="inv" id="inv"><span class="muted small" id="invEmpty">התרמיל עוד ריק. הפריט הראשון מחכה במשימה הראשונה.</span></div>
-    </div>
-
-    <div class="card player-badge" id="playerBadge" hidden>
-      <div class="pb-top">
-        <div class="pb-rank" id="pbRank" aria-hidden="true">II</div>
-        <div>
-          <div class="pb-k"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>כרטיס שחקן · <bdi>LEVEXp</bdi></div>
-          <h3 id="pbTitle">רמה 2 · חוקר השכונה</h3>
-          <p class="muted small" id="pbText">הרמות האלה הגיעו ממשימות אמיתיות. ככה נראות הוכחות מיומנות ב-<bdi>LEVEXp</bdi>.</p>
-          <div class="pb-meta"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg><b id="pbDone">0</b>/5 משימות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="pbCoins">0</b> ניצוצות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="pbItems">0</b> פריטים</span></div>
-        </div>
-      </div>
-      <button class="btn has-ico" type="button" data-goto="form">אהבתם? בואו נבנה את זה ביחד ←</button>
-    </div>
-
-    <div class="sim-foot">
-      <button class="btn secondary has-ico" type="button" id="simReset"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg>להתחיל את ההדגמה מחדש</button>
-      <button class="btn has-ico" type="button" data-goto="partners"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>איך נכנסים כשותפים? ←</button>
-    </div>
-    <div class="toast" id="simToast" role="status" aria-live="polite"></div>
-    <div class="lvlup" id="lvlUp" hidden>
-      <div class="lvlup-card">
-        <div class="lvlup-star"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></div>
-        <div class="lvlup-t" id="lvlUpTitle">עליתם לרמה 2!</div>
-        <div class="lvlup-s" id="lvlUpText">נפתח מקום חדש במפה</div>
-        <button class="btn" type="button" id="lvlUpOk">יאללה, ממשיכים</button>
-      </div>
+      <a class="btn has-ico" id="simEntry" href="game/sim.html"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>לפתוח את ההדגמה ←</a>
+      <a class="btn secondary has-ico" id="simEntryLia" href="game/sim.html#lia"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>פרופיל הדגמה של המייסדת ←</a>
     </div>
   </section>
 
@@ -1573,8 +1517,8 @@
       <button class="linkbtn" data-goto="form" data-type="sponsor">בונים מקום במפה ←</button>
     </div>
     <div class="card pkg" style="--c:#2ef2c4">
-      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg></div><div><h3>רישיון לבתי ספר, תנועות נוער ורשויות</h3><p class="muted small">פיילוט מוסדי לכיתה, לשכבה או לתוכנית נוער: קליטה קבוצתית, משימות מותאמות ותמונת התקדמות למדריך.</p></div></div>
-      <ul class="clean small"><li>מתחילים בפיילוט קטן ומדיד, מרחיבים לפי התוצאות</li><li>פרטיות ובטיחות של קטינים כברירת מחדל</li></ul>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg></div><div><h3>בתי ספר, תנועות נוער ורשויות</h3><p class="muted small">רעיון בלבד: בשלב הזה אין פיילוט ואין כלי כיתתי. המשחק בפיתוח וטרם הושק.</p></div></div>
+      <ul class="clean small"><li>מתוכנן: פרטיות ובטיחות של קטינים כברירת מחדל. (טיוטה, בבדיקה משפטית)</li></ul>
       <button class="linkbtn" data-goto="form" data-type="youth">מציעים פיילוט ←</button>
     </div>
     <div class="card pkg" style="--c:#ffc23d">
@@ -1636,11 +1580,11 @@
         </li>
         <li class="rm active">
           <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-core"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 2 · אנחנו כאן</span><span class="rm-t">MVP וחלון ראווה לשותפים</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>בונים MVP לשחקן יחיד ואת חלון הראווה הזה: סימולטור אינטראקטיבי וערוץ שותפים. זה הזמן להשפיע על המוצר.</p></div></div>
+          <div class="rm-detail"><div><p>בונים גרסה ראשונה למשחק לשחקן יחיד ואת חלון הראווה הזה: הדגמה אינטראקטיבית וערוץ שותפים. זה הזמן להשפיע על המוצר.</p></div></div>
         </li>
         <li class="rm next">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 3 · בהמשך</span><span class="rm-t">פיילוט ראשון בישראל</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>פיילוט סגור ומדיד עם קבוצה קטנה של בני נוער דוברי עברית, יחד עם שותף מוסדי או קהילתי. פרטיות ובטיחות של קטינים — מהיום הראשון.</p></div></div>
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 3 · בהמשך</span><span class="rm-t">פיילוט – רק בהמשך</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>בשלב הזה אין פיילוט, והמשחק בפיתוח וטרם הושק. אם יתוכנן פיילוט, הוא יהיה סגור ובהסכמת הורה – מתוכנן. (טיוטה, בבדיקה משפטית)</p></div></div>
         </li>
         <li class="rm next">
           <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 4 · בהמשך</span><span class="rm-t">שותפים וצמיחה</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
@@ -1972,137 +1916,6 @@
     stage.addEventListener('click', burst);
     stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); burst(); } });
     svg.style.transition = 'transform .18s cubic-bezier(.22,1,.36,1)';
-  })();
-
-  // ===== LEVEXp mini-simulator =====
-  (function initSim() {
-    var root = document.getElementById('panel-sim');
-    if (!root) return;
-    var tgw = (window.Telegram && window.Telegram.WebApp) || null;
-    function hap(kind) { try { var h = tgw && tgw.HapticFeedback; if (!h) return; if (kind === 'success') h.notificationOccurred('success'); else if (kind === 'warn') h.notificationOccurred('warning'); else h.impactOccurred(kind || 'light'); } catch (e) {} }
-    var QUESTS = [
-      { id: 'study', ic: 'book', c: '#38bdf8', t: '20 דקות של למידה, טלפון בצד', p: 'מרכז לימוד', xp: 35, item: { n: 'תרמיל פוקוס', ic: 'pack' } },
-      { id: 'walk', ic: 'route', c: '#ff7a45', t: '15 דקות הליכה באוויר הפתוח', p: 'בית', xp: 30, item: { n: 'נעלי אנרגיה', ic: 'boot' } },
-      { id: 'help', ic: 'heart', c: '#2ef2c4', t: 'לעזור לחבר או לשכן במשהו אמיתי', p: 'פארק קהילתי', xp: 40, item: { n: 'תג עזרה הדדית', ic: 'medal' } },
-      { id: 'create', ic: 'brush', c: '#ffc23d', t: 'ליצור משהו משלכם: ציור, קוד או מוזיקה', p: 'סדנת היצירה', xp: 45, item: { n: 'מברשת ניאון', ic: 'brush' } },
-      { id: 'goal', ic: 'target', c: '#d26bff', t: 'לקבוע מטרה לשבוע ולשתף חבר', p: 'בית', xp: 50, item: { n: 'מצפן המטרות', ic: 'compass' } }
-    ];
-    var LOC = {
-      home: { n: 'בית', d: 'הבסיס שלך: תוכנית יומית, הרגלים ומטרות אישיות.', ic: 'home' },
-      study: { n: 'מרכז לימוד', d: 'ללמוד בלי הסחות, בקצב שלך.', ic: 'book' },
-      park: { n: 'פארק קהילתי', d: 'לזוז, לנשום אוויר ולעזור למי שבסביבה.', ic: 'leaf' },
-      workshop: { n: 'סדנת היצירה', d: 'ציור, קוד, מוזיקה — כאן יוצרים משהו אמיתי.', ic: 'forge' }
-    };
-    function snd(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
-    var S;
-    var qWrap = document.getElementById('quests'), inv = document.getElementById('inv');
-    var el = function (id) { return document.getElementById(id); };
-    function level(xp) { return Math.min(3, 1 + Math.floor(xp / 100)); }
-    function reset() { S = { xp: 0, coins: 0, done: {}, items: [] }; render(true); }
-    function renderQuests() {
-      qWrap.innerHTML = '';
-      QUESTS.forEach(function (q) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'quest' + (S.done[q.id] ? ' done' : '');
-        b.style.setProperty('--c', q.c);
-        b.innerHTML = '<span class="q-ic">' + lxIc(q.ic) + '</span><span class="q-t">' + q.t + '<small>' + lxIc('pin') + q.p + ' · פרס: ' + q.item.n + '</small></span><span class="q-xp">' + (S.done[q.id] ? lxIc('check2', 'sm') : '+') + q.xp + ' XP</span>';
-        b.addEventListener('click', function (ev) { complete(q, b, ev); });
-        qWrap.appendChild(b);
-      });
-    }
-    function render(full) {
-      var lv = level(S.xp), max = lv >= 3 && S.xp >= 200;
-      var inLv = max ? 100 : S.xp - (lv - 1) * 100;
-      el('hudLevel').textContent = 'רמה ' + lv;
-      el('hudLvlBadge').textContent = lv;
-      el('hudXpText').textContent = 'XP ' + inLv + ' / 100';
-      el('xpFill').style.width = inLv + '%';
-      el('hudCoins').textContent = S.coins;
-      el('hudItems').textContent = S.items.length;
-      el('hudProofs').textContent = Object.keys(S.done).length;
-      Array.prototype.forEach.call(root.querySelectorAll('.loc[data-need]'), function (l) {
-        var need = +l.dataset.need, open = lv >= need;
-        l.classList.toggle('locked', !open);
-        l.querySelector('.loc-s').innerHTML = open ? lxIc('spark', 'sm') + 'נפתח' : lxIc('lock', 'sm') + 'רמה ' + need;
-      });
-      var pb = el('playerBadge');
-      if (pb) {
-        var doneN = Object.keys(S.done).length;
-        var show = lv >= 2 || doneN === QUESTS.length;
-        pb.hidden = !show;
-        if (show) {
-          var romans = { 1: 'I', 2: 'II', 3: 'III' };
-          el('pbRank').textContent = romans[lv] || String(lv);
-          el('pbTitle').textContent = doneN === QUESTS.length ? 'רמה ' + lv + ' · יום מושלם' : (lv >= 3 ? 'רמה 3 · מאסטר השכונה' : 'רמה 2 · חוקר השכונה');
-          el('pbDone').textContent = doneN;
-          el('pbCoins').textContent = S.coins;
-          el('pbItems').textContent = S.items.length;
-        }
-      }
-      if (full) {
-        renderQuests();
-        inv.innerHTML = '<span class="muted small" id="invEmpty">התרמיל עוד ריק. הפריט הראשון מחכה במשימה הראשונה.</span>';
-      }
-    }
-    function floatXP(text, ev) {
-      var f = document.createElement('div');
-      f.className = 'float-xp'; f.textContent = text;
-      f.style.left = Math.max(48, Math.min(innerWidth - 72, (ev && ev.clientX ? ev.clientX : innerWidth / 2))) + 'px';
-      f.style.top = ((ev && ev.clientY ? ev.clientY : innerHeight / 2) - 20) + 'px';
-      document.body.appendChild(f);
-      setTimeout(function () { f.remove(); }, 1250);
-    }
-    var tt;
-    function toast(msg, icon) { var t = el('simToast'); t.innerHTML = (icon ? lxIc(icon) : '') + '<span class="t-msg"></span>'; t.lastChild.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 2300); }
-    function confetti() {
-      var cs = ['#e81cff', '#7c3aed', '#22e1ff', '#ffd23d', '#2ef2c4'];
-      for (var i = 0; i < 40; i++) {
-        var c = document.createElement('i'); c.className = 'confetti';
-        c.style.left = Math.random() * 100 + 'vw'; c.style.background = cs[i % cs.length];
-        c.style.animationDuration = (1.4 + Math.random() * 1.4) + 's'; c.style.animationDelay = (Math.random() * .3) + 's';
-        document.body.appendChild(c);
-        setTimeout(function (x) { return function () { x.remove(); }; }(c), 3200);
-      }
-    }
-    function complete(q, btn, ev) {
-      if (S.done[q.id]) { hap('warn'); snd('lock'); toast('המשימה הזו כבר סומנה היום', 'check'); return; }
-      var before = level(S.xp);
-      S.done[q.id] = true; S.xp += q.xp; S.coins += Math.round(q.xp / 5); S.items.push(q.item);
-      hap('medium'); snd('quest');
-      floatXP('+' + q.xp + ' XP', ev);
-      var hud = el('hud'); hud.classList.remove('flash'); void hud.offsetWidth; hud.classList.add('flash');
-      renderQuests(); render(false);
-      var empty = el('invEmpty'); if (empty) empty.remove();
-      var it = document.createElement('span'); it.className = 'item'; it.innerHTML = lxIc(q.item.ic) + '<span></span>'; it.lastChild.textContent = q.item.n; inv.appendChild(it);
-      var after = level(S.xp);
-      if (after > before) {
-        var loc = after === 2 ? 'park' : 'workshop';
-        setTimeout(function () {
-          var l = root.querySelector('.loc[data-loc="' + loc + '"]');
-          if (l) { l.classList.remove('unlocking'); void l.offsetWidth; l.classList.add('unlocking'); }
-          el('lvlUpTitle').textContent = 'עליתם לרמה ' + after + '!';
-          el('lvlUpText').innerHTML = 'נפתח מקום חדש במפה: <b style="white-space:nowrap">' + lxIc(LOC[loc].ic, 'sm') + LOC[loc].n + '</b>';
-          el('lvlUp').hidden = false; confetti(); hap('success');
-          snd('unlock'); setTimeout(function () { snd('levelUp'); }, 430);
-        }, 650);
-      } else if (Object.keys(S.done).length === QUESTS.length) {
-        setTimeout(function () { toast('יום מושלם! כל המשימות הושלמו', 'trophy'); hap('success'); snd('unlock'); }, 500);
-      } else {
-        toast('קיבלתם: ' + q.item.n + ' · +' + Math.round(q.xp / 5) + ' ניצוצות', q.item.ic);
-      }
-    }
-    el('lvlUpOk').addEventListener('click', function () { el('lvlUp').hidden = true; hap('light'); snd('click'); });
-    el('lvlUp').addEventListener('click', function (e) { if (e.target === el('lvlUp')) el('lvlUp').hidden = true; });
-    Array.prototype.forEach.call(root.querySelectorAll('.loc'), function (l) {
-      l.addEventListener('click', function () {
-        var L = LOC[l.dataset.loc];
-        if (l.classList.contains('locked')) { hap('warn'); snd('lock'); toast(L.n + ': נפתח ברמה ' + l.dataset.need + '. עוד כמה משימות ואתם שם.', 'lock'); }
-        else { hap('light'); snd('pin', Array.prototype.indexOf.call(root.querySelectorAll('.loc'), l)); toast(L.n + ': ' + L.d, L.ic); }
-      });
-    });
-    el('simReset').addEventListener('click', function () { hap('light'); snd('reset'); reset(); toast('ההדגמה אופסה. אפשר לשחק שוב.', 'reset'); });
-    reset();
   })();
 
   // Interactive wordmark wave + LEVElXp <-> LEVEXp tap morph
@@ -2746,10 +2559,10 @@
 <div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg></span><div class="dk-tx"><b>מענקים ואנג׳לים</b><span>לממן את בניית הפיילוט הראשון ואת המשחק עצמו.</span></div></div>
 </div>
 <div class="dk-cta">
-<button type="button" class="main" data-dk-go="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>נסו את הסימולטור</button>
+<button type="button" class="main" data-dk-go="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>נסו את ההדגמה</button>
 <button type="button" class="ghost" data-dk-go="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>הצטרפו לשיחה</button>
 </div>
-<p class="dk-note">הפרויקט בפיתוח פעיל. הדמיות מסומנות כקונספט, והסימולטור הוא הדגמה בלבד.</p>
+<p class="dk-note">הפרויקט בפיתוח וטרם הושק. הוויזואלים מסומנים כקונספט, וההדגמה אינה המשחק עצמו.</p>
 </div></section>
 </div>
 <div class="dk-nav"><button type="button" class="dk-btn prev" id="dkPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>הקודם</span></button><button type="button" class="dk-btn next" id="dkNext"><span id="dkNextT">הבא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
