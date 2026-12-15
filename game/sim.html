@@ -420,8 +420,8 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       <div class="map" id="map">
         <button class="loc" data-loc="home" style="--c:#ff7a45"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span><span class="loc-n">בית</span><span class="loc-s">פתוח</span></button>
         <button class="loc" data-loc="study" style="--c:#38bdf8"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><span class="loc-n">מרכז לימודים</span><span class="loc-s">פתוח</span></button>
-        <button class="loc locked" data-loc="park" data-need="2" style="--c:#2ef2c4"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg></span><span class="loc-n">פארק קהילתי</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>רמה 2</span></button>
-        <button class="loc locked" data-loc="workshop" data-need="3" style="--c:#ffc23d"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg></span><span class="loc-n">סדנת היצירה</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>רמה 3</span></button>
+        <button class="loc locked" data-loc="park" data-need="2" style="--c:#2ef2c4"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg></span><span class="loc-n">פארק קהילתי</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span></button>
+        <button class="loc locked" data-loc="workshop" data-need="3" style="--c:#ffc23d"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg></span><span class="loc-n">סדנת היצירה</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span></button>
       </div>
     </div>
 
@@ -437,7 +437,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
           <div class="pb-k"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>כרטיס שחקן · <bdi>LEVEXp</bdi></div>
           <h3 id="pbTitle">רמה 2 · גילוי השכונה</h3>
           <p class="muted small" id="pbText">הרמות האלה הגיעו ממשימות אמיתיות. ככה נראות הוכחות מיומנות ב-<bdi>LEVEXp</bdi>.</p>
-          <div class="pb-meta"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg><b id="pbDone">0</b>/5 משימות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="pbCoins">0</b> ניצוצות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="pbItems">0</b> פריטים</span></div>
+          <div class="pb-meta"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="pbCoins">0</b> ניצוצות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="pbItems">0</b> פריטים</span></div>
         </div>
       </div>
       <a class="btn has-ico" href="../" target="_blank" rel="noopener">אהבתם? בואו נבנה את זה ביחד ←</a>
@@ -758,7 +758,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       Array.prototype.forEach.call(root.querySelectorAll('.loc[data-need]'), function (l) {
         var need = +l.dataset.need, open = lv >= need;
         l.classList.toggle('locked', !open);
-        l.querySelector('.loc-s').innerHTML = open ? lxIc('spark', 'sm') + LOC[l.dataset.loc].open : lxIc('lock', 'sm') + 'רמה ' + need;
+        l.querySelector('.loc-s').innerHTML = open ? lxIc('spark', 'sm') + LOC[l.dataset.loc].open : lxIc('lock', 'sm');
       });
       var pb = el('playerBadge');
       if (pb) {
@@ -769,7 +769,6 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
           var romans = { 1: 'I', 2: 'II', 3: 'III' };
           el('pbRank').textContent = romans[lv] || String(lv);
           el('pbTitle').textContent = doneN === QUESTS.length ? 'רמה ' + lv + ' · יום טוב' : (lv >= 3 ? 'רמה 3 · לב השכונה' : 'רמה 2 · גילוי השכונה');
-          el('pbDone').textContent = doneN;
           el('pbCoins').textContent = S.coins;
           el('pbItems').textContent = S.items.length;
         }
@@ -823,8 +822,6 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
           confetti(); hap('success');
           snd('unlock'); setTimeout(function () { snd('levelUp'); }, 430);
         }, 650);
-      } else if (Object.keys(S.done).length === QUESTS.length) {
-        setTimeout(function () { toast('יום טוב! כל המשימות של היום הושלמו', 'trophy'); hap('success'); snd('unlock'); }, 500);
       } else {
         toast('נוסף לתרמיל: ' + q.item.n + ' · \u2066+' + Math.round(q.xp / 5) + '\u2069 ניצוצות', q.item.ic);
       }
@@ -835,7 +832,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     Array.prototype.forEach.call(root.querySelectorAll('.loc'), function (l) {
       l.addEventListener('click', function () {
         var L = LOC[l.dataset.loc];
-        if (l.classList.contains('locked')) { hap('warn'); snd('lock'); toast('המקום «' + L.n + '» נפתח ברמה ' + l.dataset.need + '.', 'lock'); }
+        if (l.classList.contains('locked')) { hap('warn'); snd('lock'); toast('כל המשימות פתוחות מההתחלה.', 'lock'); }
         else { hap('light'); snd('pin', Array.prototype.indexOf.call(root.querySelectorAll('.loc'), l)); toast(L.n + ': ' + L.d, L.ic); }
       });
     });
