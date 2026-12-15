@@ -420,7 +420,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</h3>
       <div class="map" id="map">
         <button class="loc" data-loc="home" style="--c:#ff7a45"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span><span class="loc-n">בית</span><span class="loc-s">פתוח</span></button>
-        <button class="loc" data-loc="study" style="--c:#38bdf8"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><span class="loc-n">מרכז לימודים</span><span class="loc-s">פתוח</span></button>
+        <button class="loc" data-loc="study" style="--c:#38bdf8"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><span class="loc-n">מרכז לימוד</span><span class="loc-s">פתוח</span></button>
         <button class="loc locked" data-loc="park" data-need="2" style="--c:#2ef2c4"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg></span><span class="loc-n">פארק קהילתי</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span></button>
         <button class="loc locked" data-loc="workshop" data-need="3" style="--c:#ffc23d"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg></span><span class="loc-n">סדנת היצירה</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span></button>
       </div>
@@ -657,7 +657,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     var tgw = (window.Telegram && window.Telegram.WebApp) || null;
     function hap(kind) { if (window.lxHap) window.lxHap(kind); }
     var QUESTS = [
-      { id: 'study', ic: 'book', c: '#38bdf8', t: '20 דקות של למידה, טלפון בצד', p: 'מרכז לימודים', xp: 35, item: { n: 'תרמיל פוקוס', ic: 'pack' } },
+      { id: 'study', ic: 'book', c: '#38bdf8', t: '20 דקות של למידה, טלפון בצד', p: 'מרכז לימוד', xp: 35, item: { n: 'תרמיל פוקוס', ic: 'pack' } },
       { id: 'walk', ic: 'route', c: '#ff7a45', t: '15 דקות הליכה באוויר הפתוח', p: 'בית', xp: 30, item: { n: 'נעלי אנרגיה', ic: 'boot' } },
       { id: 'help', ic: 'heart', c: '#2ef2c4', t: 'לעזור למישהו מהחברים או מהשכנים שמכירים אישית במשהו אמיתי', p: 'פארק קהילתי', xp: 40, item: { n: 'תג עזרה הדדית', ic: 'medal' } },
       { id: 'create', ic: 'brush', c: '#ffc23d', t: 'ליצור משהו משלך: ציור, קוד או מוזיקה', p: 'סדנת היצירה', xp: 45, item: { n: 'מברשת ניאון', ic: 'brush' } },
@@ -665,7 +665,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     ];
     var LOC = {
       home: { open: 'פתוח', n: 'בית', d: 'הבסיס שלך, עם תוכנית יומית, הרגלים ומטרות אישיות.', ic: 'home' },
-      study: { open: 'פתוח', n: 'מרכז לימודים', d: 'ללמוד בלי הסחות, בקצב שלך.', ic: 'book' },
+      study: { open: 'פתוח', n: 'מרכז לימוד', d: 'ללמוד בלי הסחות, בקצב שלך.', ic: 'book' },
       park: { open: 'פתוח', n: 'פארק קהילתי', d: 'לזוז, לנשום אוויר ולעזור למי שבסביבה.', ic: 'leaf' },
       workshop: { open: 'פתוחה', n: 'סדנת היצירה', d: 'ציור, קוד, מוזיקה — כאן יוצרים משהו אמיתי.', ic: 'forge' }
     };
@@ -769,7 +769,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         if (show) {
           var romans = { 1: 'I', 2: 'II', 3: 'III' };
           el('pbRank').textContent = romans[lv] || String(lv);
-          el('pbTitle').textContent = doneN === QUESTS.length ? 'רמה ' + lv + ' · יום טוב' : (lv >= 3 ? 'רמה 3 · לב השכונה' : 'רמה 2 · גילוי השכונה');
+          el('pbTitle').textContent = doneN === QUESTS.length ? 'רמה ' + lv + ' · יום טוב' : (lv >= 3 ? 'רמה 3 · קצב אישי' : 'רמה 2 · גילוי השכונה');
           el('pbCoins').textContent = S.coins;
           el('pbItems').textContent = S.items.length;
         }
