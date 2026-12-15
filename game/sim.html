@@ -359,7 +359,8 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
   window.lxHap = function (kind) {
     try {
       var tg = window.Telegram && window.Telegram.WebApp, h = tg && tg.HapticFeedback;
-      if (h) {
+      /* HapticFeedback exists from Bot API 6.1; older clients and plain browsers log a console warning on every call */
+      if (h && tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) {
         if (kind === 'success') h.notificationOccurred('success');
         else if (kind === 'warn') h.notificationOccurred('warning');
         else if (kind === 'select') h.selectionChanged();
