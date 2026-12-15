@@ -29,6 +29,8 @@
 <style>
   :root {
     /* LEVEXp "levex-x" neon tokens (apps/web/src/theme/levex-x.css) */
+    --lx-touch-min: 44px;
+    --lx-sp-1: 4px; --lx-sp-2: 8px; --lx-sp-3: 12px; --lx-sp-4: 16px; --lx-sp-5: 20px;
     --lx-bg-deep: #03040c;
     --lx-bg-sky: #0a0d2e;
     --lx-bg: #04060f;
@@ -1123,7 +1125,11 @@
   .linkbtn { padding: 11px 0; margin-top: -7px; margin-bottom: -11px; }
   .calc input[type=range] { display: block; height: 44px; margin: -8px 0 -1.6px; }
   .dk-prog { gap: 0; margin-inline: -2.5px; }
-  .dk-seg { height: 44px; margin-block: -14px; }
+  /* Design system: dk-seg hit area 44x44 at 320/375/390. The strip gets 4px more top padding and the bar 20px top margin so the 44px zone is neither clipped by the viewport nor overlapped by .dk-bar / .dk-x. */
+  .dk-top { padding-block-start: calc(var(--lx-sp-3) + var(--safe-top)); }
+  .dk-seg { height: var(--lx-touch-min); margin-block: calc(-1 * var(--lx-sp-3)) calc(-1 * var(--lx-sp-4)); }
+  .dk-bar { margin-block-start: var(--lx-sp-5); }
+  @media (max-width: 335px) { .dk-top { padding-inline: var(--lx-sp-2); } }
   .dk-seg i { width: calc(100% - 5px); margin-inline: 2.5px; }
   .dk-x { position: relative; }
   .dk-x::before { content: ""; position: absolute; inset: 0 0 -6px -6px; } /* no growth upward/right: the deck progress segments sit there */
