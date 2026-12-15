@@ -1130,9 +1130,10 @@
   .dk-seg { height: var(--lx-touch-min); margin-block: calc(-1 * var(--lx-sp-3)) calc(-1 * var(--lx-sp-4)); }
   .dk-bar { margin-block-start: var(--lx-sp-5); }
   @media (max-width: 335px) { .dk-top { padding-inline: var(--lx-sp-2); } }
+  .dk .dk-seg:focus-visible { outline-offset: -2px; }
   .dk-seg i { width: calc(100% - 5px); margin-inline: 2.5px; }
   .dk-x { position: relative; }
-  .dk-x::before { content: ""; position: absolute; inset: 0 0 -6px -6px; } /* no growth upward/right: the deck progress segments sit there */
+  .dk-x::before { content: ""; position: absolute; inset-block: 0 -6px; inset-inline: 0 -6px; } /* grows down and toward inline-end only (deck is dir=rtl: toward the left edge), never up/inline-start where the progress segments sit */
   .vp-lb-x::before { content: ""; position: absolute; inset: -3px; }
   .share-actions button { position: relative; }
   .share-actions button::before { content: ""; position: absolute; inset: -3px; }
