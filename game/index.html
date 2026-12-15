@@ -342,6 +342,15 @@ body.insim .hudrow2{display:none}
 body.insim #sndBtn{visibility:hidden}
 body.insim .hud{padding-bottom:10px}
 @media (min-width:700px){.simcard .in{padding:16px 20px}}
+/* Tap targets: every control >= 44x44 CSS px (Design-system rule). Hit area grows; look and layout stay (except .btn.sm: 36 -> 44px tall). */
+.ibtn,.pbtn{position:relative}
+.ibtn::before{content:"";position:absolute;inset:-5px}
+.pbtn::before{content:"";position:absolute;inset:-6px}
+.hexchk::before{content:"";position:absolute;inset:-3px -5px}
+.hud .brand-wordmark[role=button]::before{content:"";position:absolute;inset:-11px 0}
+.btn.sm{min-height:44px}
+.back{padding:14px 0 11px;margin:-2px 0 -3px}
+.simbar .back{padding:12.5px 0;margin:-4.5px 0}
 </style>
 </head>
 <body>

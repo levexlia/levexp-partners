@@ -1116,6 +1116,19 @@
   .sfx-hint { max-width: calc(100vw - 74px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body { overflow-x: clip; }
   body > .float-xp:not(#fxCanvas), body > .confetti:not(#fxCanvas) { position: fixed; }
+  /* Tap targets: every control >= 44x44 CSS px (Design-system rule). Hit area grows; look and layout stay. */
+  body > .sfx-btn:not(#fxCanvas) { z-index: 2; } /* was 1, same as .wrap: the lower part of the button was not tappable */
+  .sfx-btn::before { content: ""; position: absolute; inset: -4px; }
+  .brand-wordmark[role=button]::before { content: ""; position: absolute; inset: -2px 0; }
+  .linkbtn { padding: 11px 0; margin-top: -7px; margin-bottom: -11px; }
+  .calc input[type=range] { display: block; height: 44px; margin: -8px 0 -1.6px; }
+  .dk-prog { gap: 0; margin-inline: -2.5px; }
+  .dk-seg { height: 44px; margin-block: -14px; }
+  .dk-seg i { width: calc(100% - 5px); margin-inline: 2.5px; }
+  .dk-x { position: relative; }
+  .dk-x::before, .vp-lb-x::before { content: ""; position: absolute; inset: -3px; }
+  .share-actions button { position: relative; }
+  .share-actions button::before { content: ""; position: absolute; inset: -3px; }
 </style>
 <style>
 /* Orbitron (OFL, assets/fonts/Orbitron-OFL.txt), self-hosted: latin subset, variable wght 700-900 */
