@@ -412,7 +412,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</h3>
       <div class="map" id="map">
         <button class="loc" data-loc="home" style="--c:#ff7a45"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span><span class="loc-n">בית</span><span class="loc-s">פתוח</span></button>
-        <button class="loc" data-loc="study" style="--c:#38bdf8"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><span class="loc-n">מרכז לימוד</span><span class="loc-s">פתוח</span></button>
+        <button class="loc" data-loc="study" style="--c:#38bdf8"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><span class="loc-n">מרכז לימודים</span><span class="loc-s">פתוח</span></button>
         <button class="loc locked" data-loc="park" data-need="2" style="--c:#2ef2c4"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg></span><span class="loc-n">פארק קהילתי</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>רמה 2</span></button>
         <button class="loc locked" data-loc="workshop" data-need="3" style="--c:#ffc23d"><span class="loc-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg></span><span class="loc-n">סדנת היצירה</span><span class="loc-s"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>רמה 3</span></button>
       </div>
@@ -428,7 +428,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         <div class="pb-rank" id="pbRank" aria-hidden="true">II</div>
         <div>
           <div class="pb-k"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg>כרטיס שחקן · <bdi>LEVEXp</bdi></div>
-          <h3 id="pbTitle">רמה 2 · חוקר השכונה</h3>
+          <h3 id="pbTitle">רמה 2 · חוקר/ת השכונה</h3>
           <p class="muted small" id="pbText">הרמות האלה הגיעו ממשימות אמיתיות. ככה נראות הוכחות מיומנות ב-<bdi>LEVEXp</bdi>.</p>
           <div class="pb-meta"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg><b id="pbDone">0</b>/5 משימות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><b id="pbCoins">0</b> ניצוצות</span><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pack"/></svg><b id="pbItems">0</b> פריטים</span></div>
         </div>
@@ -446,7 +446,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     <div class="lvlup" id="lvlUp" role="dialog" aria-modal="true" aria-labelledby="lvlUpTitle" hidden>
       <div class="lvlup-card">
         <div class="lvlup-star"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></div>
-        <div class="lvlup-t" id="lvlUpTitle">עליתם לרמה 2!</div>
+        <div class="lvlup-t" id="lvlUpTitle">רמה חדשה! רמה 2</div>
         <div class="lvlup-s" id="lvlUpText">נפתח מקום חדש במפה</div>
         <button class="btn" type="button" id="lvlUpOk">יאללה, ממשיכים</button>
       </div>
@@ -648,17 +648,17 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     var tgw = (window.Telegram && window.Telegram.WebApp) || null;
     function hap(kind) { if (window.lxHap) window.lxHap(kind); }
     var QUESTS = [
-      { id: 'study', ic: 'book', c: '#38bdf8', t: '20 דקות של למידה, טלפון בצד', p: 'מרכז לימוד', xp: 35, item: { n: 'תרמיל פוקוס', ic: 'pack' } },
+      { id: 'study', ic: 'book', c: '#38bdf8', t: '20 דקות של למידה, טלפון בצד', p: 'מרכז לימודים', xp: 35, item: { n: 'תרמיל פוקוס', ic: 'pack' } },
       { id: 'walk', ic: 'route', c: '#ff7a45', t: '15 דקות הליכה באוויר הפתוח', p: 'בית', xp: 30, item: { n: 'נעלי אנרגיה', ic: 'boot' } },
-      { id: 'help', ic: 'heart', c: '#2ef2c4', t: 'לעזור לחבר או לשכן במשהו אמיתי', p: 'פארק קהילתי', xp: 40, item: { n: 'תג עזרה הדדית', ic: 'medal' } },
-      { id: 'create', ic: 'brush', c: '#ffc23d', t: 'ליצור משהו משלכם: ציור, קוד או מוזיקה', p: 'סדנת היצירה', xp: 45, item: { n: 'מברשת ניאון', ic: 'brush' } },
-      { id: 'goal', ic: 'target', c: '#d26bff', t: 'לקבוע מטרה לשבוע ולשתף חבר', p: 'בית', xp: 50, item: { n: 'מצפן המטרות', ic: 'compass' } }
+      { id: 'help', ic: 'heart', c: '#2ef2c4', t: 'לעזור לחבר/ה או לשכן/ה במשהו אמיתי', p: 'פארק קהילתי', xp: 40, item: { n: 'תג עזרה הדדית', ic: 'medal' } },
+      { id: 'create', ic: 'brush', c: '#ffc23d', t: 'ליצור משהו משלך: ציור, קוד או מוזיקה', p: 'סדנת היצירה', xp: 45, item: { n: 'מברשת ניאון', ic: 'brush' } },
+      { id: 'goal', ic: 'target', c: '#d26bff', t: 'לקבוע מטרה לשבוע ולשתף חבר/ה', p: 'בית', xp: 50, item: { n: 'מצפן המטרות', ic: 'compass' } }
     ];
     var LOC = {
-      home: { n: 'בית', d: 'הבסיס שלך: תוכנית יומית, הרגלים ומטרות אישיות.', ic: 'home' },
-      study: { n: 'מרכז לימוד', d: 'ללמוד בלי הסחות, בקצב שלך.', ic: 'book' },
-      park: { n: 'פארק קהילתי', d: 'לזוז, לנשום אוויר ולעזור למי שבסביבה.', ic: 'leaf' },
-      workshop: { n: 'סדנת היצירה', d: 'ציור, קוד, מוזיקה — כאן יוצרים משהו אמיתי.', ic: 'forge' }
+      home: { open: 'פתוח', n: 'בית', d: 'הבסיס שלך, עם תוכנית יומית, הרגלים ומטרות אישיות.', ic: 'home' },
+      study: { open: 'פתוח', n: 'מרכז לימודים', d: 'ללמוד בלי הסחות, בקצב שלך.', ic: 'book' },
+      park: { open: 'פתוח', n: 'פארק קהילתי', d: 'לזוז, לנשום אוויר ולעזור למי שבסביבה.', ic: 'leaf' },
+      workshop: { open: 'פתוחה', n: 'סדנת היצירה', d: 'ציור, קוד, מוזיקה — כאן יוצרים משהו אמיתי.', ic: 'forge' }
     };
     function snd(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
     var S;
@@ -695,7 +695,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     }
     var NOTE = {
       guest: 'אפשר לשחק כאורח/ת: ההתקדמות נשמרת רק במכשיר הזה, בלי הרשמה ובלי שרת.',
-      lia: 'זה פרופיל ההדגמה של המייסדת. אין כאן כניסה עם סיסמה והנתונים נשארים במכשיר הזה.'
+      lia: 'זה פרופיל ההדגמה של המייסדת. אין כאן כניסה עם סיסמה, והנתונים נשארים במכשיר הזה.'
     };
     function select(pf, quiet) {
       PF = pf === 'lia' ? 'lia' : 'guest';
@@ -738,7 +738,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       Array.prototype.forEach.call(root.querySelectorAll('.loc[data-need]'), function (l) {
         var need = +l.dataset.need, open = lv >= need;
         l.classList.toggle('locked', !open);
-        l.querySelector('.loc-s').innerHTML = open ? lxIc('spark', 'sm') + 'נפתח' : lxIc('lock', 'sm') + 'רמה ' + need;
+        l.querySelector('.loc-s').innerHTML = open ? lxIc('spark', 'sm') + LOC[l.dataset.loc].open : lxIc('lock', 'sm') + 'רמה ' + need;
       });
       var pb = el('playerBadge');
       if (pb) {
@@ -748,7 +748,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         if (show) {
           var romans = { 1: 'I', 2: 'II', 3: 'III' };
           el('pbRank').textContent = romans[lv] || String(lv);
-          el('pbTitle').textContent = doneN === QUESTS.length ? 'רמה ' + lv + ' · יום מושלם' : (lv >= 3 ? 'רמה 3 · מאסטר השכונה' : 'רמה 2 · חוקר השכונה');
+          el('pbTitle').textContent = doneN === QUESTS.length ? 'רמה ' + lv + ' · יום מושלם' : (lv >= 3 ? 'רמה 3 · מאסטר/ית השכונה' : 'רמה 2 · חוקר/ת השכונה');
           el('pbDone').textContent = doneN;
           el('pbCoins').textContent = S.coins;
           el('pbItems').textContent = S.items.length;
@@ -795,7 +795,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         setTimeout(function () {
           var l = root.querySelector('.loc[data-loc="' + loc + '"]');
           if (l) { l.classList.remove('unlocking'); void l.offsetWidth; l.classList.add('unlocking'); }
-          el('lvlUpTitle').textContent = 'עליתם לרמה ' + after + '!';
+          el('lvlUpTitle').textContent = 'רמה חדשה! רמה ' + after;
           el('lvlUpText').innerHTML = 'נפתח מקום חדש במפה: <b style="white-space:nowrap">' + lxIc(LOC[loc].ic, 'sm') + LOC[loc].n + '</b>';
           el('lvlUp').hidden = false; confetti(); hap('success');
           snd('unlock'); setTimeout(function () { snd('levelUp'); }, 430);
@@ -803,7 +803,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       } else if (Object.keys(S.done).length === QUESTS.length) {
         setTimeout(function () { toast('יום מושלם! כל המשימות הושלמו', 'trophy'); hap('success'); snd('unlock'); }, 500);
       } else {
-        toast('קיבלתם: ' + q.item.n + ' · +' + Math.round(q.xp / 5) + ' ניצוצות', q.item.ic);
+        toast('נוסף לתרמיל: ' + q.item.n + ' · \u2066+' + Math.round(q.xp / 5) + '\u2069 ניצוצות', q.item.ic);
       }
     }
     el('lvlUpOk').addEventListener('click', function () { el('lvlUp').hidden = true; hap('light'); snd('click'); });
@@ -812,7 +812,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     Array.prototype.forEach.call(root.querySelectorAll('.loc'), function (l) {
       l.addEventListener('click', function () {
         var L = LOC[l.dataset.loc];
-        if (l.classList.contains('locked')) { hap('warn'); snd('lock'); toast(L.n + ': נפתח ברמה ' + l.dataset.need + '. עוד כמה משימות ואתם שם.', 'lock'); }
+        if (l.classList.contains('locked')) { hap('warn'); snd('lock'); toast('המקום «' + L.n + '» נפתח ברמה ' + l.dataset.need + '. עוד כמה משימות וזה שלך.', 'lock'); }
         else { hap('light'); snd('pin', Array.prototype.indexOf.call(root.querySelectorAll('.loc'), l)); toast(L.n + ': ' + L.d, L.ic); }
       });
     });
@@ -823,14 +823,14 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         rb.classList.add('arm'); rbT.textContent = 'לחצו שוב כדי לאפס את הפרופיל'; hap('warn');
         rbTimer = setTimeout(disarm, 3500); return;
       }
-      disarm(); hap('light'); snd('reset'); reset(); toast('הפרופיל אופס. אפשר לשחק שוב.', 'reset');
+      disarm(); hap('light'); snd('reset'); reset(); toast('הפרופיל התאפס. אפשר לשחק שוב.', 'reset');
     });
     Array.prototype.forEach.call(root.querySelectorAll('.acct-seg button'), function (b) {
       b.addEventListener('click', function () {
         if (b.dataset.pf === PF) return;
         disarm(); hap('select'); snd('tab', b.dataset.pf === 'lia' ? 1 : 0);
         select(b.dataset.pf);
-        toast(PF === 'lia' ? 'עברתם לפרופיל של ליה' : 'עברתם למצב אורח/ת', PF === 'lia' ? 'star' : 'user');
+        toast(PF === 'lia' ? 'הפרופיל של ליה נבחר' : 'מצב אורח/ת נבחר', PF === 'lia' ? 'star' : 'user');
       });
     });
     function fromHash() { var h = (location.hash || '').toLowerCase(); return h === '#lia' ? 'lia' : h === '#guest' ? 'guest' : null; }
