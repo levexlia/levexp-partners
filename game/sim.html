@@ -671,15 +671,15 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
     var tgw = (window.Telegram && window.Telegram.WebApp) || null;
     function hap(kind) { if (window.lxHap) window.lxHap(kind); }
     var QUESTS = [
-      { id: 'study', ic: 'book', c: '#38bdf8', t: '20 דקות של למידה, טלפון בצד', p: 'מרכז לימוד', xp: 35, item: { n: 'תרמיל פוקוס', ic: 'pack' } },
-      { id: 'walk', ic: 'route', c: '#ff7a45', t: '15 דקות הליכה באוויר הפתוח', p: 'בית', xp: 30, item: { n: 'נעלי אנרגיה', ic: 'boot' } },
+      { id: 'study', ic: 'book', c: '#38bdf8', t: 'ללמוד כשהטלפון בצד', p: 'מרכז לימוד', xp: 35, item: { n: 'תרמיל פוקוס', ic: 'pack' } },
+      { id: 'walk', ic: 'route', c: '#ff7a45', t: 'הליכה באוויר הפתוח', p: 'בית', xp: 30, item: { n: 'נעלי אנרגיה', ic: 'boot' } },
       { id: 'help', ic: 'heart', c: '#2ef2c4', t: 'לעזור למישהו מהחברים או מהשכנים שמכירים אישית במשהו אמיתי', p: 'פארק קהילתי', xp: 40, item: { n: 'תג עזרה הדדית', ic: 'medal' } },
       { id: 'create', ic: 'brush', c: '#ffc23d', t: 'ליצור משהו משלך: ציור, קוד או מוזיקה', p: 'סדנת היצירה', xp: 45, item: { n: 'מברשת ניאון', ic: 'brush' } },
       { id: 'goal', ic: 'target', c: '#d26bff', t: 'לקבוע מטרה לשבוע ולשתף מישהו מוכר', p: 'בית', xp: 50, item: { n: 'מצפן המטרות', ic: 'compass' } }
     ];
     var LOC = {
       home: { open: 'פתוח', n: 'בית', d: 'הבסיס שלך, עם תוכנית יומית, הרגלים ומטרות אישיות.', ic: 'home' },
-      study: { open: 'פתוח', n: 'מרכז לימוד', d: 'ללמוד בלי הסחות, בקצב שלך.', ic: 'book' },
+      study: { open: 'פתוח', n: 'מרכז לימוד', d: 'ללמוד בלי הסחות.', ic: 'book' },
       park: { open: 'פתוח', n: 'פארק קהילתי', d: 'לזוז, לנשום אוויר ולעזור למי שבסביבה.', ic: 'leaf' },
       workshop: { open: 'פתוחה', n: 'סדנת היצירה', d: 'ציור, קוד, מוזיקה — כאן יוצרים משהו אמיתי.', ic: 'forge' }
     };
