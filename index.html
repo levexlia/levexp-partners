@@ -1774,7 +1774,7 @@
     ? "ההצעה תישלח ישירות לצוות LEVEXp דרך הבוט."
     : tgHint
     ? "אפשר להעתיק את ההצעה ולשלוח אותה לבוט בטלגרם."
-    : "הדף נפתח בדפדפן רגיל. כדי לשלוח ישירות, פתחו אותו מתוך הבוט בטלגרם, או העתיקו את ההצעה ושלחו אותה לבוט.";
+    : "הדף נפתח בדפדפן רגיל. כדי לשלוח ישירות, אפשר לפתוח אותו מתוך הבוט בטלגרם, או להעתיק את ההצעה ולשלוח אותה לבוט.";
 
   details.addEventListener("input", function () { detailsCount.textContent = String(details.value.length); });
 
@@ -1829,7 +1829,7 @@
       sum.hidden = false; copy.hidden = false;
     } else {
       title.textContent = "ההצעה מוכנה";
-      text.textContent = "הדף נפתח מחוץ לטלגרם, ולכן ההצעה לא נשלחה אוטומטית. העתיקו אותה ושלחו לבוט של LEVEXp בטלגרם.";
+      text.textContent = "הדף נפתח מחוץ לטלגרם, ולכן ההצעה לא נשלחה אוטומטית. אפשר להעתיק אותה ולשלוח אותה לבוט של LEVEXp בטלגרם.";
       sum.textContent = summaryText(d);
       sum.hidden = false; copy.hidden = false;
     }
@@ -1878,9 +1878,9 @@
     var btn = this;
     function done() { btn.textContent = "הועתק"; haptic("success"); S("copy"); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(done, function () { btn.textContent = "סמנו והעתיקו ידנית מהתיבה"; });
+      navigator.clipboard.writeText(txt).then(done, function () { btn.textContent = "אפשר לסמן ולהעתיק ידנית מהתיבה"; });
     } else {
-      btn.textContent = "סמנו והעתיקו ידנית מהתיבה";
+      btn.textContent = "אפשר לסמן ולהעתיק ידנית מהתיבה";
     }
   });
 
