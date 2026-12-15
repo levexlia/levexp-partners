@@ -285,13 +285,13 @@ body > .float-xp:not(#fxCanvas), body > .confetti:not(#fxCanvas) { position: fix
   .acct-seg .lx-ico { width: 18px; height: 18px; margin: 0; }
   .acct-note { margin: 10px 2px 0; }
   .lia-hero { position: relative; overflow: hidden; margin-top: 10px; border-radius: 14px; border: 1px solid rgba(255,210,61,.45); isolation: isolate; animation: fade .45s ease; box-shadow: 0 0 18px rgba(255,210,61,.14); }
-  .lia-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,6,15,.2), rgba(4,6,15,.94) 82%), url("../assets/preview/real-domes-park-thumb.webp") center / cover no-repeat; transform: scale(1.04); animation: liaDrift 18s ease-in-out 2 alternate; }
+  .lia-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,6,15,.2), rgba(4,6,15,.94) 82%), url("../assets/preview/real-domes-park-thumb.webp") center / cover no-repeat; transform: scale(1.04); animation: liaDrift 4.5s ease-in-out 1 forwards; }
   @keyframes liaDrift { to { transform: scale(1.14) translateX(-2%); } }
   .lia-row { display: flex; gap: 12px; align-items: center; padding: 30px 12px 10px; }
   .lia-row h3 { margin: 1px 0 3px; }
   .lia-row p { margin: 0; }
   .lia-av { position: relative; flex: 0 0 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #2a1c6e, #0a1030); }
-  .lia-av::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(#ffd23d, #b47bff, #22e1ff, #ffd23d); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); animation: liaRing 7s linear 3; }
+  .lia-av::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(#ffd23d, #b47bff, #22e1ff, #ffd23d); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); animation: liaRing 4.5s linear 1; }
   @keyframes liaRing { to { transform: rotate(360deg); } }
   .lia-av .lx-ico { width: 30px; height: 30px; color: #bff6ff; margin: 0; }
   .hud-name { display: block; font-size: 12px; line-height: 1.2; font-weight: 700; color: var(--lx-gold); letter-spacing: .2px; }
