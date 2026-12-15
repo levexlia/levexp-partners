@@ -1372,7 +1372,7 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden && ctx && enabled && ctx.state === 'suspended') ctx.resume(); });
 })();
 </script>
-<button class="sfx-btn hint" id="sfxBtn" type="button" aria-label="סאונד" aria-pressed="false" title="סאונד משחק"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg></button><span class="sfx-hint" id="sfxHint" aria-hidden="true">הפעילו סאונד</span>
+<button class="sfx-btn hint" id="sfxBtn" type="button" aria-label="סאונד" aria-pressed="false" title="סאונד משחק"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg></button><span class="sfx-hint" id="sfxHint" aria-hidden="true">אפשר להפעיל סאונד</span>
 
 <div class="overdrive-banner" id="overdriveBanner"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>OVERDRIVE · +50 XP</div>
 <div class="wrap">
@@ -1422,24 +1422,24 @@
     <div class="card vp-card" id="visualPreview">
       <div class="vp-head">
         <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>הצצה לעולם המשחק</h2>
-        <span class="vp-hint">הקישו להגדלה</span>
+        <span class="vp-hint">אפשר להקיש להגדלה</span>
       </div>
       <div class="vp-stage" id="vpStage">
-        <span class="vp-layer on" data-vp="0"><video class="vp-fg vp-cover" id="vpVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/preview/teaser-poster.webp" aria-label="טיזר רשמי של LEVEX"><source src="assets/preview/levexp-teaser-he.mp4" type="video/mp4"></video></span>
+        <span class="vp-layer on" data-vp="0"><video class="vp-fg vp-cover" id="vpVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/preview/teaser-poster.webp" aria-label="טיזר רשמי של LEVEXp"><source src="assets/preview/levexp-teaser-he.mp4" type="video/mp4"></video></span>
         <span class="vp-layer" data-vp="1"><img class="vp-bg" src="assets/preview/real-domes-park-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/real-domes-park.webp" alt="שתי כיפות גאודזיות בפארק בישראל בשעת בין ערביים, תמונה אמיתית מהשטח" decoding="async"></span>
-        <span class="vp-layer" data-vp="2"><img class="vp-bg" src="assets/preview/concept-hub-domes-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/concept-hub-domes.webp" alt="הדמיית קונספט: שתי הכיפות כמתחם LEVEX זוהר, מבחוץ ומבפנים" decoding="async"></span>
-        <span class="vp-layer" data-vp="3"><img class="vp-bg" src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/concept-campus-masterplan.webp" alt="תוכנית קונספט של קמפוס LEVEX: ארבע כיפות ומרכז Nexus" decoding="async"></span>
+        <span class="vp-layer" data-vp="2"><img class="vp-bg" src="assets/preview/concept-hub-domes-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/concept-hub-domes.webp" alt="הדמיית קונספט: שתי הכיפות כמתחם LEVEXp זוהר, מבחוץ ומבפנים" decoding="async"></span>
+        <span class="vp-layer" data-vp="3"><img class="vp-bg" src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/concept-campus-masterplan.webp" alt="תוכנית קונספט של קמפוס LEVEXp: ארבע כיפות ומרכז Nexus" decoding="async"></span>
         <span class="vp-layer" data-vp="4"><img class="vp-bg" src="assets/preview/real-dome-inside-thumb.webp" alt="" aria-hidden="true" decoding="async"><img class="vp-fg" src="assets/preview/real-dome-inside.webp" alt="פנים כיפה גאודזית אמיתית: רצפת עץ, מנורות קלועות ופאנלים גאודזיים" decoding="async"></span>
         <button type="button" class="vp-open" id="vpOpen" aria-label="פתיחה במסך מלא"></button>
         <span class="vp-badge kind-teaser" id="vpBadge">טיזר קונספט</span>
         <span class="vp-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
       </div>
-      <div class="vp-cap" id="vpCap"><b>טיזר רשמי</b><span>הסיפור של LEVEX בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.</span></div>
+      <div class="vp-cap" id="vpCap"><b>טיזר רשמי</b><span>הסיפור של LEVEXp בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.</span></div>
       <div class="vp-strip" id="vpStrip" role="tablist" aria-label="בחירת תצוגה">
         <button type="button" class="vp-th" role="tab" aria-selected="true" data-vp="0"><span class="vp-thimg"><img src="assets/preview/teaser-poster-thumb.webp" alt="" decoding="async" loading="lazy"><i class="vp-play" aria-hidden="true"></i></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>טיזר רשמי</span></button>
         <button type="button" class="vp-th is-real" role="tab" aria-selected="false" data-vp="1"><span class="vp-thimg"><img src="assets/preview/real-domes-park-thumb.webp" alt="" decoding="async" loading="lazy"><em class="vp-tag">אמיתי</em></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>הכיפות במציאות</span></button>
         <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="2"><span class="vp-thimg"><img src="assets/preview/concept-hub-domes-thumb.webp" alt="" decoding="async" loading="lazy"></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-hub"/></svg>חזון ההקמה</span></button>
-        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="3"><span class="vp-thimg"><img src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" decoding="async" loading="lazy"></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg>קמפוס LEVEX</span></button>
+        <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="3"><span class="vp-thimg"><img src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" decoding="async" loading="lazy"></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg>קמפוס LEVEXp</span></button>
         <button type="button" class="vp-th is-real" role="tab" aria-selected="false" data-vp="4"><span class="vp-thimg"><img src="assets/preview/real-dome-inside-thumb.webp" alt="" decoding="async" loading="lazy"><em class="vp-tag">אמיתי</em></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>מבפנים (לפני)</span></button>
       </div>
       <p class="vp-note">תמונות המסומנות «צילום אמיתי מהשטח» צולמו בכיפות הקיימות. הוויזואלים והקונספטים מסומנים במפורש: הם מראים כיוון וחזון, לא מצב קיים ולא צילומי מסך מהמשחק.</p>
@@ -1478,7 +1478,7 @@
     </div>
     <div class="card">
       <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg>עוזר AI</h3>
-      <p class="muted">עוזר שמלווה את השחקן לאורך המפה. הרובוט גם שמח איתו אחרי כל משימה שמסומנת.</p>
+      <p class="muted">רובוט שמלווה את השחקן לאורך המפה ושמח איתו אחרי כל משימה שסומנה.</p>
     </div>
     <div class="card">
       <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg>שמונה תחומי חיים, מפה אחת</h3>
@@ -1491,7 +1491,7 @@
     <div class="card has-guide">
       <span class="guide-wrap" aria-hidden="true"><img class="guide-img" src="assets/guide-wait.svg" width="96" height="96" alt="" loading="lazy" decoding="async"></span>
       <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>סטטוס: בפיתוח, טרם&nbsp;הושק</h3>
-      <p class="muted">המשחק בפיתוח וטרם הושק, והוא אינו פתוח לציבור. זה הרגע להצטרף: שותפים מוקדמים מעצבים את המוצר מהיום הראשון.</p>
+      <p class="muted">המשחק בפיתוח וטרם הושק, והוא אינו פתוח לציבור. אפשר להצטרף כבר עכשיו: שותפים מוקדמים מעצבים את המוצר מהיום הראשון.</p>
       <button class="linkbtn" data-goto="form">רוצים להצטרף? שלחו הצעה ←</button>
     </div>
     <div class="card founder" id="founderCard">
@@ -1514,7 +1514,7 @@
         <p class="muted small">שולחים לו הזמנה מוכנה לערוץ השותפים, בלחיצה אחת.</p>
       </div>
       <div class="share-actions">
-        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>שתפו</button>
+        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>שיתוף</button>
         <button type="button" class="share-copy" data-copy-invite><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>העתקת ההזמנה</button>
       </div>
     </div>
@@ -1525,8 +1525,10 @@
   <!-- SIMULATOR -->
   <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim">
     <div class="sim-head">
-      <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>יום אחד ב-<bdi>LEVEXp</bdi></h2>
-      <p class="muted small">הדגמה קצרה: משימות אמיתיות הופכות לרמות, לפריטים ולמפה. היא נפתחת בדף נפרד, והמשחק עצמו עוד בפיתוח וטרם הושק.</p>
+      <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>לנסות יום אחד ב-<bdi>LEVEXp</bdi></h2>
+      <p class="muted small">זו הדגמה קצרה של המשחק. המשחק עדיין בפיתוח וטרם הושק.</p>
+      <p class="muted small">ליה היא מייסדת <bdi>LEVEXp</bdi> מישראל. המוטו של <bdi>LEVEXp</bdi> הוא <bdi>FUTURE EQUAL FOR ALL</bdi>.</p>
+      <p class="muted small">כאן אפשר לראות את פרופיל ההדגמה של המייסדת. זה לא חשבון אמיתי: אין כאן כניסה ואין סיסמה. ההתקדמות בהדגמה נשמרת בדפדפן במכשיר שלכם, ואנחנו ב-<bdi>LEVEXp</bdi> לא רואים אותה. אם מנקים את נתוני הדפדפן, היא נמחקת.</p>
     </div>
     <div class="card">
       <a class="btn has-ico" id="simEntry" href="game/sim.html"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>לפתוח את ההדגמה ←</a>
@@ -1541,7 +1543,7 @@
 
     <div class="subhead"><span>חבילות לשותפים</span><em class="pill-model">מודל לדוגמה · בשלבי עיצוב</em></div>
     <div class="card pkg" style="--c:#d26bff">
-      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי — כמו «שבוע של עזרה לשכנים» או «30 יום של קריאה».</p></div></div>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי — כמו «שבוע של עזרה לשכנים» או «אתגר קריאה».</p></div></div>
       <ul class="clean small"><li>פריטים ותגים ממותגים לשחקנים שמשלימים את האתגר</li><li>דוח השפעה: כמה משימות הושלמו ובאילו תחומים</li><li>בלי פרסומות פולשניות. החסות היא חלק מהחוויה</li></ul>
       <button class="linkbtn" data-goto="form" data-type="sponsor">רוצים לחסות אתגר ←</button>
     </div>
@@ -1587,7 +1589,7 @@
         <div class="calc-stat"><b id="calcCohorts">0</b><span>קבוצות שהיו להן משימות החודש</span></div>
       </div>
       <p class="calc-note">הערכה להדגמה בלבד: הנחות תכנון לשיחה על פיילוט. לא נתונים שנמדדו ולא הבטחה לתוצאות.</p>
-      <button type="button" class="btn" id="calcCta">בואו נדבר על פיילוט כזה ←</button>
+      <button type="button" class="btn" id="calcCta">לשיחה על פיילוט כזה ←</button>
     </div>
 
     <div class="card cta-card">
@@ -1598,7 +1600,7 @@
         <button class="cta-chip" data-goto="form" data-type="youth"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg>בית ספר / עמותה</button>
         <button class="cta-chip" data-goto="form" data-type="content_tech"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>תוכן וקהילה</button>
       </div>
-      <button class="btn" data-goto="form">ספרו לנו מה בראש שלכם ←</button>
+      <button class="btn" data-goto="form">לספר לנו מה בראש שלכם ←</button>
     </div>
   </section>
 
@@ -1635,7 +1637,7 @@
       <div class="card event">
         <span class="tag">מקום שמור לעדכון הבא</span>
         <h3>העדכון הבא בדרך</h3>
-        <p class="muted small">הישארו בערוץ השותפים ותקבלו אותו ראשונים.</p>
+        <p class="muted small">עדכונים מתפרסמים בערוץ השותפים.</p>
       </div>
     </div>
   </section>
@@ -1646,9 +1648,9 @@
       <h2>ספרו לנו מה בראש שלכם</h2>
       <p class="muted small">כמה שורות מספיקות.</p>
       <form id="proposalForm" novalidate>
-        <label for="f-name">איך קוראים לך? <span class="req">*</span></label>
+        <label for="f-name">איך אפשר לקרוא לכם? <span class="req">*</span></label>
         <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="שם מלא או שם פרטי">
-        <p class="err" data-err="name">נשמח לדעת איך לקרוא לך</p>
+        <p class="err" data-err="name">נשמח לדעת איך לקרוא לכם</p>
 
         <label for="f-org">ארגון / תפקיד</label>
         <input id="f-org" name="org" type="text" autocomplete="organization" maxlength="120" placeholder="למשל: רכזת נוער ברשות, מייסד סטארטאפ, מורה">
@@ -1686,7 +1688,7 @@
         <p class="muted small">שולחים לו הזמנה מוכנה לערוץ השותפים, בלחיצה אחת.</p>
       </div>
       <div class="share-actions">
-        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>שתפו</button>
+        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>שיתוף</button>
         <button type="button" class="share-copy" data-copy-invite><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>העתקת ההזמנה</button>
       </div>
     </div>
@@ -2435,10 +2437,10 @@
   function S(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
   var REAL = 'צילום אמיתי מהשטח';
   var items = [
-    { t: 'טיזר רשמי', d: 'הסיפור של LEVEX בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.', badge: 'טיזר קונספט', kind: 'teaser', ar: 3 / 4, maxh: 720, video: P + 'levexp-teaser-he.mp4', poster: P + 'teaser-poster.webp' },
+    { t: 'טיזר רשמי', d: 'הסיפור של LEVEXp בדקה אחת: עולם מחכה לך, והדרך שלך מתחילה כאן.', badge: 'טיזר קונספט', kind: 'teaser', ar: 3 / 4, maxh: 720, video: P + 'levexp-teaser-he.mp4', poster: P + 'teaser-poster.webp' },
     { t: 'הכיפות במציאות', d: 'שתי כיפות קיימות בפארק בישראל.', badge: REAL, kind: 'real', ar: 16 / 9, img: P + 'real-domes-park.webp' },
     { t: 'חזון ההקמה', d: 'איך אותן שתי כיפות הופכות למתחם למידה, יצירה וקהילה חי.', badge: 'הדמיית קונספט', kind: 'concept', ar: 16 / 9, img: P + 'concept-hub-domes.webp' },
-    { t: 'קמפוס LEVEX', d: 'קמפוס מודולרי של כיפות: AI והנדסה, מדיה ותוכן, רובוטיקה ו-XR, ומסלול יזמים.', badge: 'חזון עתידי · קונספט', kind: 'concept', ar: 1280 / 1024, img: P + 'concept-campus-masterplan.webp' },
+    { t: 'קמפוס LEVEXp', d: 'קמפוס מודולרי של כיפות: AI והנדסה, מדיה ותוכן, רובוטיקה ו-XR, ומסלול יזמים.', badge: 'חזון עתידי · קונספט', kind: 'concept', ar: 1280 / 1024, img: P + 'concept-campus-masterplan.webp' },
     { t: 'מבפנים (לפני)', d: 'פנים הכיפה היום — חלל נקי.', badge: REAL, kind: 'real', ar: 3 / 4, img: P + 'real-dome-inside.webp' }
   ];
   var MAXH = 440;
@@ -2521,7 +2523,7 @@
 <!-- PROJECT DECK -->
 <div class="dk" id="dkDeck" role="dialog" aria-modal="true" aria-label="מצגת הפרויקט" aria-hidden="true" dir="rtl">
 <div class="dk-top">
-<div class="dk-prog" id="dkProg"><button type="button" class="dk-seg" data-i="0" aria-label="שקף 1: החזון"><i></i></button><button type="button" class="dk-seg" data-i="1" aria-label="שקף 2: המנוע"><i></i></button><button type="button" class="dk-seg" data-i="2" aria-label="שקף 3: השטח"><i></i></button><button type="button" class="dk-seg" data-i="3" aria-label="שקף 4: הפיילוט"><i></i></button><button type="button" class="dk-seg" data-i="4" aria-label="שקף 5: העתיד"><i></i></button><button type="button" class="dk-seg" data-i="5" aria-label="שקף 6: המייסדת"><i></i></button><button type="button" class="dk-seg" data-i="6" aria-label="שקף 7: בואו נבנה יחד"><i></i></button></div>
+<div class="dk-prog" id="dkProg"><button type="button" class="dk-seg" data-i="0" aria-label="שקף 1: החזון"><i></i></button><button type="button" class="dk-seg" data-i="1" aria-label="שקף 2: המנוע"><i></i></button><button type="button" class="dk-seg" data-i="2" aria-label="שקף 3: השטח"><i></i></button><button type="button" class="dk-seg" data-i="3" aria-label="שקף 4: הפיילוט"><i></i></button><button type="button" class="dk-seg" data-i="4" aria-label="שקף 5: העתיד"><i></i></button><button type="button" class="dk-seg" data-i="5" aria-label="שקף 6: המייסדת"><i></i></button><button type="button" class="dk-seg" data-i="6" aria-label="שקף 7: בונים יחד"><i></i></button></div>
 <div class="dk-bar"><span class="dk-count" id="dkCount" dir="ltr" aria-live="polite">1 / 7</span><span class="dk-name" id="dkName">החזון</span><button type="button" class="dk-x" id="dkClose" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div>
 <div class="dk-view" id="dkView">
@@ -2534,7 +2536,7 @@
 <div class="dk-card dim"><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><div class="dk-tx"><b>גלילה פסיבית</b><span>הקשב נשאב פנימה, ובסוף לא נשאר כלום בעולם האמיתי.</span></div></div>
 <div class="dk-card glow"><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-boot"/></svg></span><div class="dk-tx"><b>פעולה אמיתית</b><span>לצאת, ללמוד, ליצור ולעזור, ולראות שזה נספר.</span></div></div>
 </div>
-<p class="dk-p" style="margin-top:14px"><bdi>LEVEX</bdi> בונה RPG מתמשך בעולם האמיתי. השכונה היא המפה, והמשימות הן דברים שבאמת קורים.</p>
+<p class="dk-p" style="margin-top:14px"><bdi>LEVEXp</bdi> בונה RPG מתמשך בעולם האמיתי. השכונה היא המפה, והמשימות הן דברים שבאמת קורים.</p>
 </div></section>
 <section class="dk-slide" aria-label="המנוע" aria-hidden="true"><div class="dk-in">
 <p class="dk-k"><b>02</b>המנוע · איך המשחק עובד</p>
@@ -2576,8 +2578,8 @@
 <p class="dk-note">ההדמיה מראה כיוון ולא תוצר סופי.</p>
 </div></section>
 <section class="dk-slide" aria-label="העתיד" aria-hidden="true"><div class="dk-in">
-<p class="dk-k"><b>05</b>העתיד · קמפוס <bdi>LEVEX</bdi></p>
-<figure class="dk-media tall" style="margin-inline:0"><img src="assets/preview/concept-campus-masterplan.webp" alt="הדמיית קונספט: תוכנית אב לקמפוס LEVEX של כמה כיפות" decoding="async"><span class="dk-badge"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>חזון עתידי · קונספט</span></figure>
+<p class="dk-k"><b>05</b>העתיד · קמפוס <bdi>LEVEXp</bdi></p>
+<figure class="dk-media tall" style="margin-inline:0"><img src="assets/preview/concept-campus-masterplan.webp" alt="הדמיית קונספט: תוכנית אב לקמפוס LEVEXp של כמה כיפות" decoding="async"><span class="dk-badge"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>חזון עתידי · קונספט</span></figure>
 <h2 class="dk-h">קמפוס מודולרי, <em>כיפה אחרי כיפה</em></h2>
 <p class="dk-p">אם הפיילוט יצליח, אפשר לגדול למתחם של כמה כיפות, ולכל אחת תפקיד משלה.</p>
 <div class="dk-cards">
@@ -2600,9 +2602,9 @@
 <div class="dk-st"><span class="dk-hex"><i><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></i></span><div class="dk-st-t"><span>04</span><b>עיצוב וטכנולוגיה</b></div></div>
 </div>
 <div class="dk-quote">העבר לא חייב לקבוע את העתיד.</div>
-<p class="dk-p">מכאן נולד <bdi>LEVEX</bdi>: כשיש מערכת תמיכה אמיתית, כל נער וכל נערה יכולים לבנות את הדרך שלהם.</p>
+<p class="dk-p">מכאן נולד <bdi>LEVEXp</bdi>: כשיש מערכת תמיכה אמיתית, כל נער וכל נערה יכולים לבנות את הדרך שלהם.</p>
 </div></section>
-<section class="dk-slide" aria-label="בואו נבנה יחד" aria-hidden="true"><div class="dk-in">
+<section class="dk-slide" aria-label="בונים יחד" aria-hidden="true"><div class="dk-in">
 <p class="dk-k"><b>07</b>בונים יחד</p>
 <h2 class="dk-h">שלושה מסלולים <em>להיכנס אליהם</em></h2>
 <div class="dk-cards">
@@ -2637,7 +2639,7 @@
   var nextB = document.getElementById("dkNext");
   var nextT = document.getElementById("dkNextT");
   var N = slides.length, cur = 0, opened = false, lastFocus = null;
-  var NAMES = ["החזון", "המנוע", "השטח", "הפיילוט", "העתיד", "המייסדת", "בואו נבנה יחד"];
+  var NAMES = ["החזון", "המנוע", "השטח", "הפיילוט", "העתיד", "המייסדת", "בונים יחד"];
   var tg = (window.Telegram && window.Telegram.WebApp) || null;
 
   function S(n, a) { if (window.lxSfx) window.lxSfx.play(n, a); }
