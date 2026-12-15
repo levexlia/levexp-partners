@@ -204,7 +204,7 @@
   .tab[aria-selected="true"] {
     color: #fff; border-color: transparent;
     background:
-      linear-gradient(var(--lx-grad-btn)) padding-box,
+      var(--lx-grad-btn) padding-box,
       var(--lx-grad-neon) border-box;
     border: 1.5px solid transparent;
     box-shadow: 0 0 14px rgba(130,120,255,.45);
@@ -296,7 +296,7 @@
     min-height: 50px; padding: 12px 18px;
     font: inherit; font-size: 17px; font-weight: 700; color: var(--lx-text);
     border: 1.5px solid transparent; border-radius: 4px; cursor: pointer;
-    background: linear-gradient(var(--lx-grad-btn)) padding-box, var(--lx-grad-neon) border-box;
+    background: var(--lx-grad-btn) padding-box, var(--lx-grad-neon) border-box;
     clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
     filter: drop-shadow(0 0 10px rgba(130,120,255,.5));
   }
@@ -808,7 +808,7 @@
   .share-txt p { margin: 0; }
   .share-actions { display: flex; gap: 8px; flex: 1 1 100%; }
   .share-actions button { flex: 1; appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 42px; border-radius: 12px; padding: 8px 10px; }
-  .share-go { color: #fff; border: 1.5px solid transparent; background: linear-gradient(var(--lx-grad-btn)) padding-box, var(--lx-grad-neon) border-box; box-shadow: 0 0 12px rgba(130,120,255,.35); }
+  .share-go { color: #fff; border: 1.5px solid transparent; background: var(--lx-grad-btn) padding-box, var(--lx-grad-neon) border-box; box-shadow: 0 0 12px rgba(130,120,255,.35); }
   .share-copy { color: var(--lx-text); background: rgba(10,16,48,.85); border: 1px solid rgba(34,225,255,.35); }
   .share-actions button:active { transform: scale(.97); }
   body > #globalToast.toast { position: fixed; z-index: 70; }

@@ -301,12 +301,14 @@ body > .float-xp:not(#fxCanvas), body > .confetti:not(#fxCanvas) { position: fix
   .demo-status { margin: 4px 0 0; }
   .help-line { text-align: center; margin: 16px 6px 0; }
   @media (max-width: 340px) { .hud-stats { flex-wrap: wrap; } }
+  /* short phones (e.g. 375x667): compact the founder hero so the first mission is fully on the first screen */
+  @media (max-height: 720px) { .is-lia .lia-row { padding-top: 12px; padding-bottom: 8px; } .is-lia .acct { padding-bottom: 8px; } }
   @media (prefers-reduced-motion: reduce) {
     .lia-bg, .lia-av::before, .lia-hero, .swap, .sfx-btn.hint, .xpbar i::after, .lvlup-star { animation: none !important; }
     .xpbar i, .acct-seg button { transition: none; }
     /* no floating +XP, confetti, flash, pop or star spin; the toast just fades */
     .float-xp, .confetti { display: none !important; }
-    .hud.flash, .lvlup, .lvlup-card, .lvlup-star, .item, .quest, .loc { animation: none !important; }
+    .hud.flash, .lvlup, .lvlup-card, .lvlup-star, .item, .quest, .loc, .player-badge { animation: none !important; }
     .toast { transition: opacity .2s; transform: translate(-50%, 0); }
     .loc, .quest { transition: none !important; }
   }
@@ -701,6 +703,17 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       guest: 'בהדגמה: אפשר לשחק במצב אורחים. ההתקדמות נשמרת רק במכשיר הזה, בלי הרשמה ובלי שרת.',
       lia: 'זה פרופיל ההדגמה של המייסדת. אין כאן כניסה עם סיסמה, והנתונים נשארים במכשיר הזה.'
     };
+    var lvlPrevFocus = null, lvlPrevQid = null;
+    function focusBack(n) { if (!n) return; try { n.focus({ preventScroll: true }); } catch (x) { n.focus(); } }
+    function closeLvl() {
+      var d = el('lvlUp'); if (d.hidden) return;
+      d.hidden = true;
+      var back = lvlPrevFocus, qid = lvlPrevQid; lvlPrevFocus = null; lvlPrevQid = null;
+      // the quest list is re-rendered on completion, so the clicked button may be gone: fall back to the same quest
+      if (back && back !== document.body && document.contains(back)) { focusBack(back); return; }
+      var same = qid ? qWrap.querySelector('.quest[data-qid="' + qid + '"]') : null;
+      focusBack(same || qWrap.querySelector('.quest:not(.done)') || qWrap.querySelector('.quest'));
+    }
     function select(pf, quiet) {
       PF = pf === 'lia' ? 'lia' : 'guest';
       store(function (ls) { ls.setItem(KEY_PF, PF); });
@@ -711,7 +724,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
       el('liaHero').hidden = !isLia;
       el('hudName').hidden = !isLia; el('hudName').textContent = isLia ? 'ליה' : '';
       el('acctNote').textContent = NOTE[PF];
-      el('lvlUp').hidden = true;
+      closeLvl();
       render(true);
       if (!quiet) {
         ['hud', 'map', 'quests', 'inv'].forEach(function (id) { var n = el(id); if (!n) return; n.classList.remove('swap'); void n.offsetWidth; n.classList.add('swap'); });
@@ -723,6 +736,7 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'quest' + (S.done[q.id] ? ' done' : '');
+        b.dataset.qid = q.id;
         b.style.setProperty('--c', q.c);
         b.innerHTML = '<span class="q-ic">' + lxIc(q.ic) + '</span><span class="q-t">' + q.t + '<small>' + lxIc('pin') + q.p + ' · פרס: ' + q.item.n + '</small></span><span class="q-xp">' + (S.done[q.id] ? lxIc('check2', 'sm') : '+') + q.xp + ' XP</span>';
         b.addEventListener('click', function (ev) { complete(q, b, ev); });
@@ -801,7 +815,10 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
           if (l) { l.classList.remove('unlocking'); void l.offsetWidth; l.classList.add('unlocking'); }
           el('lvlUpTitle').textContent = 'רמה חדשה! רמה ' + after;
           el('lvlUpText').innerHTML = 'נפתח מקום חדש במפה: <b style="white-space:nowrap">' + lxIc(LOC[loc].ic, 'sm') + LOC[loc].n + '</b>';
-          el('lvlUp').hidden = false; confetti(); hap('success');
+          lvlPrevFocus = document.activeElement; lvlPrevQid = q.id;
+          el('lvlUp').hidden = false;
+          try { el('lvlUpOk').focus({ preventScroll: true }); } catch (x) { el('lvlUpOk').focus(); }
+          confetti(); hap('success');
           snd('unlock'); setTimeout(function () { snd('levelUp'); }, 430);
         }, 650);
       } else if (Object.keys(S.done).length === QUESTS.length) {
@@ -810,9 +827,9 @@ window.lxIc=function(n,c){return '<svg class="lx-ico'+(c?' '+c:'')+'" aria-hidde
         toast('נוסף לתרמיל: ' + q.item.n + ' · \u2066+' + Math.round(q.xp / 5) + '\u2069 ניצוצות', q.item.ic);
       }
     }
-    el('lvlUpOk').addEventListener('click', function () { el('lvlUp').hidden = true; hap('light'); snd('click'); });
-    el('lvlUp').addEventListener('click', function (e) { if (e.target === el('lvlUp')) el('lvlUp').hidden = true; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el('lvlUp').hidden) el('lvlUp').hidden = true; });
+    el('lvlUpOk').addEventListener('click', function () { closeLvl(); hap('light'); snd('click'); });
+    el('lvlUp').addEventListener('click', function (e) { if (e.target === el('lvlUp')) closeLvl(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !el('lvlUp').hidden) closeLvl(); });
     Array.prototype.forEach.call(root.querySelectorAll('.loc'), function (l) {
       l.addEventListener('click', function () {
         var L = LOC[l.dataset.loc];
