@@ -1411,7 +1411,7 @@
 
   <nav class="tabs" role="tablist" aria-label="ניווט">
     <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>המשחק</span></button>
-    <button class="tab hot" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" data-tab="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg><span>נסו</span></button>
+    <button class="tab hot" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" data-tab="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg><span>הדגמה</span></button>
     <button class="tab" role="tab" id="tab-partners" aria-controls="panel-partners" aria-selected="false" data-tab="partners"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg><span>מימון</span></button>
     <button class="tab" role="tab" id="tab-updates" aria-controls="panel-updates" aria-selected="false" data-tab="updates"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg><span>עדכונים</span></button>
     <button class="tab" role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" data-tab="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg><span>הצעה</span></button>
@@ -1454,7 +1454,7 @@
       <h2>מה זה <bdi>LEVEXp</bdi>?</h2>
       <p><bdi>LEVEXp</bdi> הוא RPG שיוצא מהמסך. כל מה שבני נוער עושים באמת — לומדים, זזים, יוצרים ועוזרים לשכן — הופך למשימה, ל-XP, לפריטים ולמיומנויות.</p>
       <p class="muted">במקום עוד אפליקציה שאוכלת זמן מסך, <bdi>LEVEXp</bdi> מדברת בשפה שהם כבר מכירים, שפת המשחק, כדי לעזור להם לסדר את החיים, להציב מטרות ולהתמיד בהן.</p>
-      <button class="btn cta-sim has-ico" data-goto="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>נסו את ההדגמה · 30 שניות</button>
+      <button class="btn cta-sim has-ico" data-goto="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>להדגמה · 30 שניות</button>
     </div>
     <div class="card">
       <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</h3>
@@ -1571,7 +1571,7 @@
     <div class="subhead"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>מחשבון פיילוט</span><em class="pill-model">הערכה להדגמה · מודל פיילוט</em></div>
     <div class="card calc" id="pilotCalc">
       <div class="calc-head"><h3>איך ייראה פיילוט אצלכם?</h3></div>
-      <p class="muted small">בחרו סוג שותף והזיזו את הסליידר — תקבלו סדר גודל של פעילות חודשית.</p>
+      <p class="muted small">אפשר לבחור סוג שותף ולהזיז את הסליידר, ויופיע סדר גודל של פעילות חודשית.</p>
       <div class="calc-label"><label for="calcSize" style="margin:0">כמה בני נוער בפיילוט?</label><output id="calcSizeOut" for="calcSize">200</output></div>
       <input type="range" id="calcSize" min="50" max="1000" step="50" value="200" aria-label="מספר בני נוער בפיילוט">
       <div class="calc-scale"><span>50</span><span>1,000</span></div>
@@ -1655,7 +1655,7 @@
 
         <label for="f-contact">איך נחזור אליכם? <span class="req">*</span></label>
         <input id="f-contact" name="contact" type="text" maxlength="120" placeholder="טלפון, אימייל או @username בטלגרם">
-        <p class="err" data-err="contact">השאירו דרך אחת לחזור אליכם</p>
+        <p class="err" data-err="contact">חסרה דרך ליצירת קשר — מספיקה אחת.</p>
 
         <label for="f-type">על מה נדבר? <span class="req">*</span></label>
         <select id="f-type" name="type">
@@ -1667,7 +1667,7 @@
           <option value="pilot">פיילוט / ניסוי משותף</option>
           <option value="other">משהו אחר</option>
         </select>
-        <p class="err" data-err="type">בחרו על מה נדבר</p>
+        <p class="err" data-err="type">עוד לא נבחר נושא לשיחה.</p>
 
         <label for="f-details">מה הרעיון? <span class="req">*</span></label>
         <textarea id="f-details" name="details" maxlength="1500" placeholder="ספרו בכמה שורות מה בראש שלכם ומה אפשר לבנות ביחד."></textarea>
@@ -2605,8 +2605,8 @@
 <div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg></span><div class="dk-tx"><b>מענקים ואנג׳לים</b><span>לממן את בניית הפיילוט הראשון ואת המשחק עצמו.</span></div></div>
 </div>
 <div class="dk-cta">
-<button type="button" class="main" data-dk-go="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>נסו את ההדגמה</button>
-<button type="button" class="ghost" data-dk-go="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>הצטרפו לשיחה</button>
+<button type="button" class="main" data-dk-go="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>להדגמה</button>
+<button type="button" class="ghost" data-dk-go="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>אפשר להצטרף לשיחה</button>
 </div>
 <p class="dk-note">הפרויקט בפיתוח וטרם הושק. הוויזואלים מסומנים כקונספט, וההדגמה אינה המשחק עצמו.</p>
 </div></section>
