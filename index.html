@@ -22,6 +22,7 @@
     }
     if (!inTg && window.sessionStorage && sessionStorage.getItem('__telegram__initParams')) inTg = true; /* reload inside Telegram: params kept by telegram-web-app.js */
   } catch (e) {}
+  window.__lxInTg = inTg;
   if (inTg) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
 })();
 </script>
@@ -1767,8 +1768,12 @@
     other: "משהו אחר"
   };
 
+  /* early hint from the head detector: inside Telegram even if telegram-web-app.js failed to load */
+  var tgHint = inTelegram || window.__lxInTg === true;
   envNote.textContent = inTelegram
     ? "ההצעה תישלח ישירות לצוות LEVEXp דרך הבוט."
+    : tgHint
+    ? "העתיקו את ההצעה ושלחו אותה לבוט."
     : "הדף נפתח בדפדפן רגיל. כדי לשלוח ישירות, פתחו אותו מתוך הבוט בטלגרם, או העתיקו את ההצעה ושלחו אותה לבוט.";
 
   details.addEventListener("input", function () { detailsCount.textContent = String(details.value.length); });
@@ -1865,7 +1870,7 @@
       }
     }
     /* inside Telegram but sendData is missing or threw: say so honestly instead of the "opened outside Telegram" text */
-    showSuccess(inTelegram ? "tgerror" : "browser", d);
+    showSuccess(tgHint ? "tgerror" : "browser", d);
   });
 
   document.getElementById("copyBtn").addEventListener("click", function () {
