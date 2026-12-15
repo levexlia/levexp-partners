@@ -219,7 +219,7 @@
   @media (prefers-reduced-motion: reduce) { .panel { animation: none; } .tab { transition: none; } }
   /* quest guide (illustrator scene29, draft): gentle rise on first show, then a slow +-3px drift (animator.md timing) */
   .card.has-guide { position: relative; }
-  .guide-wrap { float: inline-end; width: 84px; height: 84px; margin-block: -6px 4px; margin-inline: 10px 0; shape-outside: circle(50%); animation: guideDrift 4.8s ease-in-out 1.2s 2; }
+  .guide-wrap { float: inline-end; width: 84px; height: 84px; margin-block: -6px 4px; margin-inline: 10px 0; shape-outside: circle(50%); animation: guideDrift 4.8s ease-in-out 1.2s 1; }
   .guide-img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 14px rgba(34,225,255,.25)); animation: guideRise .72s cubic-bezier(.34,1.25,.5,1) .15s both; }
   @keyframes guideRise { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
   @keyframes guideDrift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
