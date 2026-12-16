@@ -1138,23 +1138,23 @@
   .share-actions button { position: relative; }
   .share-actions button::before { content: ""; position: absolute; inset: -3px; }
   /* concept art: the idea that a real action in life lights a dome (Hebrew copy is a draft for review) */
-  .cl-badge-top { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 3px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #d8eaff; background: rgba(8,12,36,.62); border: 1px solid rgba(180,123,255,.6); }
+  .cl-badge-top { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 var(--lx-sp-2); padding: 3px 11px; border-radius: 99px; font-size: 13.5px; font-weight: 700; color: #d8eaff; background: rgba(8,12,36,.62); border: 1px solid rgba(180,123,255,.6); }
   .cl-badge-top .lx-ico { width: 13px; height: 13px; margin: 0; }
-  .cl-grid { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scroll-padding-inline: 0; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+  .cl-grid { display: flex; gap: 10px; margin-top: var(--lx-sp-3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scroll-padding-inline: 0; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
   .cl-grid:focus-visible { outline: 2px solid var(--lx-cyan); outline-offset: 2px; border-radius: 14px; }
   .cl-item { margin: 0; flex: 0 0 72%; scroll-snap-align: start; }
   .cl-media { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--lx-outline); background: var(--lx-bg-deep); }
   .cl-media img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
-  .cl-tag { margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.35; color: #d8f6ff; }
-  .cl-item figcaption { margin-top: 4px; }
+  .cl-tag { margin: 6px 0 0; font-size: 13px; font-weight: 700; line-height: 1.4; color: #d8f6ff; white-space: nowrap; }
+  .cl-item figcaption { margin-top: var(--lx-sp-1); }
   .cl-item figcaption b { display: block; font-size: 15px; }
   .cl-item figcaption span { display: block; color: var(--lx-text-2); font-size: 13.5px; }
-  .cl-note { margin: 12px 0 0; }
+  .cl-note { margin: var(--lx-sp-3) 0 0; }
   @media (min-width: 520px) {
     .cl-grid { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; padding-bottom: 0; }
     .cl-item { flex: none; }
     .cl-item figcaption b { font-size: 14px; }
-    .cl-item figcaption span { font-size: 12.5px; }
+    .cl-item figcaption span { font-size: 13.5px; }
   }
 </style>
 <style>
