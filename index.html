@@ -1151,11 +1151,12 @@
   .cl-item figcaption span { display: block; color: var(--lx-text-2); font-size: 13.5px; }
   .cl-note { margin: var(--lx-sp-3) 0 0; }
   @media (min-width: 520px) {
-    .cl-grid { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; padding-bottom: 0; }
+    .cl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
     .cl-item { flex: none; }
     .cl-item figcaption b { font-size: 14px; }
     .cl-item figcaption span { font-size: 13.5px; }
   }
+  @media (min-width: 520px) and (max-width: 559px) { .cl-tag { white-space: normal; } }
 </style>
 <style>
 /* Orbitron (OFL, assets/fonts/Orbitron-OFL.txt), self-hosted: latin subset, variable wght 700-900 */
