@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-ui-lang="he">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,10 +20,10 @@
       if (ao && ao.length) { for (var i = 0; i < ao.length; i++) if (tgOrigin.test(ao[i])) inTg = true; }
       else if (tgOrigin.test(document.referrer || '')) inTg = true;
     }
-    if (!inTg && window.sessionStorage && sessionStorage.getItem('__telegram__initParams')) inTg = true; /* reload inside Telegram: params kept by telegram-web-app.js */
+  if (inTg) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><' + '/script>');
   } catch (e) {}
   window.__lxInTg = inTg;
-  if (inTg) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
+  if (inTg) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><' + '/script>');
 })();
 </script>
 <style>
@@ -1157,6 +1157,469 @@
     .cl-item figcaption span { font-size: 13.5px; }
   }
   @media (min-width: 520px) and (max-width: 559px) { .cl-tag { white-space: normal; } }
+
+/* === 2026-12-20 READABILITY, EXPANDED LAYOUT, BILINGUAL & NEW SECTIONS === */
+:root {
+  --lx-text: #f5f8ff;
+  --lx-text-2: #d2def7;
+  --lx-text-muted: #b3c5ea;
+}
+html[data-text-size="xl"] body { font-size: 21px; }
+html[data-ui-lang="he"] .lang-ru { display: none !important; }
+html[data-ui-lang="ru"] .lang-he { display: none !important; }
+
+body {
+  font-size: 19px;
+  line-height: 1.72;
+}
+.wrap {
+  max-width: 960px;
+  padding-inline: 22px;
+}
+@media (max-width: 600px) {
+  body { font-size: 18px; line-height: 1.65; }
+  .wrap { padding-inline: 14px; }
+}
+
+/* Top accessibility & language bar */
+body > .top-tools:not(#fxCanvas) {
+  position: fixed !important;
+  top: 12px;
+  right: 14px;
+  left: auto;
+  z-index: 60;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tool-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(127, 243, 255, .45);
+  background: rgba(10, 16, 48, .92);
+  color: #f5f8ff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .4);
+  transition: transform .15s, border-color .2s, background .2s;
+}
+.tool-pill:hover, .tool-pill:focus-visible {
+  border-color: var(--lx-cyan);
+  background: rgba(18, 28, 78, .96);
+  outline: none;
+}
+.tool-pill[aria-pressed="true"] {
+  border-color: var(--lx-gold);
+  color: var(--lx-gold);
+}
+
+/* Hero enlarged & clearer */
+.hero { padding: 48px 8px 26px; }
+.tagline {
+  font-size: 21px;
+  line-height: 1.55;
+  color: #eef4ff;
+  max-width: 680px;
+  margin: 12px auto 0;
+  font-weight: 600;
+}
+.tagline .tag-sub {
+  font-size: 18px;
+  max-width: 58ch;
+  color: var(--lx-text-2);
+  margin-top: 10px;
+  line-height: 1.65;
+}
+.hero-badge, .hero-deck-btn {
+  font-size: 16px;
+  padding: 9px 18px;
+  min-height: 44px;
+}
+
+/* Navigation tabs: 6 clear, non-truncated, big tap targets */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 24px;
+  padding: 8px;
+  border-radius: 18px;
+}
+@media (max-width: 780px) {
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+@media (max-width: 460px) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tab {
+  min-height: 52px;
+  padding: 10px 8px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 13px;
+}
+.tab > span { overflow: visible; text-overflow: clip; white-space: normal; }
+
+/* Cards & Typography upgraded for effortless reading */
+.card {
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  border-radius: 22px;
+}
+@media (max-width: 600px) {
+  .card { padding: 20px 18px; margin-bottom: 18px; }
+}
+h2 { font-size: 29px; line-height: 1.28; margin: 4px 0 14px; color: #ffffff; }
+h3 { font-size: 22px; line-height: 1.35; margin: 0 0 10px; color: #ffffff; }
+@media (max-width: 600px) {
+  h2 { font-size: 24px; }
+  h3 { font-size: 20px; }
+}
+p, li { font-size: 19px; line-height: 1.72; color: var(--lx-text); }
+@media (max-width: 600px) {
+  p, li { font-size: 17.5px; line-height: 1.65; }
+}
+.muted { color: var(--lx-text-2); }
+.small, .note, .vp-note, .calc-note, .cl-note {
+  font-size: 15.5px !important;
+  line-height: 1.6 !important;
+  color: var(--lx-text-muted) !important;
+}
+.pill, .badge { font-size: 15px; padding: 6px 14px; }
+.btn, .cta-link { font-size: 18px; min-height: 48px; padding: 12px 22px; }
+label { font-size: 18px; }
+input, textarea, select { font-size: 18px !important; padding: 14px 16px !important; }
+.err { font-size: 15px; }
+.subhead { font-size: 20px; margin: 24px 0 12px; }
+.rm-k { font-size: 14px; }
+.rm-t { font-size: 19px; }
+.rm-detail p { font-size: 17px; line-height: 1.65; }
+.calc-label { font-size: 18px; }
+.calc-pill { font-size: 15.5px; min-height: 44px; padding: 8px 14px; }
+.calc-stat b { font-size: 26px; }
+.calc-stat span { font-size: 14.5px; }
+.vp-head h2 { font-size: 25px; }
+.vp-head .vp-hint { font-size: 15px; }
+.vp-cap b { font-size: 20px; }
+.vp-cap span { font-size: 16.5px; }
+.cl-tag { font-size: 14px !important; }
+.cl-item figcaption b { font-size: 18px !important; }
+.cl-item figcaption span { font-size: 16px !important; line-height: 1.55 !important; }
+
+/* New structured grids for Idea, Domes Q&A, Business Plan, Founder */
+.lx-eyebrow {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--lx-cyan-soft);
+  background: rgba(34, 225, 255, .12);
+  border: 1px solid rgba(34, 225, 255, .35);
+  border-radius: 999px;
+  padding: 5px 14px;
+  margin-bottom: 12px;
+}
+.lx-eyebrow.gold {
+  color: var(--lx-gold);
+  background: rgba(255, 210, 61, .12);
+  border-color: rgba(255, 210, 61, .4);
+}
+.lx-lead {
+  font-size: 21px;
+  line-height: 1.68;
+  color: #f5f8ff;
+  margin: 0 0 18px;
+}
+@media (max-width: 600px) { .lx-lead { font-size: 18.5px; } }
+
+.lx-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.lx-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.lx-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+@media (max-width: 780px) {
+  .lx-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lx-grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .lx-grid-2 { grid-template-columns: 1fr; }
+}
+
+.lx-box {
+  background: rgba(14, 24, 68, .72);
+  border: 1.5px solid rgba(127, 243, 255, .22);
+  border-radius: 16px;
+  padding: 20px;
+}
+.lx-box.accent-gold { border-color: rgba(255, 210, 61, .42); background: rgba(34, 28, 56, .62); }
+.lx-box.accent-violet { border-color: rgba(180, 123, 255, .42); background: rgba(24, 16, 62, .72); }
+.lx-box h3 { font-size: 20px; margin: 0 0 8px; color: #ffffff; }
+.lx-box p { font-size: 17.5px; line-height: 1.62; margin: 0; color: var(--lx-text-2); }
+
+.lx-formula {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+@media (max-width: 720px) { .lx-formula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 440px) { .lx-formula { grid-template-columns: 1fr; } }
+.lx-step {
+  background: linear-gradient(145deg, rgba(22, 34, 92, .85), rgba(10, 16, 48, .9));
+  border: 1.5px solid rgba(34, 225, 255, .32);
+  border-radius: 16px;
+  padding: 16px;
+}
+.lx-step-num {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--lx-cyan);
+  margin-bottom: 6px;
+}
+.lx-step b { display: block; font-size: 19px; color: #fff; margin-bottom: 4px; }
+.lx-step span { display: block; font-size: 16px; line-height: 1.5; color: var(--lx-text-2); }
+
+.lx-qa-card {
+  border: 2px solid rgba(34, 225, 255, .48);
+  background: linear-gradient(160deg, rgba(12, 26, 74, .92), rgba(10, 14, 44, .95));
+}
+.lx-qa-answer {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--lx-cyan-soft);
+  background: rgba(34, 225, 255, .1);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 14px 0 18px;
+  line-height: 1.6;
+}
+
+.lx-stat {
+  background: rgba(12, 20, 58, .85);
+  border: 1.5px solid rgba(180, 123, 255, .32);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+}
+.lx-stat b {
+  display: block;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--lx-cyan-soft);
+  line-height: 1.15;
+  direction: ltr;
+}
+.lx-stat span {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--lx-text-2);
+}
+
+.lx-bar-row { margin: 16px 0; }
+.lx-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.lx-bar-pct { color: var(--lx-cyan-soft); font-size: 20px; direction: ltr; }
+.lx-bar-track {
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  overflow: hidden;
+}
+.lx-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b47bff, #22e1ff);
+}
+
+.lx-list {
+  margin: 12px 0;
+  padding-inline-start: 24px;
+}
+.lx-list li { margin-bottom: 10px; }
+
+.lx-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.lx-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(127, 243, 255, .45);
+  background: rgba(12, 22, 64, .75);
+  color: #f5f8ff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.lx-btn-secondary:hover { border-color: var(--lx-cyan); background: rgba(20, 34, 92, .9); }
+
+/* Founder personal brand header */
+.fd-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.fd-monogram {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  flex: 0 0 88px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #22e1ff);
+  box-shadow: 0 10px 30px rgba(34, 225, 255, .28);
+  letter-spacing: .04em;
+}
+.fd-hero-txt h2 { margin: 0 0 6px; }
+.fd-hero-role { font-size: 18px; font-weight: 700; color: var(--lx-gold); margin: 0; }
+.fd-quote-big {
+  margin: 18px 0 22px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  border-inline-start: 4px solid var(--lx-cyan);
+  background: rgba(34, 225, 255, .08);
+  font-size: 21px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: #ffffff;
+}
+@media (max-width: 600px) { .fd-quote-big { font-size: 18.5px; padding: 16px 18px; } }
+
+
+/* === 2026-12-20 V2 ULTRA-SCANNABLE AIRY REFINEMENT === */
+.lx-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.lx-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #dff5ff;
+  background: rgba(34, 225, 255, 0.09);
+  border: 1px solid rgba(34, 225, 255, 0.28);
+}
+.lx-note-mini {
+  margin: 16px 0 0;
+  font-size: 15.5px;
+  color: var(--lx-text-muted);
+}
+.lx-bars {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+.lx-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.lx-bar-top b {
+  font-size: 20px;
+  color: var(--lx-cyan, #22e1ff);
+}
+.lx-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.lx-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c5cff, #22e1ff);
+}
+.lx-step strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.35;
+  margin-top: 4px;
+}
+.lx-box h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+.lx-box p {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+.fd-quote-big {
+  margin: 18px 0 0;
+  padding: 16px 20px;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.panel > .card {
+  padding: 28px 26px;
+  margin-bottom: 20px;
+}
+@media (max-width: 600px) {
+  .panel > .card { padding: 20px 18px; }
+  .lx-pill { font-size: 14.5px; }
+}
+
 </style>
 <style>
 /* Orbitron (OFL, assets/fonts/Orbitron-OFL.txt), self-hosted: latin subset, variable wght 700-900 */
@@ -1171,6 +1634,12 @@
 </style>
 </head>
 <body>
+
+<div class="top-tools" role="region" aria-label="Language and text size">
+  <button type="button" class="tool-pill" id="langToggle" aria-label="Switch language Hebrew / Russian">Русский</button>
+  <button type="button" class="tool-pill" id="textSizeToggle" aria-pressed="false" aria-label="Increase text size"><bdi dir="ltr">A+</bdi></button>
+</div>
+
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
 <div id="scrollProgress" aria-hidden="true"><i></i></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
@@ -1445,21 +1914,118 @@
 </g></svg></div>
     </div>
     <h1 class="brand-wordmark" id="brandWordmark" role="button" tabindex="0" aria-label="LEVElXp"><span class="wm-leve"><span class="wm-ch" style="--i:0">L</span><span class="wm-ch" style="--i:1">E</span><span class="wm-ch" style="--i:2">V</span><span class="wm-ch" style="--i:3">E</span><span class="wm-ch wm-l-soft" style="--i:4">l</span></span><span class="wm-xp"><span class="wm-ch" style="--i:5">X</span><span class="wm-ch" style="--i:6">p</span></span></h1>
-    <p class="tagline">ה-RPG שהשכונה האמיתית שלך היא המפה שלו.<span class="tag-sub">לימוד, תנועה, יצירה ועזרה לאחרים הופכים למשימות, XP ורמות. משחק שמוציא בני נוער החוצה, לא שואב אותם פנימה.</span></p>
-    <span class="badge-dev"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg>בפיתוח · טרם הושק</span>
-    <button type="button" class="dk-open" id="dkOpen" aria-haspopup="dialog"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-deck"/></svg><span>מצגת מלאה · 7 שקפים</span><svg class="lx-ico dk-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="tagline">
+      <span class="lang-he">משחק שבו אתגרים אמיתיים בחיים מפתחים את העולם הדיגיטלי שלך.<span class="tag-sub">לא במקום המציאות, אלא בשבילה.</span></span>
+      <span class="lang-ru">Игра, где реальные вызовы в жизни прокачивают твой цифровой мир.<span class="tag-sub">Не вместо реальности, а ради неё.</span></span>
+    </p>
+    <span class="badge-dev"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg><span class="lang-he">בפיתוח · טרם הושק</span><span class="lang-ru">В разработке · до запуска</span></span>
+    <button type="button" class="dk-open" id="dkOpen" aria-haspopup="dialog"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-deck"/></svg><span><span class="lang-he">מצגת מלאה · 7 שקפים</span><span class="lang-ru">Полная презентация · 7 слайдов</span></span><svg class="lx-ico dk-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="ניווט">
-    <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>המשחק</span></button>
-    <button class="tab hot" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" data-tab="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg><span>הדגמה</span></button>
-    <button class="tab" role="tab" id="tab-partners" aria-controls="panel-partners" aria-selected="false" data-tab="partners"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg><span>מימון</span></button>
-    <button class="tab" role="tab" id="tab-updates" aria-controls="panel-updates" aria-selected="false" data-tab="updates"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg><span>עדכונים</span></button>
-    <button class="tab" role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" data-tab="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg><span>הצעה</span></button>
+  <nav class="tabs" role="tablist" aria-label="ניווט ראשי">
+    <button class="tab" role="tab" id="tab-about" data-tab="about" aria-selected="true" aria-controls="panel-about">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>
+      <span class="lang-he">הרעיון</span><span class="lang-ru">Идея LEVEX</span>
+    </button>
+    <button class="tab" role="tab" id="tab-plan" data-tab="plan" aria-selected="false" aria-controls="panel-plan">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>
+      <span class="lang-he">תוכנית עסקית</span><span class="lang-ru">Бизнес-план</span>
+    </button>
+    <button class="tab" role="tab" id="tab-founder" data-tab="founder" aria-selected="false" aria-controls="panel-founder">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>
+      <span class="lang-he">על ליה</span><span class="lang-ru">О Лие</span>
+    </button>
+    <button class="tab" role="tab" id="tab-partners" data-tab="partners" aria-selected="false" aria-controls="panel-partners">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg>
+      <span class="lang-he">שותפים</span><span class="lang-ru">Партнёрам</span>
+    </button>
+    <button class="tab" role="tab" id="tab-sim" data-tab="sim" aria-selected="false" aria-controls="panel-sim">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg>
+      <span class="lang-he">הדגמה</span><span class="lang-ru">Демо</span>
+    </button>
+    <button class="tab" role="tab" id="tab-form" data-tab="form" aria-selected="false" aria-controls="panel-form">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+      <span class="lang-he">שלחו הצעה</span><span class="lang-ru">Связаться</span>
+    </button>
   </nav>
 
   <!-- ABOUT -->
   <section class="panel active" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+
+    <div class="card" id="levexIdea">
+      <div class="lang-he">
+        <span class="lx-eyebrow">הרעיון</span>
+        <h2>מה זה LEVEX?</h2>
+        <p class="lx-lead">מערכת אתגרים אמיתיים בחיים שמשאירה את האדם בשליטה גם בעידן ה-AI.</p>
+        <div class="lx-formula">
+          <div class="lx-step"><span>01</span><strong>מוטיבציה במשחק</strong></div>
+          <div class="lx-step"><span>02</span><strong>פעולה במציאות</strong></div>
+          <div class="lx-step"><span>03</span><strong>אימות אמיתי</strong></div>
+          <div class="lx-step"><span>04</span><strong>מיומנות והתקדמות</strong></div>
+        </div>
+        <div class="lx-pills-row">
+          <span class="lx-pill">הוכחה לפני פרס</span>
+          <span class="lx-pill">מערכת פשוטה וברורה</span>
+          <span class="lx-pill">בטיחות לפני הכל</span>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Идея</span>
+        <h2>Что такое LEVEX?</h2>
+        <p class="lx-lead">Система реальных вызовов, которая оставляет человека автором своей жизни в эпоху ИИ.</p>
+        <div class="lx-formula">
+          <div class="lx-step"><span>01</span><strong>Мотивация в игре</strong></div>
+          <div class="lx-step"><span>02</span><strong>Действие в жизни</strong></div>
+          <div class="lx-step"><span>03</span><strong>Подтверждение</strong></div>
+          <div class="lx-step"><span>04</span><strong>Навык и прогресс</strong></div>
+        </div>
+        <div class="lx-pills-row">
+          <span class="lx-pill">Доказательство до награды</span>
+          <span class="lx-pill">Понятная система</span>
+          <span class="lx-pill">Безопасность прежде всего</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card lx-qa-card" id="domesClarity">
+      <div class="lang-he">
+        <span class="lx-eyebrow">הבהרה חשובה</span>
+        <h2>כיפות דיגיטליות, לא בנייה פיזית</h2>
+        <div class="lx-grid-3">
+          <div class="lx-box">
+            <h3>כיפות = מסך בלבד</h3>
+            <p>עולם דיגיטלי במשחק. 0 היתרי בנייה, 0 עלויות שטח.</p>
+          </div>
+          <div class="lx-box">
+            <h3>איפה במציאות?</h3>
+            <p>מקומות שכבר קיימים: מתנ״ס, בית ספר ופנימייה.</p>
+          </div>
+          <div class="lx-box">
+            <h3>סוגי אתגרים</h3>
+            <p>אישיים, קבוצתיים וקהילתיים.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Важное уточнение</span>
+        <h2>Купола на экране, не стройка</h2>
+        <div class="lx-grid-3">
+          <div class="lx-box">
+            <h3>Купола = цифровой мир</h3>
+            <p>Визуал внутри игры. 0 разрешений, 0 затрат на землю.</p>
+          </div>
+          <div class="lx-box">
+            <h3>Где в реале?</h3>
+            <p>Уже существующие места: матнас, школа, пнимия.</p>
+          </div>
+          <div class="lx-box">
+            <h3>Формат вызовов</h3>
+            <p>Личные, групповые и общинные.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="card vp-card" id="visualPreview">
       <div class="vp-head">
         <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>הצצה לעולם המשחק</h2>
@@ -1485,19 +2051,7 @@
       </div>
       <p class="vp-note">תמונות המסומנות «צילום אמיתי מהשטח» צולמו בכיפות הקיימות. הוויזואלים והקונספטים מסומנים במפורש: הם מראים כיוון וחזון, לא מצב קיים ולא צילומי מסך מהמשחק.</p>
     </div>
-    <div class="vp-lb" id="vpLb" role="dialog" aria-modal="true" aria-label="תצוגה מקדימה במסך מלא" aria-hidden="true">
-      <button type="button" class="vp-lb-x" id="vpLbX" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="vp-lb-media" id="vpLbMedia"></div>
-      <div class="vp-lb-cap" id="vpLbCap"></div>
-    </div>
 
-    <div class="card">
-      <h2>מה זה <bdi>LEVEXp</bdi>?</h2>
-      <p><bdi>LEVEXp</bdi> הוא RPG שיוצא מהמסך. כל מה שבני נוער עושים באמת — לומדים, זזים, יוצרים ועוזרים לשכן — הופך למשימה, ל-XP, לפריטים ולמיומנויות.</p>
-      <p class="muted">במקום עוד אפליקציה שאוכלת זמן מסך, <bdi>LEVEXp</bdi> מדברת בשפה שהם כבר מכירים, שפת המשחק, כדי לעזור להם לסדר את החיים, להציב מטרות ולהתמיד בהן.</p>
-      <button class="btn cta-sim has-ico" data-goto="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>להדגמה · 30 שניות</button>
-    </div>
-    <!-- concept art block: three AI-generated illustrations, labelled as concept art. Hebrew text is a draft for review. -->
     <div class="card concept-life" id="conceptLife">
       <p class="cl-badge-top"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>איורי קונספט · לא צילומי מסך מהמשחק</p>
       <h2>הרעיון: פעולה אמיתית בחיים מדליקה כיפה במשחק</h2>
@@ -1521,78 +2075,7 @@
       </div>
       <p class="muted small cl-note">האיורים נוצרו בעזרת בינה מלאכותית ואינם מציגים ילדים אמיתיים. הם מראים את הרעיון, לא את המשחק כפי שהוא נראה היום.</p>
     </div>
-    <script>
-    /* concept-life strip: keyboard focus + region label only while it scrolls (below 520px) */
-    (function () {
-      var g = document.getElementById("clGrid");
-      if (!g || !window.matchMedia) return;
-      var mq = window.matchMedia("(max-width: 519px)");
-      function sync() {
-        if (mq.matches) {
-          g.setAttribute("tabindex", "0");
-          g.setAttribute("role", "region");
-          g.setAttribute("aria-label", "שלושה איורי קונספט שנוצרו בעזרת בינה מלאכותית, אפשר לגלול הצידה");
-        } else {
-          g.removeAttribute("tabindex");
-          g.removeAttribute("role");
-          g.removeAttribute("aria-label");
-        }
-      }
-      sync();
-      if (mq.addEventListener) mq.addEventListener("change", sync); else if (mq.addListener) mq.addListener(sync);
-    })();
-    </script>
-    <div class="card">
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת השכונה</h3>
-      <p class="muted small">כל מקום במפה הוא תחום בחיים האמיתיים.</p>
-      <div class="places">
-        <div class="place" style="--c:#ff7a45"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>בית</span></div>
-        <div class="place" style="--c:#38bdf8"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span>מרכז לימוד</span></div>
-        <div class="place" style="--c:#2ef2c4"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg><span>פארק קהילתי</span></div>
-        <div class="place" style="--c:#ffc23d"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg><span>סדנת היצירה</span></div>
-        <div class="place" style="--c:#b47bff"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-hub"/></svg><span>מרכז LEVEXp</span></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg>משימות ותוכנית יומית</h3>
-      <ul class="clean muted">
-        <li>מסך «היום»: משימות לכל יום ותוכנית יומית ברורה.</li>
-        <li>משימות מכל מקום במפה, משימות «בלי מקום» (קריירה, כספים, קשרים) ומשימות אישיות.</li>
-        <li>מתחילים בטיימר או בספירת צעדים, ובסוף שאלה קצרה: «איך היה?»</li>
-        <li>יומן שבועי שמראה איך ההתמדה נבנית.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg>עוזר AI</h3>
-      <p class="muted">הרובוט העוזר מלווה את מי שמשחק לאורך המפה ושמח אחרי כל משימה שסומנה.</p>
-    </div>
-    <div class="card">
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg>שמונה תחומי חיים, מפה אחת</h3>
-      <div class="chips">
-        <span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>בריאות</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-mind"/></svg>חשיבה</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>עבודה וקריירה</span>
-        <span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg>כספים</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>קשרים</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-brush"/></svg>יצירה</span>
-        <span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>רוח</span><span class="chip"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg>קהילה</span>
-      </div>
-    </div>
-    <div class="card has-guide">
-      <span class="guide-wrap" aria-hidden="true"><img class="guide-img" src="assets/guide-wait.svg" width="96" height="96" alt="" loading="lazy" decoding="async"></span>
-      <h3><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg>סטטוס: בפיתוח, טרם&nbsp;הושק</h3>
-      <p class="muted">המשחק בפיתוח וטרם הושק, והוא אינו פתוח לציבור. אפשר להצטרף: שותפים מוקדמים מעצבים את המוצר מהיום הראשון.</p>
-      <button class="linkbtn" data-goto="form">רוצים להצטרף? שלחו הצעה ←</button>
-    </div>
-    <div class="card founder" id="founderCard">
-      <div class="fd-eyebrow">FUTURE EQUAL FOR ALL</div>
-      <h3>מהסיפור האישי אל חזון העתיד</h3>
-      <p class="fd-by"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>ליה חרנס · מייסדת <bdi>LEVEX</bdi></p>
-      <blockquote class="fd-quote">«העבר לא חייב לקבוע את העתיד. תמיכה מערכתית נכונה פותחת מסלול חדש — ובעידן ה-AI, המטרה שלנו היא שכל נער ונערה יישארו היוצרים של החיים שלהם.»</blockquote>
-      <ol class="fd-steps" aria-label="ארבעה שלבים בדרך">
-        <li><span class="fd-n">01</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span><b>פנימייה</b><small>עצמאות ומשמעת</small></li>
-        <li><span class="fd-n">02</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></span><b>קידום נוער</b><small>מנטורים וערך עצמי</small></li>
-        <li><span class="fd-n">03</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><b>צה״ל</b><small>צוות וחוויית משתמש</small></li>
-        <li><span class="fd-n">04</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-brush"/></svg></span><b>עיצוב וטכנולוגיה</b><small>מיתוג ומערכת</small></li>
-      </ol>
-      <p class="fd-flow">פעולה אמיתית ← הוכחה ← מיומנות ← התקדמות</p>
-    </div>
+
     <div class="card share-strip">
       <div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></div>
       <div class="share-txt">
@@ -1607,29 +2090,192 @@
 
   </section>
 
+  <section class="panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
 
-  <!-- SIMULATOR -->
-  <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim">
-    <div class="sim-head">
-      <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>לנסות יום אחד ב-<bdi>LEVEXp</bdi></h2>
-      <p class="muted small">זו הדגמה קצרה של המשחק. המשחק עדיין בפיתוח וטרם הושק.</p>
-      <p class="muted small">ליה היא מייסדת <bdi>LEVEXp</bdi> מישראל. המוטו של <bdi>LEVEXp</bdi> הוא <bdi>FUTURE EQUAL FOR ALL</bdi>.</p>
-      <p class="muted small">כאן אפשר לראות את פרופיל ההדגמה של המייסדת. זה לא חשבון אמיתי: אין כאן כניסה ואין סיסמה. ההתקדמות בהדגמה נשמרת בדפדפן במכשיר שלכם, ואנחנו ב-<bdi>LEVEXp</bdi> לא רואים אותה. אם מנקים את נתוני הדפדפן, היא נמחקת.</p>
+    <div class="card" id="businessPlan">
+      <div class="lang-he">
+        <span class="lx-eyebrow">תוכנית עסקית · שוק וצורך בישראל</span>
+        <h2>למה עכשיו? המספרים</h2>
+        <div class="lx-grid-4">
+          <div class="lx-stat"><b>+2M</b><span>ילדים ונוער בישראל</span></div>
+          <div class="lx-stat"><b>860K</b><span>חיים בתנאי עוני</span></div>
+          <div class="lx-stat"><b>330K</b><span>במצבי סיכון ומצוקה</span></div>
+          <div class="lx-stat"><b>26K</b><span>מחוץ לכל מסגרת</span></div>
+        </div>
+        <p class="lx-note-mini">סטטוס: שלב פיתוח ואבטיפוס. תוכנית עבודה לפני השקה מסחרית.</p>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Бизнес-план · рынок в Израиле</span>
+        <h2>Зачем это сейчас? Цифры</h2>
+        <div class="lx-grid-4">
+          <div class="lx-stat"><b>+2M</b><span>детей и подростков в Израиле</span></div>
+          <div class="lx-stat"><b>860K</b><span>живут за чертой бедности</span></div>
+          <div class="lx-stat"><b>330K</b><span>в группе риска</span></div>
+          <div class="lx-stat"><b>26K</b><span>вне образовательных рамок</span></div>
+        </div>
+        <p class="lx-note-mini">Статус: этап разработки и прототипа. Рабочий план до запуска.</p>
+      </div>
     </div>
+
     <div class="card">
-      <a class="btn has-ico" id="simEntry" href="game/sim.html"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>לפתוח את ההדגמה ←</a>
-      <a class="btn secondary has-ico" id="simEntryLia" href="game/sim.html#lia"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>פרופיל הדגמה של המייסדת ←</a>
+      <div class="lang-he">
+        <span class="lx-eyebrow">מודל והכנסות</span>
+        <h2>איך LEVEX עובד ומקיים את עצמו</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box"><h3>1. שותפויות במסגרות</h3><p>חיבור למתנ״סים, בתי ספר ופנימיות קיימות.</p></div>
+          <div class="lx-box"><h3>2. חסויות לאתגרים</h3><p>עסקים מתגמלים הישגים מאומתים במציאות.</p></div>
+          <div class="lx-box"><h3>3. קרן חברתית</h3><p>גישה חינמית לנוער בסיכון.</p></div>
+          <div class="lx-box"><h3>4. מסלולי B2G ו-B2B</h3><p>תוכניות לרשויות מקומיות וארגונים.</p></div>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Модель и доходы</span>
+        <h2>Как LEVEX зарабатывает и растёт</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box"><h3>1. Партнёрства с площадками</h3><p>Интеграция в матнасы, школы и пнимиёт.</p></div>
+          <div class="lx-box"><h3>2. Спонсорство вызовов</h3><p>Бренды награждают за подтверждённые шаги.</p></div>
+          <div class="lx-box"><h3>3. Социальный фонд</h3><p>Бесплатный доступ для подростков в зоне риска.</p></div>
+          <div class="lx-box"><h3>4. B2G и B2B</h3><p>Программы для муниципалитетов и компаний.</p></div>
+        </div>
+      </div>
     </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow">תקציב לשנתיים</span>
+        <h2>חלוקת משאבים</h2>
+        <div class="lx-bars">
+          <div class="lx-bar-row"><div class="lx-bar-top"><span>פיתוח טכנולוגי ומוצר</span><b>40%</b></div><div class="lx-bar-track"><i style="width:40%"></i></div></div>
+          <div class="lx-bar-row"><div class="lx-bar-top"><span>תוכן, אתגרים וקהילה</span><b>30%</b></div><div class="lx-bar-track"><i style="width:30%"></i></div></div>
+          <div class="lx-bar-row"><div class="lx-bar-top"><span>שיווק ושותפויות</span><b>20%</b></div><div class="lx-bar-track"><i style="width:20%"></i></div></div>
+          <div class="lx-bar-row"><div class="lx-bar-top"><span>תפעול ורזרבה</span><b>10%</b></div><div class="lx-bar-track"><i style="width:10%"></i></div></div>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Бюджет на 2 года</span>
+        <h2>Распределение ресурсов</h2>
+        <div class="lx-bars">
+          <div class="lx-bar-row"><div class="lx-bar-top"><span>Разработка и продукт</span><b>40%</b></div><div class="lx-bar-track"><i style="width:40%"></i></div></div>
+          <div class="lx-bar-row"><div class="lx-bar-top"><span>Контент, вызовы и комьюнити</span><b>30%</b></div><div class="lx-bar-track"><i style="width:30%"></i></div></div>
+          <div class="lx-bar-row"><div class="lx-bar-top"><span>Маркетинг и партнёрства</span><b>20%</b></div><div class="lx-bar-track"><i style="width:20%"></i></div></div>
+          <div class="lx-bar-row"><div class="lx-bar-top"><span>Операционка и резерв</span><b>10%</b></div><div class="lx-bar-track"><i style="width:10%"></i></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow">שלבים</span>
+        <h2>מפת דרכים</h2>
+        <div class="lx-formula">
+          <div class="lx-step"><span>01</span><strong>אבטיפוס ושיטת אתגרים</strong></div>
+          <div class="lx-step"><span>02</span><strong>פיילוט סגור במתנ״ס / פנימייה</strong></div>
+          <div class="lx-step"><span>03</span><strong>שותפים וחסויות ראשונות</strong></div>
+          <div class="lx-step"><span>04</span><strong>התרחבות לרשויות ובתי ספר</strong></div>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Этапы</span>
+        <h2>Дорожная карта</h2>
+        <div class="lx-formula">
+          <div class="lx-step"><span>01</span><strong>Прототип и система вызовов</strong></div>
+          <div class="lx-step"><span>02</span><strong>Пилот в матнасе / пнимие</strong></div>
+          <div class="lx-step"><span>03</span><strong>Первые партнёры и спонсоры</strong></div>
+          <div class="lx-step"><span>04</span><strong>Выход на школы и города</strong></div>
+        </div>
+      </div>
+    </div>
+
   </section>
 
-  <!-- PARTNERS -->
+  <section class="panel" id="panel-founder" role="tabpanel" aria-labelledby="tab-founder">
+
+    <div class="card" id="founderCard">
+      <div class="lang-he">
+        <div class="fd-hero">
+          <div class="fd-monogram" aria-hidden="true">LH</div>
+          <div class="fd-hero-txt">
+            <span class="lx-eyebrow">מייסדת LEVEX</span>
+            <h2>ליה חרנס (Lia Kharnas)</h2>
+            <p class="fd-hero-role">מעצבת גרפית, צלמת ויוצרת למידה אינטראקטיבית</p>
+          </div>
+        </div>
+        <p class="fd-quote-big">גדלתי בלי גב מוכן. אני בונה את LEVEX כדי שלכל נער תהיה דרך אמיתית לצמוח.</p>
+      </div>
+      <div class="lang-ru">
+        <div class="fd-hero">
+          <div class="fd-monogram" aria-hidden="true">LH</div>
+          <div class="fd-hero-txt">
+            <span class="lx-eyebrow">Основательница LEVEX</span>
+            <h2>Лия Хэрнас (Lia Kharnas)</h2>
+            <p class="fd-hero-role">Графический дизайнер, фотограф, интерактивное обучение</p>
+          </div>
+        </div>
+        <p class="fd-quote-big">Я выросла без готовой опоры. Делаю LEVEX, чтобы у каждого подростка был реальный путь роста.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow">הדרך שלי</span>
+        <h2>4 תחנות אמיתיות</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box"><h3>פנימיית יוהנה ז׳בוטינסקי</h3><p>חיים במערכת מבפנים.</p></div>
+          <div class="lx-box"><h3>«קידום נוער» ו«צעירים לקראת שירות»</h3><p>ליווי נוער במציאות, לא בתיאוריה.</p></div>
+          <div class="lx-box"><h3>שירות מלא בצה״ל (פל״א)</h3><p>פיתוח לומדות ותוכן אינטראקטיבי.</p></div>
+          <div class="lx-box"><h3>עיצוב גרפי וצילום (2021)</h3><p>מוצר, ויזואל וחוויית משתמש בידיים שלי.</p></div>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Мой путь</span>
+        <h2>4 реальных факта</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box"><h3>Интернат Йоана Жаботински</h3><p>Знаю систему изнутри.</p></div>
+          <div class="lx-box"><h3>«Кидум Ноар» и «Молодёжь перед службой»</h3><p>Опыт программ поддержки в реале.</p></div>
+          <div class="lx-box"><h3>Полная служба в ЦАХАЛ (פל״א)</h3><p>Разработка интерактивного обучения.</p></div>
+          <div class="lx-box"><h3>Графический дизайн и фото (2021)</h3><p>Продукт, визуал и UX в своих руках.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow">אמון ויכולת ביצוע</span>
+        <h2>למה אצליח להחזיק את הפרויקט</h2>
+        <div class="lx-grid-3">
+          <div class="lx-box"><h3>מכירה את הקהל</h3><p>עברתי את הדרך הזו בעצמי.</p></div>
+          <div class="lx-box"><h3>מבצעת בפועל</h3><p>שירות מלא, מקצוע ואבטיפוס חי.</p></div>
+          <div class="lx-box"><h3>שקיפות מלאה</h3><p>פיילוט מדוד לפני התרחבות.</p></div>
+        </div>
+        <div class="lx-actions-row">
+          <button type="button" class="lx-btn-secondary" data-goto="form">בואו נדבר על שותפות</button>
+          <button type="button" class="lx-btn-secondary" data-goto="plan">לתוכנית העסקית</button>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Почему можно доверять</span>
+        <h2>Почему я удержу этот проект</h2>
+        <div class="lx-grid-3">
+          <div class="lx-box"><h3>Знаю аудиторию лично</h3><p>Прошла этот путь сама.</p></div>
+          <div class="lx-box"><h3>Довожу до результата</h3><p>Полная служба, профессия и живой прототип.</p></div>
+          <div class="lx-box"><h3>Полная прозрачность</h3><p>Измеримый пилот до масштабирования.</p></div>
+        </div>
+        <div class="lx-actions-row">
+          <button type="button" class="lx-btn-secondary" data-goto="form">Обсудить партнёрство</button>
+          <button type="button" class="lx-btn-secondary" data-goto="plan">Смотреть бизнес-план</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
   <section class="panel" id="panel-partners" role="tabpanel" aria-labelledby="tab-partners">
     <h2>שותפים ומימון</h2>
     <p class="muted">מחפשים שותפים שיבנו איתנו משחק שבו זמן מסך הופך לזמן צמיחה. ככה שיתוף פעולה יכול להיראות:</p>
 
     <div class="subhead"><span>חבילות לשותפים</span><em class="pill-model">מודל לדוגמה · בשלבי עיצוב</em></div>
     <div class="card pkg" style="--c:#d26bff">
-      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי — כמו «שבוע של עזרה לשכנים» או «אתגר קריאה».</p></div></div>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי, כמו «שבוע של עזרה לשכנים» או «אתגר קריאה».</p></div></div>
       <ul class="clean small"><li>פריטים ותגים ממותגים לשחקנים שמשלימים את האתגר</li><li>דוח השפעה: כמה משימות הושלמו ובאילו תחומים</li><li>בלי פרסומות פולשניות. החסות היא חלק מהחוויה</li></ul>
       <button class="linkbtn" data-goto="form" data-type="sponsor">לחסות אתגר ←</button>
     </div>
@@ -1653,7 +2299,7 @@
       <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><div><h3>Pre-seed / אנג׳לים</h3><p class="muted small">מימון לבניית ה-MVP.</p></div></div>
       <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg></span><div><h3>מענקים ומימון אימפקט</h3><p class="muted small">מסלולים של הרשות לחדשנות, קרנות אימפקט ופילנתרופיה בתחומי חינוך ונוער. מסלולים שנשמח לפנות אליהם יחד עם שותפים.</p></div></div>
       <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></span><div><h3>שותפים אסטרטגיים</h3><p class="muted small">ליווי מקצועי, ייעוץ משפטי ופרטיות, קהילות נוער, תוכן והפצה. ידע וזמן שווים לנו לא פחות מכסף.</p></div></div>
-      <p class="note">החבילות והמספרים בעמוד הם מודל לדוגמה בשלבי עיצוב — לא הכנסות, לא חוזים ולא התחייבויות.</p>
+      <p class="note">החבילות והמספרים בעמוד הם מודל לדוגמה בשלבי עיצוב: לא הכנסות, לא חוזים ולא התחייבויות.</p>
     </div>
 
     <div class="subhead"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>מחשבון פיילוט</span><em class="pill-model">הערכה להדגמה · מודל פיילוט</em></div>
@@ -1691,44 +2337,6 @@
   </section>
 
   <!-- UPDATES -->
-  <section class="panel" id="panel-updates" role="tabpanel" aria-labelledby="tab-updates">
-    <h2>עדכונים</h2>
-    <div class="card roadmap-card">
-      <div class="subhead" style="margin-top:0"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת דרכים</span><em class="pill-model">כיוון עבודה · ללא תאריכים</em></div>
-      <ol class="roadmap" id="roadmap">
-        <li class="rm done">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 1 · הושלם</span><span class="rm-t">חזון ומיתוג</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>הגדרנו את החזון: RPG שמחובר לחיים האמיתיים, שבו כל משימה אמיתית מקדמת רמה. ובנינו את הזהות של <bdi>LEVEXp</bdi>: לוגו, צבעים ושפה חזותית.</p></div></div>
-        </li>
-        <li class="rm active">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-core"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 2 · אנחנו כאן</span><span class="rm-t">MVP וחלון ראווה לשותפים</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>בונים גרסה ראשונה למשחק לשחקן יחיד ואת חלון הראווה הזה: הדגמה אינטראקטיבית וערוץ שותפים. זה הזמן להשפיע על המוצר.</p></div></div>
-        </li>
-        <li class="rm next">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 3 · בהמשך</span><span class="rm-t">פיילוט מתוכנן</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>הפיילוט מתוכנן ועוד לא התחיל. המשחק בפיתוח וטרם הושק.</p></div></div>
-        </li>
-        <li class="rm next">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 4 · בהמשך</span><span class="rm-t">שותפים וצמיחה</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>הרחבה לפי תוצאות הפיילוט המתוכנן: אתגרים בחסות, מקומות ממותגים במפה ותגמולים בעולם האמיתי — עם בתי ספר, רשויות, מותגים ושותפים אסטרטגיים.</p></div></div>
-        </li>
-      </ol>
-    </div>
-    <div class="timeline">
-      <div class="card event">
-        <span class="tag">רשומה ראשונית · טיוטה</span>
-        <h3>ערוץ השותפים של LEVEXp נפתח</h3>
-        <p class="muted small">כאן מתפרסמים עדכוני פיתוח של <bdi>LEVEXp</bdi>. זו רשומת פתיחה.</p>
-      </div>
-      <div class="card event">
-        <span class="tag">מקום שמור לעדכון הבא</span>
-        <h3>העדכון הבא בדרך</h3>
-        <p class="muted small">עדכונים מתפרסמים בערוץ השותפים.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FORM -->
   <section class="panel" id="panel-form" role="tabpanel" aria-labelledby="tab-form">
     <div class="card" id="formCard">
       <h2>ספרו לנו מה בראש שלכם</h2>
@@ -1743,7 +2351,7 @@
 
         <label for="f-contact">איך אפשר ליצור איתכם קשר? <span class="req">*</span></label>
         <input id="f-contact" name="contact" type="text" maxlength="120" placeholder="טלפון, אימייל או @username בטלגרם">
-        <p class="err" data-err="contact">חסרה דרך ליצירת קשר — מספיקה אחת.</p>
+        <p class="err" data-err="contact">חסרה דרך ליצירת קשר, מספיקה אחת.</p>
 
         <label for="f-type">על מה נדבר? <span class="req">*</span></label>
         <select id="f-type" name="type">
@@ -1896,7 +2504,7 @@
     return [
       "הצעה לשיתוף פעולה · LEVEXp",
       "שם: " + d.name,
-      "ארגון / תפקיד: " + (d.org || "—"),
+      "ארגון / תפקיד: " + (d.org || "-"),
       "איש קשר: " + d.contact,
       "סוג: " + (TYPE_LABELS[d.type] || d.type),
       "פירוט: " + d.details
@@ -2527,7 +3135,7 @@
     { t: 'הכיפות במציאות', d: 'שתי כיפות קיימות בפארק בישראל.', badge: REAL, kind: 'real', ar: 16 / 9, img: P + 'real-domes-park.webp' },
     { t: 'חזון ההקמה', d: 'איך אותן שתי כיפות הופכות למתחם למידה, יצירה וקהילה חי.', badge: 'הדמיית קונספט', kind: 'concept', ar: 16 / 9, img: P + 'concept-hub-domes.webp' },
     { t: 'קמפוס LEVEXp', d: 'קמפוס מודולרי של כיפות: AI והנדסה, מדיה ותוכן, רובוטיקה ו-XR, ומסלול יזמים.', badge: 'חזון עתידי · קונספט', kind: 'concept', ar: 1280 / 1024, img: P + 'concept-campus-masterplan.webp' },
-    { t: 'מבפנים (לפני)', d: 'פנים הכיפה היום — חלל נקי.', badge: REAL, kind: 'real', ar: 3 / 4, img: P + 'real-dome-inside.webp' }
+    { t: 'מבפנים (לפני)', d: 'פנים הכיפה היום: חלל נקי.', badge: REAL, kind: 'real', ar: 3 / 4, img: P + 'real-dome-inside.webp' }
   ];
   var MAXH = 440;
   var stage = document.getElementById('vpStage');
@@ -2826,5 +3434,93 @@
   window.lxDeck = { open: open, close: close, go: go };
 })();
 </script>
+
+<script>
+(function initReadabilityAndLang() {
+  var root = document.documentElement;
+  var langBtn = document.getElementById("langToggle");
+  var sizeBtn = document.getElementById("textSizeToggle");
+
+  function applyLang(lang) {
+    lang = lang === "ru" ? "ru" : "he";
+    root.dataset.uiLang = lang;
+    root.lang = lang;
+    root.dir = lang === "he" ? "rtl" : "ltr";
+    if (langBtn) {
+      langBtn.textContent = lang === "he" ? "Русский" : "עברית";
+      langBtn.setAttribute("aria-label", lang === "he" ? "Переключить на русский" : "עבור לעברית");
+    }
+    try { localStorage.setItem("levex_ui_lang", lang); } catch (e) {}
+  }
+
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
+      applyLang(root.dataset.uiLang === "ru" ? "he" : "ru");
+    });
+  }
+
+  var params = new URLSearchParams(location.search);
+  var qLang = params.get("lang");
+  if (qLang === "ru" || qLang === "he") {
+    applyLang(qLang);
+  } else {
+    try {
+      var savedLang = localStorage.getItem("levex_ui_lang");
+      if (savedLang === "ru" || savedLang === "he") applyLang(savedLang);
+    } catch (e) {}
+  }
+
+  if (sizeBtn) {
+    sizeBtn.addEventListener("click", function () {
+      var isXl = root.dataset.textSize === "xl";
+      root.dataset.textSize = isXl ? "" : "xl";
+      sizeBtn.setAttribute("aria-pressed", isXl ? "false" : "true");
+      sizeBtn.innerHTML = isXl ? '<bdi dir="ltr">A+</bdi>' : '<bdi dir="ltr">A++</bdi>';
+    });
+  }
+
+  var hashMap = {
+    "#businessPlan": "plan",
+    "#plan": "plan",
+    "#roadmap": "plan",
+    "#founderCard": "founder",
+    "#founder": "founder",
+    "#domesClarity": "about",
+    "#levexIdea": "about",
+    "#conceptLife": "about",
+    "#pilotCalc": "partners",
+    "#partners": "partners",
+    "#proposalForm": "form",
+    "#form": "form",
+    "#sim": "sim"
+  };
+
+  function activateTab(tabName) {
+    var tabs = document.querySelectorAll('.tab[data-tab]');
+    var panels = document.querySelectorAll('.panel');
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t.dataset.tab === tabName ? "true" : "false");
+    });
+    panels.forEach(function (pan) {
+      pan.classList.toggle("active", pan.id === "panel-" + tabName);
+    });
+  }
+
+  function routeLocation() {
+    var qTab = params.get("tab");
+    var h = location.hash;
+    var tabName = (qTab && document.getElementById("panel-" + qTab)) ? qTab : (hashMap[h] || null);
+    if (tabName) activateTab(tabName);
+    if (h) {
+      var target = document.querySelector(h);
+      if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  }
+
+  routeLocation();
+  window.addEventListener("hashchange", routeLocation);
+})();
+</script>
+
 </body>
 </html>
