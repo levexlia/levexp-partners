@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-ui-lang="he">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,10 +20,10 @@
       if (ao && ao.length) { for (var i = 0; i < ao.length; i++) if (tgOrigin.test(ao[i])) inTg = true; }
       else if (tgOrigin.test(document.referrer || '')) inTg = true;
     }
-    if (!inTg && window.sessionStorage && sessionStorage.getItem('__telegram__initParams')) inTg = true; /* reload inside Telegram: params kept by telegram-web-app.js */
+  if (inTg) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><' + '/script>');
   } catch (e) {}
   window.__lxInTg = inTg;
-  if (inTg) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
+  if (inTg) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><' + '/script>');
 })();
 </script>
 <style>
@@ -1157,6 +1157,385 @@
     .cl-item figcaption span { font-size: 13.5px; }
   }
   @media (min-width: 520px) and (max-width: 559px) { .cl-tag { white-space: normal; } }
+
+/* === 2026-12-20 READABILITY, EXPANDED LAYOUT, BILINGUAL & NEW SECTIONS === */
+:root {
+  --lx-text: #f5f8ff;
+  --lx-text-2: #d2def7;
+  --lx-text-muted: #b3c5ea;
+}
+html[data-text-size="xl"] body { font-size: 21px; }
+html[data-ui-lang="he"] .lang-ru { display: none !important; }
+html[data-ui-lang="ru"] .lang-he { display: none !important; }
+
+body {
+  font-size: 19px;
+  line-height: 1.72;
+}
+.wrap {
+  max-width: 960px;
+  padding-inline: 22px;
+}
+@media (max-width: 600px) {
+  body { font-size: 18px; line-height: 1.65; }
+  .wrap { padding-inline: 14px; }
+}
+
+/* Top accessibility & language bar */
+body > .top-tools:not(#fxCanvas) {
+  position: fixed !important;
+  top: 12px;
+  right: 14px;
+  left: auto;
+  z-index: 60;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tool-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(127, 243, 255, .45);
+  background: rgba(10, 16, 48, .92);
+  color: #f5f8ff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .4);
+  transition: transform .15s, border-color .2s, background .2s;
+}
+.tool-pill:hover, .tool-pill:focus-visible {
+  border-color: var(--lx-cyan);
+  background: rgba(18, 28, 78, .96);
+  outline: none;
+}
+.tool-pill[aria-pressed="true"] {
+  border-color: var(--lx-gold);
+  color: var(--lx-gold);
+}
+
+/* Hero enlarged & clearer */
+.hero { padding: 48px 8px 26px; }
+.tagline {
+  font-size: 21px;
+  line-height: 1.55;
+  color: #eef4ff;
+  max-width: 680px;
+  margin: 12px auto 0;
+  font-weight: 600;
+}
+.tagline .tag-sub {
+  font-size: 18px;
+  max-width: 58ch;
+  color: var(--lx-text-2);
+  margin-top: 10px;
+  line-height: 1.65;
+}
+.hero-badge, .hero-deck-btn {
+  font-size: 16px;
+  padding: 9px 18px;
+  min-height: 44px;
+}
+
+/* Navigation tabs: 6 clear, non-truncated, big tap targets */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 24px;
+  padding: 8px;
+  border-radius: 18px;
+}
+@media (max-width: 780px) {
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+@media (max-width: 460px) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tab {
+  min-height: 52px;
+  padding: 10px 8px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 13px;
+}
+.tab > span { overflow: visible; text-overflow: clip; white-space: normal; }
+
+/* Cards & Typography upgraded for effortless reading */
+.card {
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  border-radius: 22px;
+}
+@media (max-width: 600px) {
+  .card { padding: 20px 18px; margin-bottom: 18px; }
+}
+h2 { font-size: 29px; line-height: 1.28; margin: 4px 0 14px; color: #ffffff; }
+h3 { font-size: 22px; line-height: 1.35; margin: 0 0 10px; color: #ffffff; }
+@media (max-width: 600px) {
+  h2 { font-size: 24px; }
+  h3 { font-size: 20px; }
+}
+p, li { font-size: 19px; line-height: 1.72; color: var(--lx-text); }
+@media (max-width: 600px) {
+  p, li { font-size: 17.5px; line-height: 1.65; }
+}
+.muted { color: var(--lx-text-2); }
+.small, .note, .vp-note, .calc-note, .cl-note {
+  font-size: 15.5px !important;
+  line-height: 1.6 !important;
+  color: var(--lx-text-muted) !important;
+}
+.pill, .badge { font-size: 15px; padding: 6px 14px; }
+.btn, .cta-link { font-size: 18px; min-height: 48px; padding: 12px 22px; }
+label { font-size: 18px; }
+input, textarea, select { font-size: 18px !important; padding: 14px 16px !important; }
+.err { font-size: 15px; }
+.subhead { font-size: 20px; margin: 24px 0 12px; }
+.rm-k { font-size: 14px; }
+.rm-t { font-size: 19px; }
+.rm-detail p { font-size: 17px; line-height: 1.65; }
+.calc-label { font-size: 18px; }
+.calc-pill { font-size: 15.5px; min-height: 44px; padding: 8px 14px; }
+.calc-stat b { font-size: 26px; }
+.calc-stat span { font-size: 14.5px; }
+.vp-head h2 { font-size: 25px; }
+.vp-head .vp-hint { font-size: 15px; }
+.vp-cap b { font-size: 20px; }
+.vp-cap span { font-size: 16.5px; }
+.cl-tag { font-size: 14px !important; }
+.cl-item figcaption b { font-size: 18px !important; }
+.cl-item figcaption span { font-size: 16px !important; line-height: 1.55 !important; }
+
+/* New structured grids for Idea, Domes Q&A, Business Plan, Founder */
+.lx-eyebrow {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--lx-cyan-soft);
+  background: rgba(34, 225, 255, .12);
+  border: 1px solid rgba(34, 225, 255, .35);
+  border-radius: 999px;
+  padding: 5px 14px;
+  margin-bottom: 12px;
+}
+.lx-eyebrow.gold {
+  color: var(--lx-gold);
+  background: rgba(255, 210, 61, .12);
+  border-color: rgba(255, 210, 61, .4);
+}
+.lx-lead {
+  font-size: 21px;
+  line-height: 1.68;
+  color: #f5f8ff;
+  margin: 0 0 18px;
+}
+@media (max-width: 600px) { .lx-lead { font-size: 18.5px; } }
+
+.lx-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.lx-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.lx-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+@media (max-width: 780px) {
+  .lx-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lx-grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .lx-grid-2 { grid-template-columns: 1fr; }
+}
+
+.lx-box {
+  background: rgba(14, 24, 68, .72);
+  border: 1.5px solid rgba(127, 243, 255, .22);
+  border-radius: 16px;
+  padding: 20px;
+}
+.lx-box.accent-gold { border-color: rgba(255, 210, 61, .42); background: rgba(34, 28, 56, .62); }
+.lx-box.accent-violet { border-color: rgba(180, 123, 255, .42); background: rgba(24, 16, 62, .72); }
+.lx-box h3 { font-size: 20px; margin: 0 0 8px; color: #ffffff; }
+.lx-box p { font-size: 17.5px; line-height: 1.62; margin: 0; color: var(--lx-text-2); }
+
+.lx-formula {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+@media (max-width: 720px) { .lx-formula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 440px) { .lx-formula { grid-template-columns: 1fr; } }
+.lx-step {
+  background: linear-gradient(145deg, rgba(22, 34, 92, .85), rgba(10, 16, 48, .9));
+  border: 1.5px solid rgba(34, 225, 255, .32);
+  border-radius: 16px;
+  padding: 16px;
+}
+.lx-step-num {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--lx-cyan);
+  margin-bottom: 6px;
+}
+.lx-step b { display: block; font-size: 19px; color: #fff; margin-bottom: 4px; }
+.lx-step span { display: block; font-size: 16px; line-height: 1.5; color: var(--lx-text-2); }
+
+.lx-qa-card {
+  border: 2px solid rgba(34, 225, 255, .48);
+  background: linear-gradient(160deg, rgba(12, 26, 74, .92), rgba(10, 14, 44, .95));
+}
+.lx-qa-answer {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--lx-cyan-soft);
+  background: rgba(34, 225, 255, .1);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 14px 0 18px;
+  line-height: 1.6;
+}
+
+.lx-stat {
+  background: rgba(12, 20, 58, .85);
+  border: 1.5px solid rgba(180, 123, 255, .32);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+}
+.lx-stat b {
+  display: block;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--lx-cyan-soft);
+  line-height: 1.15;
+  direction: ltr;
+}
+.lx-stat span {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--lx-text-2);
+}
+
+.lx-bar-row { margin: 16px 0; }
+.lx-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.lx-bar-pct { color: var(--lx-cyan-soft); font-size: 20px; direction: ltr; }
+.lx-bar-track {
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  overflow: hidden;
+}
+.lx-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b47bff, #22e1ff);
+}
+
+.lx-list {
+  margin: 12px 0;
+  padding-inline-start: 24px;
+}
+.lx-list li { margin-bottom: 10px; }
+
+.lx-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.lx-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(127, 243, 255, .45);
+  background: rgba(12, 22, 64, .75);
+  color: #f5f8ff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.lx-btn-secondary:hover { border-color: var(--lx-cyan); background: rgba(20, 34, 92, .9); }
+
+/* Founder personal brand header */
+.fd-hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.fd-monogram {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  flex: 0 0 88px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #22e1ff);
+  box-shadow: 0 10px 30px rgba(34, 225, 255, .28);
+  letter-spacing: .04em;
+}
+.fd-hero-txt h2 { margin: 0 0 6px; }
+.fd-hero-role { font-size: 18px; font-weight: 700; color: var(--lx-gold); margin: 0; }
+.fd-quote-big {
+  margin: 18px 0 22px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  border-inline-start: 4px solid var(--lx-cyan);
+  background: rgba(34, 225, 255, .08);
+  font-size: 21px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: #ffffff;
+}
+@media (max-width: 600px) { .fd-quote-big { font-size: 18.5px; padding: 16px 18px; } }
+
 </style>
 <style>
 /* Orbitron (OFL, assets/fonts/Orbitron-OFL.txt), self-hosted: latin subset, variable wght 700-900 */
@@ -1171,6 +1550,12 @@
 </style>
 </head>
 <body>
+
+<div class="top-tools" role="region" aria-label="Language and text size">
+  <button type="button" class="tool-pill" id="langToggle" aria-label="Switch language Hebrew / Russian">Русский</button>
+  <button type="button" class="tool-pill" id="textSizeToggle" aria-pressed="false" aria-label="Increase text size"><bdi dir="ltr">A+</bdi></button>
+</div>
+
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
 <div id="scrollProgress" aria-hidden="true"><i></i></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
@@ -1445,21 +1830,132 @@
 </g></svg></div>
     </div>
     <h1 class="brand-wordmark" id="brandWordmark" role="button" tabindex="0" aria-label="LEVElXp"><span class="wm-leve"><span class="wm-ch" style="--i:0">L</span><span class="wm-ch" style="--i:1">E</span><span class="wm-ch" style="--i:2">V</span><span class="wm-ch" style="--i:3">E</span><span class="wm-ch wm-l-soft" style="--i:4">l</span></span><span class="wm-xp"><span class="wm-ch" style="--i:5">X</span><span class="wm-ch" style="--i:6">p</span></span></h1>
-    <p class="tagline">ה-RPG שהשכונה האמיתית שלך היא המפה שלו.<span class="tag-sub">לימוד, תנועה, יצירה ועזרה לאחרים הופכים למשימות, XP ורמות. משחק שמוציא בני נוער החוצה, לא שואב אותם פנימה.</span></p>
-    <span class="badge-dev"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg>בפיתוח · טרם הושק</span>
-    <button type="button" class="dk-open" id="dkOpen" aria-haspopup="dialog"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-deck"/></svg><span>מצגת מלאה · 7 שקפים</span><svg class="lx-ico dk-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="tagline">
+      <span class="lang-he">לא עוד משחק שמדביק למסך. מערכת של אתגרים אמיתיים בחיים שהופכים להתקדמות, מיומנויות והזדמנויות.<span class="tag-sub">שפה פשוטה, פעולה בעולם האמיתי וחיבור למקומות שכבר קיימים: מתנ״ס, בית ספר ופנימייה.</span></span>
+      <span class="lang-ru">Не очередная игра, которая приклеивает к экрану. Система реальных вызовов в жизни, которые превращаются в навыки, опыт и прогресс.<span class="tag-sub">Простым языком: действие в реальном мире и подключение к уже существующим местам (матнас, школа, пнимия).</span></span>
+    </p>
+    <span class="badge-dev"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-forge"/></svg><span class="lang-he">בפיתוח · טרם הושק</span><span class="lang-ru">В разработке · до запуска</span></span>
+    <button type="button" class="dk-open" id="dkOpen" aria-haspopup="dialog"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-deck"/></svg><span><span class="lang-he">מצגת מלאה · 7 שקפים</span><span class="lang-ru">Полная презентация · 7 слайдов</span></span><svg class="lx-ico dk-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="ניווט">
-    <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>המשחק</span></button>
-    <button class="tab hot" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" data-tab="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg><span>הדגמה</span></button>
-    <button class="tab" role="tab" id="tab-partners" aria-controls="panel-partners" aria-selected="false" data-tab="partners"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg><span>מימון</span></button>
-    <button class="tab" role="tab" id="tab-updates" aria-controls="panel-updates" aria-selected="false" data-tab="updates"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg><span>עדכונים</span></button>
-    <button class="tab" role="tab" id="tab-form" aria-controls="panel-form" aria-selected="false" data-tab="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg><span>הצעה</span></button>
+  <nav class="tabs" role="tablist" aria-label="ניווט ראשי">
+    <button class="tab" role="tab" id="tab-about" data-tab="about" aria-selected="true" aria-controls="panel-about">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>
+      <span class="lang-he">הרעיון</span><span class="lang-ru">Идея LEVEX</span>
+    </button>
+    <button class="tab" role="tab" id="tab-plan" data-tab="plan" aria-selected="false" aria-controls="panel-plan">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>
+      <span class="lang-he">תוכנית עסקית</span><span class="lang-ru">Бизнес-план</span>
+    </button>
+    <button class="tab" role="tab" id="tab-founder" data-tab="founder" aria-selected="false" aria-controls="panel-founder">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>
+      <span class="lang-he">על ליה</span><span class="lang-ru">О Лие</span>
+    </button>
+    <button class="tab" role="tab" id="tab-partners" data-tab="partners" aria-selected="false" aria-controls="panel-partners">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg>
+      <span class="lang-he">שותפים</span><span class="lang-ru">Партнёрам</span>
+    </button>
+    <button class="tab" role="tab" id="tab-sim" data-tab="sim" aria-selected="false" aria-controls="panel-sim">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg>
+      <span class="lang-he">הדגמה</span><span class="lang-ru">Демо</span>
+    </button>
+    <button class="tab" role="tab" id="tab-form" data-tab="form" aria-selected="false" aria-controls="panel-form">
+      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
+      <span class="lang-he">שלחו הצעה</span><span class="lang-ru">Связаться</span>
+    </button>
   </nav>
 
   <!-- ABOUT -->
   <section class="panel active" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+
+    <div class="card" id="levexIdea">
+      <div class="lang-he">
+        <span class="lx-eyebrow">LEVEX כרעיון · לא רק משחק</span>
+        <h2>מה זה LEVEX במילים פשוטות?</h2>
+        <p class="lx-lead">בעידן שבו בינה מלאכותית יכולה לעשות כמעט הכול במקומנו, קל מאוד להפוך לצופים מהצד במקום ליוצרים של החיים שלנו. LEVEX נולד כדי לשמור את האדם, ובמיוחד בני נוער, בעמדת הנהג של החיים שלהם.</p>
+        <p>זו לא עוד אפליקציה שמבזבזת זמן מסך, לא מערכת לימודית משעממת ולא בוט שעושה את העבודה במקומך. הטכנולוגיה כאן היא כלי עזר שמגן על הבחירה, האחריות והעשייה האמיתית של הנער והנערה.</p>
+        <div class="lx-formula">
+          <div class="lx-step"><span class="lx-step-num">01</span><b>מוטיבציה במשחק</b><span>בוחרים אתגר ברור שמתאים בדיוק למה שרוצים לחזק.</span></div>
+          <div class="lx-step"><span class="lx-step-num">02</span><b>פעולה בחיים</b><span>עושים צעד אמיתי מחוץ למסך: למידה, יצירה, ספורט או עזרה.</span></div>
+          <div class="lx-step"><span class="lx-step-num">03</span><b>הוכחה אמיתית</b><span>מתעדים או מאשרים את העשייה, לא רק לוחצים «סיימתי».</span></div>
+          <div class="lx-step"><span class="lx-step-num">04</span><b>מיומנות והתקדמות</b><span>צוברים ניסיון אמיתי בחיים שמתבטא גם בהתקדמות במשחק.</span></div>
+        </div>
+        <div class="lx-grid-3">
+          <div class="lx-box"><h3>הוכחה לפני פרס</h3><p>מתגמלים התפתחות אמיתית ותוצאה בשטח, לא לחיצות ריקות.</p></div>
+          <div class="lx-box"><h3>מערכת ברורה ופשוטה</h3><p>בלי מילים מסובכות: הילד, ההורה והמדריך מבינים מיד מה עושים ולמה.</p></div>
+          <div class="lx-box"><h3>בטיחות לפני הכול</h3><p>פרטיות קטינים ואישור מבוגר קודמים לכל פיצ׳ר או צמיחה.</p></div>
+        </div>
+        <p class="muted">החזון שלנו הוא עולם בהיר וחיובי שבו טכנולוגיה עובדת בהרמוניה עם הטבע, היצירה והקהילה: סדנאות, מרחבי למידה ומקומות מפגש חיים.</p>
+        <div class="lx-actions-row">
+          <button type="button" class="btn" data-goto="plan">לתוכנית העסקית</button>
+          <button type="button" class="lx-btn-secondary" data-goto="founder">הכירו את ליה המייסדת</button>
+        </div>
+      </div>
+
+      <div class="lang-ru">
+        <span class="lx-eyebrow">LEVEX как идея · не просто игра</span>
+        <h2>Что такое LEVEX простыми словами?</h2>
+        <p class="lx-lead">Сегодня почти любую задачу можно отдать ИИ. Из-за этого люди, и особенно подростки, рискуют стать просто зрителями вместо авторов своей жизни. LEVEX создан, чтобы человек оставался за рулём собственной жизни.</p>
+        <p>Это не очередная игра, съедающая экранное время, не скучная учебная платформа и не ИИ-помощник, который делает работу за тебя. Технология здесь работает как усилитель, защищая выбор, ответственность и реальные действия человека.</p>
+        <div class="lx-formula">
+          <div class="lx-step"><span class="lx-step-num">01</span><b>Мотивация в игре</b><span>Человек выбирает понятный вызов под свои реальные цели.</span></div>
+          <div class="lx-step"><span class="lx-step-num">02</span><b>Действие в жизни</b><span>Реальный шаг вне экрана: учёба, творчество, спорт или помощь.</span></div>
+          <div class="lx-step"><span class="lx-step-num">03</span><b>Подтверждение</b><span>Реальный результат или подтверждение, а не просто кнопка «готово».</span></div>
+          <div class="lx-step"><span class="lx-step-num">04</span><b>Навык и прогресс</b><span>Растут реальные навыки в жизни и уровень внутри мира LEVEX.</span></div>
+        </div>
+        <div class="lx-grid-3">
+          <div class="lx-box"><h3>Доказательство до награды</h3><p>Награда даётся за реальный шаг и развитие, а не за пустой клик.</p></div>
+          <div class="lx-box"><h3>Понятная система</h3><p>Без сложного жаргона: подросток, родитель и наставник сразу видят смысл.</p></div>
+          <div class="lx-box"><h3>Безопасность до автономии</h3><p>Защита и приватность подростков всегда важнее любой метрики роста.</p></div>
+        </div>
+        <p class="muted">Наше видение мира: не мрачный киберпанк, а светлое пространство, где технологии в гармонии с природой, мастерскими, творчеством и живыми сообществами.</p>
+        <div class="lx-actions-row">
+          <button type="button" class="btn" data-goto="plan">Открыть бизнес-план</button>
+          <button type="button" class="lx-btn-secondary" data-goto="founder">Познакомиться с Лией</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card lx-qa-card" id="domesClarity">
+      <div class="lang-he">
+        <span class="lx-eyebrow gold">שאלה נפוצה משותפים · הבהרה חשובה</span>
+        <h2>האם צריך לבנות כיפות גאודזיות בפארק או להוציא היתרי בנייה?</h2>
+        <div class="lx-qa-answer">התשובה הקצרה: ממש לא! לא צריך לבנות כיפות פיזיות, לא צריך היתרי בנייה ולא צריך לשכור שטח.</div>
+        <p><strong>אז מהן הכיפות שרואים באתר?</strong> הכיפות הן דימוי חזותי ומרחבים דיגיטליים <strong>בתוך המשחק עצמו</strong> (הבית, מרכז הלימוד, הפארק, הסדנה ומרכז LEVEX). כשנער או נערה מבצעים אתגר אמיתי בחיים, הכיפה המתאימה בעולם המשחק שלהם נדלקת ומתפתחת.</p>
+        <p><strong>איפה הפעילות מתרחשת במציאות?</strong> בדיוק במקומות ש<strong>כבר קיימים</strong> בסביבה של הנוער, בלי להקים מבנה חדש:</p>
+        <div class="lx-grid-3">
+          <div class="lx-box accent-gold"><h3>מתנ״ס שכונתי</h3><p>חיבור לחוגים, פעילויות קהילתיות ומפגשי נוער שכבר פועלים במקום.</p></div>
+          <div class="lx-box accent-gold"><h3>בית ספר</h3><p>מסגרת תומכת לאתגרי למידה, פרויקטים אישיים ועבודת צוות.</p></div>
+          <div class="lx-box accent-gold"><h3>פנימייה ומסגרות נוער</h3><p>ליווי יומיומי שמחזק עצמאות, משמעת ושייכות בקבוצה.</p></div>
+        </div>
+        <p><strong>איך האתגרים בנויים בתוך המקומות האלה?</strong> בדיוק כמו החיים במסגרת:</p>
+        <div class="lx-grid-3">
+          <div class="lx-box"><h3>אתגר אישי</h3><p>יעד אישי של החניך: קריאה, תרגול, למידת כלי חדש או יצירה.</p></div>
+          <div class="lx-box"><h3>אתגר קבוצתי</h3><p>משימה משותפת עם כיתה, חברים בחוג או קבוצה בפנימייה.</p></div>
+          <div class="lx-box"><h3>אתגר קהילתי</h3><p>תרומה ממשית לשכונה, למתנ״ס, לבית הספר או לקהילה המקומית.</p></div>
+        </div>
+      </div>
+
+      <div class="lang-ru">
+        <span class="lx-eyebrow gold">Частый вопрос партнёров · важное уточнение</span>
+        <h2>Нужно ли строить физические геодезические купола в парке?</h2>
+        <div class="lx-qa-answer">Короткий ответ: нет! Никакой стройки, никаких разрешений на строительство и никаких расходов на аренду земли.</div>
+        <p><strong>Тогда что за купола на картинках?</strong> Купола в LEVEX это визуальный образ и цифровые пространства <strong>внутри самой игры</strong> (Дом, Учебный центр, Парк, Мастерская, Центр LEVEX). Когда подросток выполняет реальный вызов в жизни, соответствующий купол в его игровом мире загорается и растёт.</p>
+        <p><strong>Где всё происходит в реальной жизни?</strong> В местах, которые <strong>уже существуют</strong> рядом с ребятами:</p>
+        <div class="lx-grid-3">
+          <div class="lx-box accent-gold"><h3>Районный матнас (מתנ״ס)</h3><p>Подключение к кружкам, секциям и молодёжным встречам, которые уже работают.</p></div>
+          <div class="lx-box accent-gold"><h3>Школа (בית ספר)</h3><p>Поддержка учебных целей, проектной работы и командных инициатив.</p></div>
+          <div class="lx-box accent-gold"><h3>Пнимия / интернат (פנימייה)</h3><p>Ежедневная опора для самостоятельности, дисциплины и командного духа.</p></div>
+        </div>
+        <p><strong>Три уровня вызовов под реальную жизнь воспитанников:</strong></p>
+        <div class="lx-grid-3">
+          <div class="lx-box"><h3>Личный вызов (אישי)</h3><p>Личная цель: чтение, учёба, творчество, спорт или полезная привычка.</p></div>
+          <div class="lx-box"><h3>Групповой вызов (קבוצתי)</h3><p>Общий проект с друзьями, классом или группой в пнимие.</p></div>
+          <div class="lx-box"><h3>Общественный вызов (קהילתי)</h3><p>Реальный вклад в свой район, школу, матнас или местное сообщество.</p></div>
+        </div>
+      </div>
+    </div>
+
     <div class="card vp-card" id="visualPreview">
       <div class="vp-head">
         <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>הצצה לעולם המשחק</h2>
@@ -1493,7 +1989,7 @@
 
     <div class="card">
       <h2>מה זה <bdi>LEVEXp</bdi>?</h2>
-      <p><bdi>LEVEXp</bdi> הוא RPG שיוצא מהמסך. כל מה שבני נוער עושים באמת — לומדים, זזים, יוצרים ועוזרים לשכן — הופך למשימה, ל-XP, לפריטים ולמיומנויות.</p>
+      <p><bdi>LEVEXp</bdi> הוא RPG שיוצא מהמסך. כל מה שבני נוער עושים באמת (לומדים, זזים, יוצרים ועוזרים לשכן) הופך למשימה, ל-XP, לפריטים ולמיומנויות.</p>
       <p class="muted">במקום עוד אפליקציה שאוכלת זמן מסך, <bdi>LEVEXp</bdi> מדברת בשפה שהם כבר מכירים, שפת המשחק, כדי לעזור להם לסדר את החיים, להציב מטרות ולהתמיד בהן.</p>
       <button class="btn cta-sim has-ico" data-goto="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>להדגמה · 30 שניות</button>
     </div>
@@ -1580,18 +2076,19 @@
       <p class="muted">המשחק בפיתוח וטרם הושק, והוא אינו פתוח לציבור. אפשר להצטרף: שותפים מוקדמים מעצבים את המוצר מהיום הראשון.</p>
       <button class="linkbtn" data-goto="form">רוצים להצטרף? שלחו הצעה ←</button>
     </div>
-    <div class="card founder" id="founderCard">
-      <div class="fd-eyebrow">FUTURE EQUAL FOR ALL</div>
-      <h3>מהסיפור האישי אל חזון העתיד</h3>
-      <p class="fd-by"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>ליה חרנס · מייסדת <bdi>LEVEX</bdi></p>
-      <blockquote class="fd-quote">«העבר לא חייב לקבוע את העתיד. תמיכה מערכתית נכונה פותחת מסלול חדש — ובעידן ה-AI, המטרה שלנו היא שכל נער ונערה יישארו היוצרים של החיים שלהם.»</blockquote>
-      <ol class="fd-steps" aria-label="ארבעה שלבים בדרך">
-        <li><span class="fd-n">01</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg></span><b>פנימייה</b><small>עצמאות ומשמעת</small></li>
-        <li><span class="fd-n">02</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></span><b>קידום נוער</b><small>מנטורים וערך עצמי</small></li>
-        <li><span class="fd-n">03</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><b>צה״ל</b><small>צוות וחוויית משתמש</small></li>
-        <li><span class="fd-n">04</span><span class="fd-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-brush"/></svg></span><b>עיצוב וטכנולוגיה</b><small>מיתוג ומערכת</small></li>
-      </ol>
-      <p class="fd-flow">פעולה אמיתית ← הוכחה ← מיומנות ← התקדמות</p>
+    <div class="card" id="founderTeaser">
+      <div class="lang-he">
+        <span class="lx-eyebrow">המייסדת</span>
+        <h2>מי עומדת מאחורי LEVEX?</h2>
+        <p><strong>ליה חרנס</strong>: בוגרת פנימייה ותוכנית «קידום נוער», מעצבת גרפית מוסמכת ובוגרת שירות מלא בצה״ל בצוות פל״א (פיתוח למידה אינטראקטיבית) בחיל התותחנים.</p>
+        <button type="button" class="lx-btn-secondary" data-goto="founder">לקרוא את הסיפור המלא של ליה</button>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Основательница</span>
+        <h2>Кто стоит за проектом LEVEX?</h2>
+        <p><strong>Лия Хэрнас</strong>: выпускница интерната и программы «Кидум Ноар», дипломированный графический дизайнер, прошла полную службу в ЦАХАЛ в команде разработки интерактивного обучения (פל״א).</p>
+        <button type="button" class="lx-btn-secondary" data-goto="founder">Читать полную историю Лии</button>
+      </div>
     </div>
     <div class="card share-strip">
       <div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></div>
@@ -1609,6 +2106,353 @@
 
 
   <!-- SIMULATOR -->
+  
+  <section class="panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
+    <div class="card" id="businessPlan">
+      <div class="lang-he">
+        <span class="lx-eyebrow">תוכנית עסקית · תמונה ברורה ושקופה</span>
+        <h2>תוכנית עסקית ומודל הפעולה של LEVEX</h2>
+        <p class="lx-lead">LEVEX נבנה כמיזם חברתי-טכנולוגי שמחבר בין צורך אמיתי בשטח לבין מודל כלכלי יציב לטווח הארוך. העמוד הזה מרכז בפשטות את הבעיה, את מקורות ההכנסה המתוכננים, את מסגרת התקציב ואת שלבי היישום.</p>
+        <p class="note">שקיפות מלאה: הפרויקט נמצא בשלב פיתוח ואבטיפוס וטרם הושק מסחרית. המודל והחלוקה להלן הם תוכנית עבודה ומסגרת תכנון, ללא נתוני הכנסות מומצאים.</p>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Бизнес-план · просто и прозрачно</span>
+        <h2>Бизнес-план и модель развития LEVEX</h2>
+        <p class="lx-lead">LEVEX создаётся как социально-технологический проект, который соединяет реальную потребность подростков и образовательных учреждений с устойчивой экономической моделью. Здесь собраны проблема, модель доходов, структура бюджета и этапы запуска.</p>
+        <p class="note">Честно о статусе: проект находится на этапе прототипа и разработки, до коммерческого запуска. Ниже представлена структура модели и планирования без выдуманных финансовых показателей.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow gold">01 · למה זה נחוץ עכשיו</span>
+        <h2>הנתונים שמאחורי הצורך בישראל</h2>
+        <p>מתוך מצגת החזון של LEVEX: להרבה בני נוער יש כישרון ורצון, אבל חסרים להם מסגרת תומכת, ליווי אישי וגישה לכלים טכנולוגיים שמובילים לעתיד תעסוקתי.</p>
+        <div class="lx-grid-4">
+          <div class="lx-stat"><b>+2M</b><span>ילדים ונוער בישראל</span></div>
+          <div class="lx-stat"><b>860K</b><span>חיים בתנאי עוני</span></div>
+          <div class="lx-stat"><b>330K</b><span>במצבי סיכון ומצוקה</span></div>
+          <div class="lx-stat"><b>26K</b><span>נערים מחוץ למסגרת</span></div>
+        </div>
+        <p class="muted">הפער הוא לא רק ידע, אלא גישה להזדמנות. LEVEX נותן מסגרת משחקית-מציאותית שמתחברת למתנ״סים, לבתי ספר ולפנימיות שכבר פועלים בשטח.</p>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow gold">01 · Почему это нужно сейчас</span>
+        <h2>Масштаб потребности в Израиле</h2>
+        <p>По данным презентации LEVEX: у многих подростков есть талант и желание расти, но не хватает поддерживающей среды, наставников и доступа к современным технологическим инструментам.</p>
+        <div class="lx-grid-4">
+          <div class="lx-stat"><b>+2M</b><span>детей и подростков в Израиле</span></div>
+          <div class="lx-stat"><b>860K</b><span>живут в условиях бедности</span></div>
+          <div class="lx-stat"><b>330K</b><span>в ситуациях риска и бедствия</span></div>
+          <div class="lx-stat"><b>26K</b><span>вне учебных рамок</span></div>
+        </div>
+        <p class="muted">Разрыв не только в знаниях, а в доступе к возможностям. LEVEX подключается к уже работающим матнасам, школам и интернатам без затрат на стройку.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow">02 · המודל העסקי</span>
+        <h2>איך LEVEX עובד ומקיים את עצמו?</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box">
+            <h3>1. שותפויות עם מסגרות קיימות</h3>
+            <p>פיילוטים וחיבור לפעילות של מתנ״סים, בתי ספר, פנימיות ורשויות מקומיות. משתמשים במבנים הקיימים והופכים משימות אישיות, קבוצתיות וקהילתיות למסלול מדיד.</p>
+          </div>
+          <div class="lx-box">
+            <h3>2. חסויות אתגרים ותגמולים במציאות</h3>
+            <p>חברות וארגונים תומכים באתגרים ספציפיים או מעניקים הטבות אמיתיות לנוער שסיים יעד (ספרים, סדנאות, ציוד ומנטורינג), בלי פרסום פולשני.</p>
+          </div>
+          <div class="lx-box accent-violet">
+            <h3>3. מעגל הכנסות מקיים (טווח ארוך)</h3>
+            <p>הכשרת בני נוער בדיגיטל, עיצוב וטכנולוגיה -> העסקתם בפרויקטים מעשיים בשטח -> מתן שירותי דיגיטל ועיצוב לארגונים במחירים נגישים -> עצמאות כלכלית שמממנת את המשך הפעילות.</p>
+          </div>
+          <div class="lx-box accent-gold">
+            <h3>4. קרן חברתית לשוויון הזדמנויות (חזון)</h3>
+            <p>מלגות השתתפות, ציוד וחיבור לאינטרנט, סיוע בתחבורה ושעות מנטורינג כדי שאף נער לא יישאר בחוץ בגלל כסף. בהפרדה חשבונאית ושקיפות מלאה לתורמים.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">02 · Бизнес-модель</span>
+        <h2>Как устроена экономика и устойчивость LEVEX?</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box">
+            <h3>1. Партнёрство с существующими площадками</h3>
+            <p>Пилоты в матнасах, школах, пнимиот и муниципалитетах. Используются уже существующие помещения, а личные, групповые и общественные вызовы получают понятную систему прогресса.</p>
+          </div>
+          <div class="lx-box">
+            <h3>2. Спонсорство вызовов и реальные награды</h3>
+            <p>Компании поддерживают конкретные направления вызовов и дают реальные призы за достижения (книги, мастер-классы, оборудование, наставничество) без навязчивой рекламы.</p>
+          </div>
+          <div class="lx-box accent-violet">
+            <h3>3. Самоокупаемый цикл (долгосрочная модель)</h3>
+            <p>Обучение подростков диджиталу, дизайну и технологиям -> практика на реальных проектах -> продажа диджитал- и дизайн-услуг организациям -> финансовая устойчивость проекта.</p>
+          </div>
+          <div class="lx-box accent-gold">
+            <h3>4. Социальный фонд равных возможностей (видение)</h3>
+            <p>Стипендии, техника и интернет, помощь с транспортом и оплата часов менторов, чтобы деньги не были барьером. Раздельный учёт и полная прозрачность для доноров.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow">03 · מסגרת תקציב וגיוס משאבים</span>
+        <h2>איך מחולקים המשאבים? (מודל תכנון באחוזים)</h2>
+        <p>מתוך מצגת LEVEX: במקום להמציא מספרים לפני קביעת היקף הפיילוט, הגדרנו חלוקה ברורה של התקציב לפי קטגוריות ליבה:</p>
+        <div class="lx-bar-row">
+          <div class="lx-bar-head"><span>רכש ציוד והקמה</span><span class="lx-bar-pct">45%</span></div>
+          <div class="lx-bar-track"><div class="lx-bar-fill" style="width:45%"></div></div>
+        </div>
+        <div class="lx-bar-row">
+          <div class="lx-bar-head"><span>תשלומי שכר (צוות מקצועי ומנטורים)</span><span class="lx-bar-pct">35%</span></div>
+          <div class="lx-bar-track"><div class="lx-bar-fill" style="width:35%"></div></div>
+        </div>
+        <div class="lx-bar-row">
+          <div class="lx-bar-head"><span>תפעול וניהול שוטף</span><span class="lx-bar-pct">20%</span></div>
+          <div class="lx-bar-track"><div class="lx-bar-fill" style="width:20%"></div></div>
+        </div>
+        <p class="muted"><strong>שילוב מקורות גיוס:</strong> מענקי אימפקט וחדשנות, תרומות כספיות, תרומות ציוד מחברות הייטק וליווי של מתנדבים ומנטורים מקצועיים.</p>
+        <p class="note">האחוזים מציגים מודל חלוקה רעיוני מתוך מסמכי התכנון. סכום התקציב המדויק נקבע במשותף לפי גודל הפיילוט ומספר המשתתפים.</p>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">03 · Структура бюджета и ресурсов</span>
+        <h2>Как распределяются ресурсы? (рамочная модель)</h2>
+        <p>Из презентации LEVEX: мы не выдумываем суммы до согласования масштаба пилота, но заранее зафиксировали пропорции распределения бюджета:</p>
+        <div class="lx-bar-row">
+          <div class="lx-bar-head"><span>Закупка оборудования и запуск</span><span class="lx-bar-pct">45%</span></div>
+          <div class="lx-bar-track"><div class="lx-bar-fill" style="width:45%"></div></div>
+        </div>
+        <div class="lx-bar-row">
+          <div class="lx-bar-head"><span>Оплата труда (команда и наставники)</span><span class="lx-bar-pct">35%</span></div>
+          <div class="lx-bar-track"><div class="lx-bar-fill" style="width:35%"></div></div>
+        </div>
+        <div class="lx-bar-row">
+          <div class="lx-bar-head"><span>Операционная деятельность и управление</span><span class="lx-bar-pct">20%</span></div>
+          <div class="lx-bar-track"><div class="lx-bar-fill" style="width:20%"></div></div>
+        </div>
+        <p class="muted"><strong>Сочетание источников:</strong> импакт-гранты и фонды, финансовая поддержка, передача оборудования от технологических компаний и участие волонтёров-менторов.</p>
+        <p class="note">Пропорции взяты из проектной презентации. Точный бюджет рассчитывается под конкретный масштаб пилота.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow">04 · תוכנית יישום לשנתיים הראשונות</span>
+        <h2>ארבעה שלבים ברורים מהקמה ועד פיילוט</h2>
+        <div class="lx-formula">
+          <div class="lx-step"><span class="lx-step-num">שלב 01 · הקמה</span><b>מסגרת וניהול</b><span>בניית מסגרת ארגונית/עמותה, ניהול כספים תקין ותשתית משפטית ופרטיות.</span></div>
+          <div class="lx-step"><span class="lx-step-num">שלב 02 · תשתית</span><b>מוצר וצוות</b><span>פיתוח MVP יציב, גיבוש צוות מוביל, לוח הורה וספריית אתגרים ראשונה.</span></div>
+          <div class="lx-step"><span class="lx-step-num">שלב 03 · הכשרה</span><b>תוכן ומנטורים</b><span>בניית תוכניות אתגרים לגילאים שונים (AgeMode) וגיוס מנטורים מוסמכים.</span></div>
+          <div class="lx-step"><span class="lx-step-num">שלב 04 · פיילוט</span><b>הפעלה בשטח</b><span>פיילוט מדוד במסגרת קיימת (מתנ״ס, בית ספר או פנימייה) בתיאום הרשות המקומית.</span></div>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow">04 · План внедрения на первые 2 года</span>
+        <h2>Четыре понятных шага от основы к пилоту</h2>
+        <div class="lx-formula">
+          <div class="lx-step"><span class="lx-step-num">Шаг 01 · Основа</span><b>Организация</b><span>Юридическая структура/НКО, прозрачный финансовый учёт и правила приватности.</span></div>
+          <div class="lx-step"><span class="lx-step-num">Шаг 02 · Инфраструктура</span><b>Продукт и команда</b><span>Стабильный MVP, ядро команды, панель родителя и первая библиотека вызовов.</span></div>
+          <div class="lx-step"><span class="lx-step-num">Шаг 03 · Подготовка</span><b>Программы и менторы</b><span>Программы вызовов по возрастным режимам (AgeMode) и подготовка наставников.</span></div>
+          <div class="lx-step"><span class="lx-step-num">Шаг 04 · Пилот</span><b>Запуск на площадке</b><span>Измеримый пилот в действующем матнасе, школе или пнимие с поддержкой партнёров.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow gold">05 · עקרונות שלא מתפשרים עליהם</span>
+        <h2>קווים אדומים של בטיחות ואמון</h2>
+        <ul class="lx-list">
+          <li><strong>אפס מכירת מידע של ילדים</strong> ואפס פרסום ממוקד לקטינים.</li>
+          <li><strong>אפס מניפולציות:</strong> ללא קופסאות מזל (loot boxes), ללא מדדי פופולריות פומביים וללא לחץ רכישה.</li>
+          <li><strong>פרטיות כברירת מחדל:</strong> פרופיל קטין מוגן, ללא צ׳אט פרטי פתוח עם זרים, וכל קשר עם מנטור מבוגר עובר אישור הורה ומודרציה.</li>
+          <li><strong>בטיחות קודמת לצמיחה:</strong> אם מדד עסקי מתנגש עם טובת הילד, המדד העסקי מפסיד.</li>
+        </ul>
+        <div class="lx-actions-row">
+          <button type="button" class="btn" data-goto="partners">למחשבון פיילוט ומסלולי שותפות</button>
+          <button type="button" class="lx-btn-secondary" data-goto="form">לדבר איתנו על שיתוף פעולה</button>
+        </div>
+      </div>
+      <div class="lang-ru">
+        <span class="lx-eyebrow gold">05 · Непреложные принципы</span>
+        <h2>Красные линии безопасности и доверия</h2>
+        <ul class="lx-list">
+          <li><strong>Никакой продажи данных детей</strong> и никакой таргетированной рекламы несовершеннолетним.</li>
+          <li><strong>Никаких манипуляций:</strong> без лутбоксов, публичных рейтингов популярности и давления на покупки.</li>
+          <li><strong>Приватность по умолчанию:</strong> закрытый профиль, никакого открытого личного чата с незнакомцами, любой взрослый наставник только с разрешения родителя и после модерации.</li>
+          <li><strong>Безопасность важнее роста:</strong> если бизнес-метрика противоречит интересам ребёнка, метрика проигрывает.</li>
+        </ul>
+        <div class="lx-actions-row">
+          <button type="button" class="btn" data-goto="partners">Открыть калькулятор пилота</button>
+          <button type="button" class="lx-btn-secondary" data-goto="form">Обсудить партнёрство</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card roadmap-card">
+      <div class="subhead" style="margin-top:0"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת דרכים</span><em class="pill-model">כיוון עבודה · ללא תאריכים</em></div>
+      <ol class="roadmap" id="roadmap">
+        <li class="rm done">
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 1 · הושלם</span><span class="rm-t">חזון ומיתוג</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>הגדרנו את החזון: RPG שמחובר לחיים האמיתיים, שבו כל משימה אמיתית מקדמת רמה. ובנינו את הזהות של <bdi>LEVEXp</bdi>: לוגו, צבעים ושפה חזותית.</p></div></div>
+        </li>
+        <li class="rm active">
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-core"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 2 · אנחנו כאן</span><span class="rm-t">MVP וחלון ראווה לשותפים</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>בונים גרסה ראשונה למשחק לשחקן יחיד ואת חלון הראווה הזה: הדגמה אינטראקטיבית וערוץ שותפים. זה הזמן להשפיע על המוצר.</p></div></div>
+        </li>
+        <li class="rm next">
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 3 · בהמשך</span><span class="rm-t">פיילוט מתוכנן</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>הפיילוט מתוכנן ועוד לא התחיל. המשחק בפיתוח וטרם הושק.</p></div></div>
+        </li>
+        <li class="rm next">
+          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 4 · בהמשך</span><span class="rm-t">שותפים וצמיחה</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
+          <div class="rm-detail"><div><p>הרחבה לפי תוצאות הפיילוט המתוכנן: אתגרים בחסות, מקומות ממותגים במפה ותגמולים בעולם האמיתי, עם בתי ספר, רשויות, מותגים ושותפים אסטרטגיים.</p></div></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-founder" role="tabpanel" aria-labelledby="tab-founder">
+    <div class="card" id="founderCard">
+      <div class="fd-hero">
+        <div class="fd-monogram" aria-hidden="true">LH</div>
+        <div class="fd-hero-txt">
+          <div class="lang-he">
+            <span class="lx-eyebrow">המייסדת · סיפור אישי ומותג אישי</span>
+            <h2>ליה חרנס (Lia Kharnas)</h2>
+            <p class="fd-hero-role">מייסדת LEVEX · מעצבת גרפית, צלמת ויוצרת תוכן ולמידה אינטראקטיבית</p>
+          </div>
+          <div class="lang-ru">
+            <span class="lx-eyebrow">Основательница · личный путь</span>
+            <h2>Лия Хэрнас (Lia Kharnas)</h2>
+            <p class="fd-hero-role">Основательница LEVEX · графический дизайнер, фотограф и специалист по интерактивному обучению</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-he">
+        <blockquote class="fd-quote-big">«הזדמנות אחת אמיתית יכולה לשנות מסלול חיים. העבר לא חייב לקבוע את העתיד, ובעידן ה-AI המטרה שלנו היא שכל נער ונערה יישארו היוצרים של החיים שלהם.»</blockquote>
+        <h3>מי אני ולמה אני עושה את זה?</h3>
+        <p>עליתי לישראל לפני כעשר שנים. גדלתי והתחנכתי במסגרות שעיצבו את מי שאני היום: פנימיית יואנה ז׳בוטינסקי (עתיד), תוכנית «קידום נוער» ותוכנית «צעירים לקראת שירות». אני מכירה מקרוב את התחושה של נער או נערה שיש להם רצון וכישרון, אבל חסר להם מישהו שיראה להם דרך ברורה ויפתח דלת.</p>
+        <p>ברגע שקיבלתי הזדמנות ממשית בתוך מסגרת תומכת, הכול השתנה: למדתי עיצוב גרפי, הוצאתי תעודת מקצוע, שירתי שירות מלא ומשמעותי בצה״ל ובניתי יכולת מקצועית אמיתית. אני בונה את LEVEX כי לכל צעיר מגיעה מערכת שפותחת דלתות כאלה בצורה ברורה, בטוחה ונגישה.</p>
+      </div>
+
+      <div class="lang-ru">
+        <blockquote class="fd-quote-big">«Одна реальная возможность способна изменить весь путь человека. Прошлое не обязано определять будущее, а в эпоху ИИ наша цель сделать так, чтобы каждый подросток оставался автором своей жизни.»</blockquote>
+        <h3>Кто я и почему я делаю LEVEX?</h3>
+        <p>Я репатриировалась в Израиль около десяти лет назад. Прошла путь через интернат Йоана Жаботински (Атид), программу «Кидум Ноар» и программу «Молодёжь перед службой» (צעירים לקראת שירות). Я не по учебникам знаю, что чувствует подросток, у которого есть желание и способности, но нет понятной опоры и того, кто откроет дверь.</p>
+        <p>Когда такую возможность дали мне, она изменила всё: я получила профессию графического дизайнера, прошла полную службу в ЦАХАЛ и научилась создавать реальные проекты. Я делаю LEVEX, чтобы такая система поддержки и роста была доступна тысячам подростков.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow">הדרך שעברתי</span>
+        <h2>איך הגעתי ל-LEVEX? ארבע תחנות אמיתיות</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box">
+            <h3>01 · פנימייה ו«קידום נוער»</h3>
+            <p>פנימיית יואנה ז׳בוטינסקי (עתיד) ומסגרת קידום נוער (י״א-י״ג, מגמת אומנות 5 יח״ל). למדתי עצמאות, משמעת והבנה עמוקה של מה באמת עוזר לבני נוער להחזיק מעמד ולהתקדם.</p>
+          </div>
+          <div class="lx-box">
+            <h3>02 · מקצוע ותעודה (2021)</h3>
+            <p>בוגרת קורס עיצוב גרפי במסגרת «צעירים לקראת שירות» ותעודת מקצוע בעיצוב גרפי מטעם משרד העבודה. הוכחה אישית לכך שכלים מעשיים ומנטורינג פותחים מסלול חדש.</p>
+          </div>
+          <div class="lx-box accent-violet">
+            <h3>03 · שירות מלא בצה״ל (2022-2025)</h3>
+            <p>חפיפה מקצועית כצלמת וגרפיקאית באגף התקשורת של חיל הים, ולאחר מכן שירות מלא בצוות <strong>פל״א (פיתוח למידה אינטראקטיבית)</strong> בחיל התותחנים: עיצוב, צילום, עריכת וידאו ועבודה מול פיקוד תחת לוחות זמנים. בין התוצרים: עיצוב שלט הכניסה הרשמי לבסיס האם בשבטה.</p>
+          </div>
+          <div class="lx-box accent-gold">
+            <h3>04 · ייסוד ובניית LEVEX</h3>
+            <p>חיבור בין ניסיון חיים אמיתי, רקע בפיתוח למידה אינטראקטיבית, עיצוב חזותי ועבודה הנדסית מסודרת כדי להפוך את החזון למערכת עובדת ובטוחה לנוער.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-ru">
+        <span class="lx-eyebrow">Мой путь</span>
+        <h2>Как я пришла к LEVEX: четыре реальных этапа</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box">
+            <h3>01 · Интернат и «Кидум Ноар»</h3>
+            <p>Интернат Йоана Жаботински (Атид) и программа «Кидум Ноар» (11-13 классы, художественное направление 5 ехидот). Это дало самостоятельность, характер и точное понимание мира подростков изнутри.</p>
+          </div>
+          <div class="lx-box">
+            <h3>02 · Профессия и диплом (2021)</h3>
+            <p>Курс графического дизайна в программе «צעירים לקראת שירות» и профессиональный сертификат Министерства труда Израиля. Личное доказательство того, как вовремя открытая дверь меняет жизнь.</p>
+          </div>
+          <div class="lx-box accent-violet">
+            <h3>03 · Полная служба в ЦАХАЛ (2022-2025)</h3>
+            <p>Полгода практики фотографом и дизайнером в отделе коммуникаций ВМС Израиля, затем полная срочная служба в команде <strong>פל״א (разработка интерактивного обучения)</strong> Артиллерийских войск: дизайн, фото, видео и работа с командованием в жёсткие сроки. Среди работ: официальный въездной знак базы Шивта.</p>
+          </div>
+          <div class="lx-box accent-gold">
+            <h3>04 · Создание LEVEX</h3>
+            <p>Соединение личного опыта, практики интерактивного обучения, визуального дизайна и системного подхода в продукт, который помогает подросткам расти в реальной жизни.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lang-he">
+        <span class="lx-eyebrow gold">יכולת ביצוע ואמון</span>
+        <h2>למה אני יכולה להחזיק את הפרויקט ולמה אפשר לסמוך עליי?</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box">
+            <h3>למה אוכל להחזיק את הפרויקט</h3>
+            <ul class="lx-list">
+              <li><strong>משמעת ועמידה בעומס:</strong> עברתי שירות צבאי מלא, עבודה מול פיקוד ולוחות זמנים, ועצמאות מלאה בישראל.</li>
+              <li><strong>עבודה שיטתית בלי כאוס:</strong> LEVEX נבנה בשיטת צעד-אחר-צעד עם בדיקות ותיעוד מסודר (Code Book), לא על בסיס דיבורים.</li>
+              <li><strong>חיבור נדיר בין שני עולמות:</strong> אני מכירה את הנוער מבפנים וגם מביאה ניסיון מקצועי בפיתוח למידה אינטראקטיבית ותקשורת חזותית.</li>
+            </ul>
+          </div>
+          <div class="lx-box accent-gold">
+            <h3>למה שווה לסמוך עליי</h3>
+            <ul class="lx-list">
+              <li><strong>שקיפות מלאה בלי הגזמות:</strong> מה שבפיתוח מוצג כפיתוח, הדמיות מסומנות כהדמיות, ואין כאן מספרים מומצאים.</li>
+              <li><strong>הוכחות לפני הבטחות:</strong> אותו עיקרון שמנחה את המשחק (Proof before reward) מנחה גם את הדרך שבה אני עובדת עם שותפים.</li>
+              <li><strong>אחריות מלאה לבטיחות קטינים:</strong> שמירה על פרטיות ובטיחות הילדים היא קו אדום מוחלט מההתחלה.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lx-actions-row">
+          <button type="button" class="btn" data-goto="form">לדבר איתי על שיתוף פעולה</button>
+          <button type="button" class="lx-btn-secondary" data-goto="plan">לעבור לתוכנית העסקית</button>
+        </div>
+      </div>
+
+      <div class="lang-ru">
+        <span class="lx-eyebrow gold">Устойчивость и доверие</span>
+        <h2>Почему я смогу удержать этот проект и почему мне стоит доверять?</h2>
+        <div class="lx-grid-2">
+          <div class="lx-box">
+            <h3>Почему я удержу проект</h3>
+            <ul class="lx-list">
+              <li><strong>Дисциплина и выдержка:</strong> полная служба в ЦАХАЛ, работа с командным составом в жёсткие сроки и самостоятельный путь в Израиле.</li>
+              <li><strong>Системность вместо хаоса:</strong> проект строится по чёткой инженерной дисциплине (Code Book, принцип «одна задача -> одна проверка -> фиксация»).</li>
+              <li><strong>Опыт с обеих сторон:</strong> я понимаю подростков изнутри и одновременно имею реальный опыт в интерактивном обучении и визуальной коммуникации.</li>
+            </ul>
+          </div>
+          <div class="lx-box accent-gold">
+            <h3>Почему мне можно доверять</h3>
+            <ul class="lx-list">
+              <li><strong>Радикальная честность:</strong> мы открыто показываем, что сейчас на стадии прототипа, помечаем концепт-арты и не рисуем выдуманные цифры.</li>
+              <li><strong>Доказательства важнее лозунгов:</strong> правило LEVEX «доказательство до награды» действует и для нашей работы с партнёрами.</li>
+              <li><strong>Безопасность детей без компромиссов:</strong> защита и приватность подростков заложены в фундамент с первого дня.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lx-actions-row">
+          <button type="button" class="btn" data-goto="form">Написать и обсудить сотрудничество</button>
+          <button type="button" class="lx-btn-secondary" data-goto="plan">Перейти к бизнес-плану</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim">
     <div class="sim-head">
       <h2><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>לנסות יום אחד ב-<bdi>LEVEXp</bdi></h2>
@@ -1629,7 +2473,7 @@
 
     <div class="subhead"><span>חבילות לשותפים</span><em class="pill-model">מודל לדוגמה · בשלבי עיצוב</em></div>
     <div class="card pkg" style="--c:#d26bff">
-      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי — כמו «שבוע של עזרה לשכנים» או «אתגר קריאה».</p></div></div>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי, כמו «שבוע של עזרה לשכנים» או «אתגר קריאה».</p></div></div>
       <ul class="clean small"><li>פריטים ותגים ממותגים לשחקנים שמשלימים את האתגר</li><li>דוח השפעה: כמה משימות הושלמו ובאילו תחומים</li><li>בלי פרסומות פולשניות. החסות היא חלק מהחוויה</li></ul>
       <button class="linkbtn" data-goto="form" data-type="sponsor">לחסות אתגר ←</button>
     </div>
@@ -1653,7 +2497,7 @@
       <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><div><h3>Pre-seed / אנג׳לים</h3><p class="muted small">מימון לבניית ה-MVP.</p></div></div>
       <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg></span><div><h3>מענקים ומימון אימפקט</h3><p class="muted small">מסלולים של הרשות לחדשנות, קרנות אימפקט ופילנתרופיה בתחומי חינוך ונוער. מסלולים שנשמח לפנות אליהם יחד עם שותפים.</p></div></div>
       <div class="fund-row"><span class="fund-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg></span><div><h3>שותפים אסטרטגיים</h3><p class="muted small">ליווי מקצועי, ייעוץ משפטי ופרטיות, קהילות נוער, תוכן והפצה. ידע וזמן שווים לנו לא פחות מכסף.</p></div></div>
-      <p class="note">החבילות והמספרים בעמוד הם מודל לדוגמה בשלבי עיצוב — לא הכנסות, לא חוזים ולא התחייבויות.</p>
+      <p class="note">החבילות והמספרים בעמוד הם מודל לדוגמה בשלבי עיצוב: לא הכנסות, לא חוזים ולא התחייבויות.</p>
     </div>
 
     <div class="subhead"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-calc"/></svg>מחשבון פיילוט</span><em class="pill-model">הערכה להדגמה · מודל פיילוט</em></div>
@@ -1691,44 +2535,6 @@
   </section>
 
   <!-- UPDATES -->
-  <section class="panel" id="panel-updates" role="tabpanel" aria-labelledby="tab-updates">
-    <h2>עדכונים</h2>
-    <div class="card roadmap-card">
-      <div class="subhead" style="margin-top:0"><span><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-map"/></svg>מפת דרכים</span><em class="pill-model">כיוון עבודה · ללא תאריכים</em></div>
-      <ol class="roadmap" id="roadmap">
-        <li class="rm done">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 1 · הושלם</span><span class="rm-t">חזון ומיתוג</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>הגדרנו את החזון: RPG שמחובר לחיים האמיתיים, שבו כל משימה אמיתית מקדמת רמה. ובנינו את הזהות של <bdi>LEVEXp</bdi>: לוגו, צבעים ושפה חזותית.</p></div></div>
-        </li>
-        <li class="rm active">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-core"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 2 · אנחנו כאן</span><span class="rm-t">MVP וחלון ראווה לשותפים</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>בונים גרסה ראשונה למשחק לשחקן יחיד ואת חלון הראווה הזה: הדגמה אינטראקטיבית וערוץ שותפים. זה הזמן להשפיע על המוצר.</p></div></div>
-        </li>
-        <li class="rm next">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 3 · בהמשך</span><span class="rm-t">פיילוט מתוכנן</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>הפיילוט מתוכנן ועוד לא התחיל. המשחק בפיתוח וטרם הושק.</p></div></div>
-        </li>
-        <li class="rm next">
-          <button type="button" class="rm-btn" aria-expanded="false"><span class="rm-dot" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg></span><span class="rm-txt"><span class="rm-k">שלב 4 · בהמשך</span><span class="rm-t">שותפים וצמיחה</span></span><span class="rm-ch" aria-hidden="true">‹</span></button>
-          <div class="rm-detail"><div><p>הרחבה לפי תוצאות הפיילוט המתוכנן: אתגרים בחסות, מקומות ממותגים במפה ותגמולים בעולם האמיתי — עם בתי ספר, רשויות, מותגים ושותפים אסטרטגיים.</p></div></div>
-        </li>
-      </ol>
-    </div>
-    <div class="timeline">
-      <div class="card event">
-        <span class="tag">רשומה ראשונית · טיוטה</span>
-        <h3>ערוץ השותפים של LEVEXp נפתח</h3>
-        <p class="muted small">כאן מתפרסמים עדכוני פיתוח של <bdi>LEVEXp</bdi>. זו רשומת פתיחה.</p>
-      </div>
-      <div class="card event">
-        <span class="tag">מקום שמור לעדכון הבא</span>
-        <h3>העדכון הבא בדרך</h3>
-        <p class="muted small">עדכונים מתפרסמים בערוץ השותפים.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FORM -->
   <section class="panel" id="panel-form" role="tabpanel" aria-labelledby="tab-form">
     <div class="card" id="formCard">
       <h2>ספרו לנו מה בראש שלכם</h2>
@@ -1743,7 +2549,7 @@
 
         <label for="f-contact">איך אפשר ליצור איתכם קשר? <span class="req">*</span></label>
         <input id="f-contact" name="contact" type="text" maxlength="120" placeholder="טלפון, אימייל או @username בטלגרם">
-        <p class="err" data-err="contact">חסרה דרך ליצירת קשר — מספיקה אחת.</p>
+        <p class="err" data-err="contact">חסרה דרך ליצירת קשר, מספיקה אחת.</p>
 
         <label for="f-type">על מה נדבר? <span class="req">*</span></label>
         <select id="f-type" name="type">
@@ -1896,7 +2702,7 @@
     return [
       "הצעה לשיתוף פעולה · LEVEXp",
       "שם: " + d.name,
-      "ארגון / תפקיד: " + (d.org || "—"),
+      "ארגון / תפקיד: " + (d.org || "-"),
       "איש קשר: " + d.contact,
       "סוג: " + (TYPE_LABELS[d.type] || d.type),
       "פירוט: " + d.details
@@ -2527,7 +3333,7 @@
     { t: 'הכיפות במציאות', d: 'שתי כיפות קיימות בפארק בישראל.', badge: REAL, kind: 'real', ar: 16 / 9, img: P + 'real-domes-park.webp' },
     { t: 'חזון ההקמה', d: 'איך אותן שתי כיפות הופכות למתחם למידה, יצירה וקהילה חי.', badge: 'הדמיית קונספט', kind: 'concept', ar: 16 / 9, img: P + 'concept-hub-domes.webp' },
     { t: 'קמפוס LEVEXp', d: 'קמפוס מודולרי של כיפות: AI והנדסה, מדיה ותוכן, רובוטיקה ו-XR, ומסלול יזמים.', badge: 'חזון עתידי · קונספט', kind: 'concept', ar: 1280 / 1024, img: P + 'concept-campus-masterplan.webp' },
-    { t: 'מבפנים (לפני)', d: 'פנים הכיפה היום — חלל נקי.', badge: REAL, kind: 'real', ar: 3 / 4, img: P + 'real-dome-inside.webp' }
+    { t: 'מבפנים (לפני)', d: 'פנים הכיפה היום: חלל נקי.', badge: REAL, kind: 'real', ar: 3 / 4, img: P + 'real-dome-inside.webp' }
   ];
   var MAXH = 440;
   var stage = document.getElementById('vpStage');
@@ -2826,5 +3632,93 @@
   window.lxDeck = { open: open, close: close, go: go };
 })();
 </script>
+
+<script>
+(function initReadabilityAndLang() {
+  var root = document.documentElement;
+  var langBtn = document.getElementById("langToggle");
+  var sizeBtn = document.getElementById("textSizeToggle");
+
+  function applyLang(lang) {
+    lang = lang === "ru" ? "ru" : "he";
+    root.dataset.uiLang = lang;
+    root.lang = lang;
+    root.dir = lang === "he" ? "rtl" : "ltr";
+    if (langBtn) {
+      langBtn.textContent = lang === "he" ? "Русский" : "עברית";
+      langBtn.setAttribute("aria-label", lang === "he" ? "Переключить на русский" : "עבור לעברית");
+    }
+    try { localStorage.setItem("levex_ui_lang", lang); } catch (e) {}
+  }
+
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
+      applyLang(root.dataset.uiLang === "ru" ? "he" : "ru");
+    });
+  }
+
+  var params = new URLSearchParams(location.search);
+  var qLang = params.get("lang");
+  if (qLang === "ru" || qLang === "he") {
+    applyLang(qLang);
+  } else {
+    try {
+      var savedLang = localStorage.getItem("levex_ui_lang");
+      if (savedLang === "ru" || savedLang === "he") applyLang(savedLang);
+    } catch (e) {}
+  }
+
+  if (sizeBtn) {
+    sizeBtn.addEventListener("click", function () {
+      var isXl = root.dataset.textSize === "xl";
+      root.dataset.textSize = isXl ? "" : "xl";
+      sizeBtn.setAttribute("aria-pressed", isXl ? "false" : "true");
+      sizeBtn.innerHTML = isXl ? '<bdi dir="ltr">A+</bdi>' : '<bdi dir="ltr">A++</bdi>';
+    });
+  }
+
+  var hashMap = {
+    "#businessPlan": "plan",
+    "#plan": "plan",
+    "#roadmap": "plan",
+    "#founderCard": "founder",
+    "#founder": "founder",
+    "#domesClarity": "about",
+    "#levexIdea": "about",
+    "#conceptLife": "about",
+    "#pilotCalc": "partners",
+    "#partners": "partners",
+    "#proposalForm": "form",
+    "#form": "form",
+    "#sim": "sim"
+  };
+
+  function activateTab(tabName) {
+    var tabs = document.querySelectorAll('.tab[data-tab]');
+    var panels = document.querySelectorAll('.panel');
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t.dataset.tab === tabName ? "true" : "false");
+    });
+    panels.forEach(function (pan) {
+      pan.classList.toggle("active", pan.id === "panel-" + tabName);
+    });
+  }
+
+  function routeLocation() {
+    var qTab = params.get("tab");
+    var h = location.hash;
+    var tabName = (qTab && document.getElementById("panel-" + qTab)) ? qTab : (hashMap[h] || null);
+    if (tabName) activateTab(tabName);
+    if (h) {
+      var target = document.querySelector(h);
+      if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  }
+
+  routeLocation();
+  window.addEventListener("hashchange", routeLocation);
+})();
+</script>
+
 </body>
 </html>
