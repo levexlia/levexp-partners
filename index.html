@@ -451,6 +451,9 @@
     letter-spacing: 0.11em;
     line-height: 1.05;
     margin: 6px 0 14px;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
     position: relative;
     user-select: none;
     cursor: pointer;
@@ -640,8 +643,10 @@
     top: 12px;
     left: 12px;
     z-index: 40;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 50%;
     border: 1px solid rgba(34, 225, 255, 0.28);
     background: rgba(11, 16, 40, 0.72);
@@ -833,8 +838,8 @@
   .share-txt { flex: 1 1 180px; min-width: 0; }
   .share-txt h3 { margin: 0 0 2px; font-size: 15.5px; }
   .share-txt p { margin: 0; }
-  .share-actions { display: flex; gap: 8px; flex: 1 1 100%; }
-  .share-actions button { flex: 1; appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 42px; border-radius: 12px; padding: 8px 10px; }
+  .share-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+  .share-actions button { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; appearance: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 44px; min-width: 44px; border-radius: 12px; padding: 8px 10px; }
   .share-go { color: #fff; border: 1.5px solid transparent; background: var(--lx-grad-btn) padding-box, var(--lx-grad-neon) border-box; box-shadow: 0 0 12px rgba(130,120,255,.35); }
   .share-copy { color: var(--lx-text); background: rgba(10,16,48,.85); border: 1px solid rgba(34,225,255,.35); }
   .share-actions button:active { transform: scale(.97); }
@@ -906,10 +911,10 @@
   .pb-meta .lx-ico { width: 14px; height: 14px; color: var(--lx-cyan); }
   .lvlup-star { display: grid; place-items: center; color: #ffd23d; }
   .lvlup-star .lx-ico { width: 64px; height: 64px; margin: 0; stroke-width: 1.5; fill: rgba(255,210,61,.16); }
-  .sfx-btn { position: absolute !important; top: 12px; left: 12px; }
+  .sfx-btn { position: absolute !important; top: 12px; left: 12px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
   .sfx-btn.hint:not(.on) { animation: sfxPulse 2.6s ease-out 1.2s 4; }
   @keyframes sfxPulse { 0% { box-shadow: 0 0 0 0 rgba(34,225,255,.5), 0 4px 16px rgba(0,0,0,.35); } 70%, 100% { box-shadow: 0 0 0 12px rgba(34,225,255,0), 0 4px 16px rgba(0,0,0,.35); } }
-  .sfx-hint { position: absolute !important; z-index: 40; top: 17px; left: 58px; padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; line-height: 1.3; color: #d8f6ff; background: rgba(11,16,40,.78); border: 1px solid rgba(34,225,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none; opacity: 0; animation: sfxHint 7s ease 1.6s 1 forwards; }
+  .sfx-hint { position: absolute !important; z-index: 40; top: 17px; left: 64px; padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; line-height: 1.3; color: #d8f6ff; background: rgba(11,16,40,.78); border: 1px solid rgba(34,225,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none; opacity: 0; animation: sfxHint 7s ease 1.6s 1 forwards; }
   .sfx-hint.gone { display: none; }
   @keyframes sfxHint { 0% { opacity: 0; transform: translateX(-6px); } 8%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .sfx-btn.hint:not(.on) { animation: none; } .sfx-hint { animation-duration: .01s; animation-delay: 0s; opacity: 1; } }
@@ -1121,6 +1126,7 @@
   /* Tap targets: every control >= 44x44 CSS px (Design-system rule). Hit area grows; look and layout stay. */
   body > .sfx-btn:not(#fxCanvas) { z-index: 2; } /* was 1, same as .wrap: the lower part of the button was not tappable */
   .sfx-btn::before { content: ""; position: absolute; inset: -4px; }
+  .brand-wordmark[role=button] { min-width: 44px; min-height: 44px; }
   .brand-wordmark[role=button]::before { content: ""; position: absolute; inset: -2px 0; }
   .linkbtn { padding: 11px 0; margin-top: -7px; margin-bottom: -11px; }
   .calc input[type=range] { display: block; height: 44px; margin: -8px 0 -1.6px; }
@@ -1244,10 +1250,10 @@ body > .top-tools:not(#fxCanvas) {
   min-height: 44px;
 }
 
-/* Navigation tabs: 6 clear, non-truncated, big tap targets */
+/* Navigation tabs: 5 clear, non-truncated, big tap targets */
 .tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin: 12px 0 24px;
   padding: 8px;
@@ -1301,6 +1307,8 @@ p, li { font-size: 19px; line-height: 1.72; color: var(--lx-text); }
 .pill, .badge { font-size: 15px; padding: 6px 14px; }
 .btn, .cta-link { font-size: 18px; min-height: 48px; padding: 12px 22px; }
 label { font-size: 18px; }
+#proposalForm { direction: rtl; text-align: right; }
+html[data-ui-lang="ru"] #proposalForm { direction: rtl; text-align: right; }
 input, textarea, select { font-size: 18px !important; padding: 14px 16px !important; }
 .err { font-size: 15px; }
 .subhead { font-size: 20px; margin: 24px 0 12px; }
@@ -1882,7 +1890,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
   document.addEventListener('visibilitychange', function () { if (!document.hidden && ctx && enabled && ctx.state === 'suspended') ctx.resume(); });
 })();
 </script>
-<button class="sfx-btn hint" id="sfxBtn" type="button" aria-label="סאונד" aria-pressed="false" title="סאונד משחק"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg></button><span class="sfx-hint" id="sfxHint" aria-hidden="true">אפשר להפעיל סאונד</span>
+<button class="sfx-btn hint" id="sfxBtn" type="button" aria-label="סאונד" aria-pressed="false" title="סאונד משחק"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-sound-off"/></svg></button><span class="sfx-hint" id="sfxHint" aria-hidden="true"><span class="lang-he">אפשר להפעיל סאונד</span><span class="lang-ru">Можно включить звук</span></span>
 
 <div class="overdrive-banner" id="overdriveBanner"><svg class="lx-ico sm" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>OVERDRIVE · +50 XP</div>
 <div class="wrap">
@@ -1939,13 +1947,9 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
       <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-partner"/></svg>
       <span class="lang-he">שותפים</span><span class="lang-ru">Партнёрам</span>
     </button>
-    <button class="tab" role="tab" id="tab-sim" data-tab="sim" aria-selected="false" aria-controls="panel-sim">
-      <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg>
-      <span class="lang-he">הדגמה</span><span class="lang-ru">Демо</span>
-    </button>
     <button class="tab" role="tab" id="tab-form" data-tab="form" aria-selected="false" aria-controls="panel-form">
       <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
-      <span class="lang-he">שלחו הצעה</span><span class="lang-ru">Связаться</span>
+      <span class="lang-he">יצירת קשר</span><span class="lang-ru">Связаться</span>
     </button>
   </nav>
 
@@ -1955,8 +1959,8 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     <div class="card" id="levexIdea">
       <div class="lang-he">
         <span class="lx-eyebrow">הרעיון</span>
-        <h2>מה זה LEVEX?</h2>
-        <p class="lx-lead">מערכת אתגרים אמיתיים בחיים שמשאירה את האדם בשליטה גם בעידן ה-AI.</p>
+        <h2>מה זה <bdi dir="ltr">LEVEX</bdi>?</h2>
+        <p class="lx-lead">מערכת אתגרים אמיתיים בחיים שמשאירה את האדם בשליטה גם בעידן ה־<bdi dir="ltr">AI</bdi>.</p>
         <div class="lx-formula">
           <div class="lx-step"><span>01</span><strong>מוטיבציה במשחק</strong></div>
           <div class="lx-step"><span>02</span><strong>פעולה במציאות</strong></div>
@@ -2049,7 +2053,12 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
         <button type="button" class="vp-th" role="tab" aria-selected="false" data-vp="3"><span class="vp-thimg"><img src="assets/preview/concept-campus-masterplan-thumb.webp" alt="" decoding="async" loading="lazy"></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg>קמפוס LEVEXp</span></button>
         <button type="button" class="vp-th is-real" role="tab" aria-selected="false" data-vp="4"><span class="vp-thimg"><img src="assets/preview/real-dome-inside-thumb.webp" alt="" decoding="async" loading="lazy"><em class="vp-tag">אמיתי</em></span><span class="vp-thl"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>מבפנים (לפני)</span></button>
       </div>
-      <p class="vp-note">תמונות המסומנות «צילום אמיתי מהשטח» צולמו בכיפות הקיימות. הוויזואלים והקונספטים מסומנים במפורש: הם מראים כיוון וחזון, לא מצב קיים ולא צילומי מסך מהמשחק.</p>
+      <p class="vp-note">תמונות המסומנות ״צילום אמיתי מהשטח״ צולמו בכיפות הקיימות. הוויזואלים והקונספטים מסומנים במפורש: הם מראים כיוון וחזון, לא מצב קיים ולא צילומי מסך מהמשחק.</p>
+    </div>
+    <div class="vp-lb" id="vpLb" role="dialog" aria-modal="true" aria-label="תצוגה מקדימה במסך מלא" aria-hidden="true">
+      <button type="button" class="vp-lb-x" id="vpLbX" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="vp-lb-media" id="vpLbMedia"></div>
+      <div class="vp-lb-cap" id="vpLbCap"></div>
     </div>
 
     <div class="card concept-life" id="conceptLife">
@@ -2083,8 +2092,8 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
         <p class="muted small">אפשר לשלוח הזמנה מוכנה לערוץ השותפים בלחיצה אחת.</p>
       </div>
       <div class="share-actions">
-        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>שיתוף</button>
-        <button type="button" class="share-copy" data-copy-invite><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>העתקת ההזמנה</button>
+        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg><span class="lang-he">שיתוף</span><span class="lang-ru">Поделиться</span></button>
+        <button type="button" class="share-copy" data-copy-invite><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span class="lang-he">העתקת ההזמנה</span><span class="lang-ru">Скопировать приглашение</span></button>
       </div>
     </div>
 
@@ -2096,23 +2105,11 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
       <div class="lang-he">
         <span class="lx-eyebrow">תוכנית עסקית · שוק וצורך בישראל</span>
         <h2>למה עכשיו? המספרים</h2>
-        <div class="lx-grid-4">
-          <div class="lx-stat"><b>+2M</b><span>ילדים ונוער בישראל</span></div>
-          <div class="lx-stat"><b>860K</b><span>חיים בתנאי עוני</span></div>
-          <div class="lx-stat"><b>330K</b><span>במצבי סיכון ומצוקה</span></div>
-          <div class="lx-stat"><b>26K</b><span>מחוץ לכל מסגרת</span></div>
-        </div>
         <p class="lx-note-mini">סטטוס: שלב פיתוח ואבטיפוס. תוכנית עבודה לפני השקה מסחרית.</p>
       </div>
       <div class="lang-ru">
         <span class="lx-eyebrow">Бизнес-план · рынок в Израиле</span>
         <h2>Зачем это сейчас? Цифры</h2>
-        <div class="lx-grid-4">
-          <div class="lx-stat"><b>+2M</b><span>детей и подростков в Израиле</span></div>
-          <div class="lx-stat"><b>860K</b><span>живут за чертой бедности</span></div>
-          <div class="lx-stat"><b>330K</b><span>в группе риска</span></div>
-          <div class="lx-stat"><b>26K</b><span>вне образовательных рамок</span></div>
-        </div>
         <p class="lx-note-mini">Статус: этап разработки и прототипа. Рабочий план до запуска.</p>
       </div>
     </div>
@@ -2120,12 +2117,12 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     <div class="card">
       <div class="lang-he">
         <span class="lx-eyebrow">מודל והכנסות</span>
-        <h2>איך LEVEX עובד ומקיים את עצמו</h2>
+        <h2>איך <bdi dir="ltr">LEVEX</bdi> עובד ומקיים את עצמו</h2>
         <div class="lx-grid-2">
           <div class="lx-box"><h3>1. שותפויות במסגרות</h3><p>חיבור למתנ״סים, בתי ספר ופנימיות קיימות.</p></div>
           <div class="lx-box"><h3>2. חסויות לאתגרים</h3><p>עסקים מתגמלים הישגים מאומתים במציאות.</p></div>
           <div class="lx-box"><h3>3. קרן חברתית</h3><p>גישה חינמית לנוער בסיכון.</p></div>
-          <div class="lx-box"><h3>4. מסלולי B2G ו-B2B</h3><p>תוכניות לרשויות מקומיות וארגונים.</p></div>
+          <div class="lx-box"><h3>4. מסלולי <bdi dir="ltr">B2G</bdi> ו־<bdi dir="ltr">B2B</bdi></h3><p>תוכניות לרשויות מקומיות וארגונים.</p></div>
         </div>
       </div>
       <div class="lang-ru">
@@ -2221,7 +2218,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
         <h2>4 תחנות אמיתיות</h2>
         <div class="lx-grid-2">
           <div class="lx-box"><h3>פנימיית יוהנה ז׳בוטינסקי</h3><p>חיים במערכת מבפנים.</p></div>
-          <div class="lx-box"><h3>«קידום נוער» ו«צעירים לקראת שירות»</h3><p>ליווי נוער במציאות, לא בתיאוריה.</p></div>
+          <div class="lx-box"><h3>״קידום נוער״ ו״צעירים לקראת שירות״</h3><p>ליווי נוער במציאות, לא בתיאוריה.</p></div>
           <div class="lx-box"><h3>שירות מלא בצה״ל (פל״א)</h3><p>פיתוח לומדות ותוכן אינטראקטיבי.</p></div>
           <div class="lx-box"><h3>עיצוב גרפי וצילום (2021)</h3><p>מוצר, ויזואל וחוויית משתמש בידיים שלי.</p></div>
         </div>
@@ -2232,7 +2229,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
         <div class="lx-grid-2">
           <div class="lx-box"><h3>Интернат Йоана Жаботински</h3><p>Знаю систему изнутри.</p></div>
           <div class="lx-box"><h3>«Кидум Ноар» и «Молодёжь перед службой»</h3><p>Опыт программ поддержки в реале.</p></div>
-          <div class="lx-box"><h3>Полная служба в ЦАХАЛ (פל״א)</h3><p>Разработка интерактивного обучения.</p></div>
+          <div class="lx-box"><h3>Полная служба в ЦАХАЛ (<bdi lang="he" dir="rtl">פל״א</bdi>)</h3><p>Разработка интерактивного обучения.</p></div>
           <div class="lx-box"><h3>Графический дизайн и фото (2021)</h3><p>Продукт, визуал и UX в своих руках.</p></div>
         </div>
       </div>
@@ -2248,7 +2245,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
           <div class="lx-box"><h3>שקיפות מלאה</h3><p>פיילוט מדוד לפני התרחבות.</p></div>
         </div>
         <div class="lx-actions-row">
-          <button type="button" class="lx-btn-secondary" data-goto="form">בואו נדבר על שותפות</button>
+          <button type="button" class="lx-btn-secondary" data-goto="form">לשיחה על שותפות</button>
           <button type="button" class="lx-btn-secondary" data-goto="plan">לתוכנית העסקית</button>
         </div>
       </div>
@@ -2275,7 +2272,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
 
     <div class="subhead"><span>חבילות לשותפים</span><em class="pill-model">מודל לדוגמה · בשלבי עיצוב</em></div>
     <div class="card pkg" style="--c:#d26bff">
-      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי, כמו «שבוע של עזרה לשכנים» או «אתגר קריאה».</p></div></div>
+      <div class="pkg-top"><div class="icon" aria-hidden="true"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div><div><h3>חסות על אתגר קהילתי</h3><p class="muted small">מותג, רשות או עמותה מממנים סדרת משימות חיוביות בעולם האמיתי, כמו ״שבוע של עזרה לשכנים״ או ״אתגר קריאה״.</p></div></div>
       <ul class="clean small"><li>פריטים ותגים ממותגים לשחקנים שמשלימים את האתגר</li><li>דוח השפעה: כמה משימות הושלמו ובאילו תחומים</li><li>בלי פרסומות פולשניות. החסות היא חלק מהחוויה</li></ul>
       <button class="linkbtn" data-goto="form" data-type="sponsor">לחסות אתגר ←</button>
     </div>
@@ -2341,7 +2338,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     <div class="card" id="formCard">
       <h2>ספרו לנו מה בראש שלכם</h2>
       <p class="muted small">כמה שורות מספיקות.</p>
-      <form id="proposalForm" novalidate>
+      <form id="proposalForm" dir="rtl" novalidate>
         <label for="f-name">איך אפשר לקרוא לכם? <span class="req">*</span></label>
         <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="שם מלא או שם פרטי">
         <p class="err" data-err="name">נשמח לדעת איך לקרוא לכם</p>
@@ -2382,8 +2379,8 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
         <p class="muted small">אפשר לשלוח הזמנה מוכנה לערוץ השותפים בלחיצה אחת.</p>
       </div>
       <div class="share-actions">
-        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>שיתוף</button>
-        <button type="button" class="share-copy" data-copy-invite><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>העתקת ההזמנה</button>
+        <button type="button" class="share-go" data-share><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-share"/></svg><span class="lang-he">שיתוף</span><span class="lang-ru">Поделиться</span></button>
+        <button type="button" class="share-copy" data-copy-invite><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span class="lang-he">העתקת ההזמנה</span><span class="lang-ru">Скопировать приглашение</span></button>
       </div>
     </div>
 
@@ -2429,6 +2426,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
   function showTab(name, scroll) {
+    if (!name || !document.getElementById("panel-" + name)) return;
     tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
     panels.forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + name); });
     if (scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3142,6 +3140,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
   var video = document.getElementById('vpVideo');
   var cap = document.getElementById('vpCap');
   var badge = document.getElementById('vpBadge');
+  if (!stage || !video) return;
   var layers = Array.prototype.slice.call(stage.querySelectorAll('.vp-layer'));
   var thumbs = Array.prototype.slice.call(root.querySelectorAll('.vp-th'));
   var strip = document.getElementById('vpStrip');
@@ -3150,8 +3149,9 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
   function light() { try { var h = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback; if (h) h.impactOccurred('light'); } catch (e) {} }
   function tryPlay(v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function fit() { var w = stage.clientWidth || 330; stage.style.height = Math.round(Math.min(items[cur].maxh || MAXH, w / items[cur].ar)) + 'px'; }
+  function fit() { if (!stage) return; var w = stage.clientWidth || 330; stage.style.height = Math.round(Math.min(items[cur].maxh || MAXH, w / items[cur].ar)) + 'px'; }
   function setBadge(it) {
+    if (!badge) return;
     badge.classList.add('swap');
     setTimeout(function () { badge.textContent = it.badge; badge.className = 'vp-badge kind-' + it.kind + ' swap'; void badge.offsetWidth; badge.classList.remove('swap'); }, 160);
   }
@@ -3164,19 +3164,23 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     fit();
     setBadge(items[i]);
     if (i === 0) { tryPlay(video); } else { setTimeout(function () { if (cur !== 0) video.pause(); }, 600); }
-    cap.innerHTML = '<b>' + esc(items[i].t) + '</b><span>' + esc(items[i].d) + '</span>';
-    cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    if (cap) {
+      cap.innerHTML = '<b>' + esc(items[i].t) + '</b><span>' + esc(items[i].d) + '</span>';
+      cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    }
     var tb = thumbs[i];
-    if (tb && strip.scrollTo) { var target = tb.offsetLeft - (strip.clientWidth - tb.offsetWidth) / 2; strip.scrollTo({ left: Math.max(-1e5, target), behavior: 'smooth' }); }
+    if (tb && strip && strip.scrollTo) { var target = tb.offsetLeft - (strip.clientWidth - tb.offsetWidth) / 2; strip.scrollTo({ left: Math.max(-1e5, target), behavior: 'smooth' }); }
     light();
   }
   thumbs.forEach(function (b) { b.addEventListener('click', function () { select(+b.dataset.vp); }); });
+  function lbIsOpen() { return !!(lb && lb.classList.contains('open')); }
   function openLb() {
+    if (!lb || !lbMedia || !lbCap) return;
     var it = items[cur];
     if (it.video) {
       video.pause();
       lbMedia.innerHTML = '<video src="' + it.video + '" poster="' + it.poster + '" autoplay muted loop playsinline webkit-playsinline controls controlsList="nodownload nofullscreen"></video>';
-      var lv = lbMedia.querySelector('video'); lv.muted = true; lv.defaultMuted = true; tryPlay(lv);
+      var lv = lbMedia.querySelector('video'); if (lv) { lv.muted = true; lv.defaultMuted = true; tryPlay(lv); }
     } else {
       lbMedia.innerHTML = '<img src="' + it.img + '" alt="' + esc(it.t) + '">';
     }
@@ -3188,26 +3192,29 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     light();
   }
   function closeLb() {
+    if (!lb || !lbMedia) return;
     var lv = lbMedia.querySelector('video');
     if (lv) { lv.pause(); }
     S('lbClose');
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = '';
-    setTimeout(function () { if (!lb.classList.contains('open')) lbMedia.innerHTML = ''; }, 320);
+    setTimeout(function () { if (lb && lbMedia && !lb.classList.contains('open')) lbMedia.innerHTML = ''; }, 320);
     if (cur === 0) tryPlay(video);
   }
-  document.getElementById('vpOpen').addEventListener('click', openLb);
-  document.getElementById('vpLbX').addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbMedia) closeLb(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
-  try { var tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.BackButton && tg.onEvent) { var obs = new MutationObserver(function () { if (lb.classList.contains('open')) tg.BackButton.show(); }); obs.observe(lb, { attributes: true, attributeFilter: ['class'] }); tg.onEvent('backButtonClicked', function () { if (lb.classList.contains('open')) closeLb(); }); } } catch (e) {}
+  var vpOpen = document.getElementById('vpOpen');
+  if (vpOpen) vpOpen.addEventListener('click', openLb);
+  var vpLbX = document.getElementById('vpLbX');
+  if (vpLbX) vpLbX.addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
+  if (lb) lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbMedia) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lbIsOpen()) closeLb(); });
+  try { var tg = window.Telegram && window.Telegram.WebApp; if (tg && tg.BackButton && tg.onEvent && lb) { var obs = new MutationObserver(function () { if (lbIsOpen()) tg.BackButton.show(); }); obs.observe(lb, { attributes: true, attributeFilter: ['class'] }); tg.onEvent('backButtonClicked', function () { if (lbIsOpen()) closeLb(); }); } } catch (e) {}
   // keep the teaser playing only while visible; resume after iOS suspends it
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { en.forEach(function (x) { if (cur !== 0 || lb.classList.contains('open')) return; if (x.isIntersecting) tryPlay(video); else video.pause(); }); }, { threshold: 0.2 }).observe(stage);
+    new IntersectionObserver(function (en) { en.forEach(function (x) { if (cur !== 0 || lbIsOpen()) return; if (x.isIntersecting) tryPlay(video); else video.pause(); }); }, { threshold: 0.2 }).observe(stage);
   }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && cur === 0 && !lb.classList.contains('open')) tryPlay(video); });
-  document.addEventListener('touchstart', function once() { if (cur === 0 && !lb.classList.contains('open')) tryPlay(video); document.removeEventListener('touchstart', once); }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && cur === 0 && !lbIsOpen()) tryPlay(video); });
+  document.addEventListener('touchstart', function once() { if (cur === 0 && !lbIsOpen()) tryPlay(video); document.removeEventListener('touchstart', once); }, { passive: true });
   window.addEventListener('resize', fit);
   video.muted = true; video.defaultMuted = true;
   fit(); tryPlay(video);
@@ -3224,7 +3231,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
 <section class="dk-slide" aria-label="החזון" aria-hidden="true"><div class="dk-in">
 <p class="dk-k"><b>01</b>החזון · <bdi>LEVEX / LEVEXp</bdi></p>
 <div class="dk-logo-row"><img class="dk-logo" src="logo-unified.svg" alt="" width="104" height="104"></div>
-<h2 class="dk-h">איך נשארים <em>היוצרים</em> של החיים שלנו בעידן ה-AI?</h2>
+<h2 class="dk-h">איך נשארים <em>היוצרים</em> של החיים שלנו בעידן ה־<bdi dir="ltr">AI</bdi>?</h2>
 <p class="dk-p">ה-AI כבר יודע לכתוב, לתכנן ולהחליט בשבילנו. האתגר האמיתי הוא <b>ההאצלה הגדולה</b>: שנמסור לו בהדרגה את הלמידה, היצירה והבחירות, ונשכח איך עושים אותן בעצמנו.</p>
 <div class="dk-cards">
 <div class="dk-card dim"><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span><div class="dk-tx"><b>גלילה פסיבית</b><span>הקשב נשאב פנימה, ובסוף לא נשאר כלום בעולם האמיתי.</span></div></div>
@@ -3307,7 +3314,6 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
 <div class="dk-card "><span class="dk-ic"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-coin"/></svg></span><div class="dk-tx"><b>מענקים ואנג׳לים</b><span>לממן את הקמת הפיילוט הראשון ואת המשחק עצמו.</span></div></div>
 </div>
 <div class="dk-cta">
-<button type="button" class="main" data-dk-go="sim"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-portal"/></svg>להדגמה</button>
 <button type="button" class="ghost" data-dk-go="form"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>לשיחה</button>
 </div>
 <p class="dk-note">הפרויקט בפיתוח וטרם הושק. הוויזואלים מסומנים כקונספט, וההדגמה אינה המשחק עצמו.</p>
@@ -3448,8 +3454,12 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     root.dir = lang === "he" ? "rtl" : "ltr";
     if (langBtn) {
       langBtn.textContent = lang === "he" ? "Русский" : "עברית";
-      langBtn.setAttribute("aria-label", lang === "he" ? "Переключить на русский" : "עבור לעברית");
+      langBtn.setAttribute("aria-label", lang === "he" ? "Переключить на русский" : "מעבר לעברית");
     }
+    var sfxBtn = document.getElementById("sfxBtn");
+    if (sfxBtn) sfxBtn.setAttribute("aria-label", lang === "ru" ? "Звук" : "סאונד");
+    var proposalForm = document.getElementById("proposalForm");
+    if (proposalForm) proposalForm.setAttribute("dir", "rtl");
     try { localStorage.setItem("levex_ui_lang", lang); } catch (e) {}
   }
 
@@ -3491,11 +3501,11 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     "#pilotCalc": "partners",
     "#partners": "partners",
     "#proposalForm": "form",
-    "#form": "form",
-    "#sim": "sim"
+    "#form": "form"
   };
 
   function activateTab(tabName) {
+    if (!tabName || !document.getElementById("panel-" + tabName)) return;
     var tabs = document.querySelectorAll('.tab[data-tab]');
     var panels = document.querySelectorAll('.panel');
     tabs.forEach(function (t) {
