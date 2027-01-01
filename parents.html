@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-ui-lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04060f">
+<meta name="description" content="LEVEXp: דף להורים ולשותפים. המשחק בפיתוח וטרם הושק.">
+<title>LEVEXp · להורים ולשותפים</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root {
+    --lx-touch-min: 44px;
+    --lx-bg-deep: #03040c;
+    --lx-bg-sky: #0a0d2e;
+    --lx-bg: #04060f;
+    --lx-panel-top: #0b1236;
+    --lx-outline: #0a1c46;
+    --lx-violet: #b47bff;
+    --lx-cyan: #22e1ff;
+    --lx-cyan-soft: #7ff3ff;
+    --lx-gold: #ffd23d;
+    --lx-text: #f5f8ff;
+    --lx-text-2: #d2def7;
+    --lx-text-muted: #b3c5ea;
+    --lx-grad-neon: linear-gradient(90deg, #b47bff, #22e1ff);
+    --lx-grad-btn: linear-gradient(90deg, #160b3a, #071a3a);
+    --lx-font: "Noto Sans Hebrew", "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-padding-top: 16px; }
+  html[data-ui-lang="he"] .lang-ru { display: none !important; }
+  html[data-ui-lang="ru"] .lang-he { display: none !important; }
+  html[data-text-size="xl"] body { font-size: 21px; }
+  body {
+    min-height: 100vh;
+    background: var(--lx-bg);
+    background-image:
+      radial-gradient(120% 60% at 50% -10%, rgba(180,123,255,.28), transparent 60%),
+      radial-gradient(80% 40% at 100% 30%, rgba(34,225,255,.14), transparent 60%),
+      linear-gradient(180deg, var(--lx-bg-deep), var(--lx-bg-sky) 40%, #04061a);
+    background-attachment: fixed;
+    color: var(--lx-text);
+    font-family: var(--lx-font);
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .skip {
+    position: absolute;
+    inset-inline-start: 12px;
+    top: -80px;
+    z-index: 80;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #0b1236;
+    color: #fff;
+  }
+  .skip:focus { top: 12px; }
+  .top-tools {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: calc(12px + var(--safe-top)) 14px 0;
+  }
+  .tool-pill, .nav a, .btn, .help a {
+    min-height: var(--lx-touch-min);
+  }
+  .tool-pill {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(127, 243, 255, .45);
+    background: rgba(10, 16, 48, .92);
+    color: #f5f8ff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tool-pill:focus-visible, a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--lx-cyan);
+    outline-offset: 2px;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px 14px calc(28px + var(--safe-bottom));
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .brand img { width: 52px; height: 52px; object-fit: contain; }
+  .brand strong {
+    font-size: 28px;
+    letter-spacing: .4px;
+    direction: ltr;
+    background: var(--lx-grad-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 10px; }
+  h2 { font-size: 24px; line-height: 1.28; margin: 0 0 10px; }
+  h3 { font-size: 18px; line-height: 1.35; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--lx-text-2); }
+  .badge, .plan, .draft {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .badge {
+    color: var(--lx-gold);
+    border: 1px solid rgba(255,210,61,.45);
+    background: rgba(255,210,61,.07);
+  }
+  .plan {
+    color: var(--lx-gold);
+    border: 1px solid rgba(255,210,61,.45);
+    background: rgba(255,210,61,.08);
+    margin-bottom: 8px;
+  }
+  .draft {
+    color: var(--lx-cyan-soft);
+    border: 1px solid rgba(34,225,255,.4);
+    background: rgba(34,225,255,.08);
+    margin-bottom: 10px;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 18px;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--lx-outline);
+    background: rgba(10,16,48,.8);
+    color: var(--lx-text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--lx-panel-top), var(--lx-bg) 90%);
+    border: 1px solid var(--lx-outline);
+    border-radius: 18px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    scroll-margin-top: 16px;
+  }
+  .card h3 { margin-top: 14px; }
+  .card h2 + .grid, .card h2 + .steps, .card h2 + p { margin-top: 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .box {
+    background: rgba(14, 24, 68, .72);
+    border: 1.5px solid rgba(127, 243, 255, .22);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .box p { margin: 0; color: var(--lx-text-2); font-size: 16.5px; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .steps li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .num {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #04060f;
+    background: var(--lx-grad-neon);
+  }
+  .pics {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  figure { margin: 0; }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--lx-outline);
+  }
+  figcaption { margin-top: 6px; color: var(--lx-text-2); font-size: 15px; }
+  .help { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+  .help a {
+    display: grid;
+    grid-template-columns: 4.6em 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(34,225,255,.35);
+    color: var(--lx-cyan-soft);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .help a:not(:has(bdi)) { grid-template-columns: 1fr; }
+  .help bdi { direction: ltr; unicode-bidi: isolate; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    border: 1.5px solid transparent;
+    color: var(--lx-text);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--lx-grad-btn) padding-box, var(--lx-grad-neon) border-box;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--lx-cyan-soft);
+    font-weight: 700;
+  }
+  .footer { text-align: center; color: var(--lx-text-muted); font-size: 14px; margin-top: 8px; }
+  @media (min-width: 640px) {
+    body { font-size: 19px; }
+    .wrap, .top-tools { padding-inline: 22px; }
+    h1 { font-size: 34px; }
+    .grid, .pics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 24px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="lang-he">לדלג לתוכן</span><span class="lang-ru">К содержанию</span></a>
+<div class="top-tools" role="region" aria-label="Language and text size">
+  <button type="button" class="tool-pill" id="langToggle" aria-label="Switch language Hebrew / Russian">Русский</button>
+  <button type="button" class="tool-pill" id="textSizeToggle" aria-pressed="false" aria-label="Increase text size"><bdi dir="ltr">A+</bdi></button>
+</div>
+
+<main class="wrap" id="main">
+  <p><a class="back" href="./"><span class="lang-he">חזרה לאתר</span><span class="lang-ru">На сайт</span></a></p>
+  <header>
+    <div class="brand">
+      <img src="logo.png" width="52" height="52" alt="">
+      <strong>LEVEXp</strong>
+    </div>
+    <p class="badge"><span class="lang-he">בפיתוח · טרם הושק</span><span class="lang-ru">В разработке · до запуска</span></p>
+    <div class="lang-he">
+      <p class="draft">טיוטת עברית. לבדיקת דובר או דוברת עברית.</p>
+      <h1>להורים ולשותפים</h1>
+      <p class="muted">מה המשחק עושה היום, מה עוד לא קיים, ואיך לפנות. בלי מספרים ובלי שותפים מומצאים.</p>
+    </div>
+    <div class="lang-ru">
+      <h1>Родителям и партнёрам</h1>
+      <p class="muted">Что игра делает сегодня, чего ещё нет, и как написать. Без выдуманных цифр и партнёров.</p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="разделы страницы">
+    <a href="#learn"><span class="lang-he">מה לומדים</span><span class="lang-ru">Чему учит</span></a>
+    <a href="#day"><span class="lang-he">יום במשחק</span><span class="lang-ru">День</span></a>
+    <a href="#safety"><span class="lang-he">בטיחות</span><span class="lang-ru">Безопасность</span></a>
+    <a href="#parents"><span class="lang-he">הורים</span><span class="lang-ru">Родителям</span></a>
+    <a href="#partners"><span class="lang-he">שותפים</span><span class="lang-ru">Партнёрам</span></a>
+  </nav>
+
+  <section class="card" id="learn">
+    <div class="lang-he">
+      <h2>מה לומדים, ולמה כך</h2>
+      <p>הילד או הילדה עושים מעשה בחיים. במשחק נדלקת כיפה בעיר של כיפות זכוכית.</p>
+      <div class="grid">
+        <div class="box"><h3>קריאה ולימוד</h3><p>קריאה לפי הגיל, ושאלות קצרות עם הסבר אחרי כל תשובה.</p></div>
+        <div class="box"><h3>תנועה ושקט</h3><p>במשחק יש הליכה, וגם 10 דקות בשקט.</p></div>
+        <div class="box"><h3>בית ומשפחה</h3><p>אפשר להתקשר לקרובים. בישול עם המשפחה מופיע באתר כאיור רעיון, לא כמשימה מוכנה.</p></div>
+      </div>
+      <p class="muted">אין כאן מחקר ואין הבטחת תוצאה. הסיבה לעיצוב פשוטה: קודם מעשה, אחר כך אור בכיפה. אחרי תשובה בבליץ רואים את התשובה הנכונה והסבר קצר. הגיל משנה את אורך הקריאה. העניין משנה את נושא השאלות.</p>
+    </div>
+    <div class="lang-ru">
+      <h2>Чему учит и почему так устроено</h2>
+      <p>Ребёнок делает дело в жизни. В игре загорается купол в городе из стеклянных куполов.</p>
+      <div class="grid">
+        <div class="box"><h3>Чтение и учёба</h3><p>Чтение по возрасту и короткие вопросы с объяснением после каждого ответа.</p></div>
+        <div class="box"><h3>Движение и тишина</h3><p>В игре есть прогулка и 10 минут тишины.</p></div>
+        <div class="box"><h3>Дом и семья</h3><p>Можно позвонить родным. Готовка с семьёй есть на сайте как рисунок идеи, не как готовый вызов.</p></div>
+      </div>
+      <p class="muted">Здесь нет исследования и нет обещания результата. Замысел простой: сначала дело, потом свет на куполе. После ответа в блице видны верный вариант и короткое объяснение. Возраст меняет длину чтения. Интерес меняет тему вопросов.</p>
+    </div>
+    <div class="pics">
+      <figure>
+        <img src="assets/concept/concept-reading-480.webp" width="480" height="853" alt="">
+        <figcaption class="lang-he">איור רעיון, לא צילום מסך. קריאה.</figcaption>
+        <figcaption class="lang-ru">Рисунок идеи, не снимок игры. Чтение.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/concept/concept-park-480.webp" width="480" height="853" alt="">
+        <figcaption class="lang-he">איור רעיון, לא צילום מסך. רגע שקט.</figcaption>
+        <figcaption class="lang-ru">Рисунок идеи, не снимок игры. Тихий момент.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/concept/concept-kitchen-480.webp" width="480" height="853" alt="">
+        <figcaption class="lang-he">איור רעיון. בישול עם המשפחה עוד לא משימה במשחק.</figcaption>
+        <figcaption class="lang-ru">Рисунок идеи. Готовка с семьёй пока не вызов в игре.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card" id="day">
+    <div class="lang-he">
+      <h2>יום במשחק</h2>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">1</span><div><h3>גיל ועניין</h3><p class="muted">בוחרים גיל: 10-13, 14-15 או 16-17. ועניין: ספורט, מוזיקה, משחקים וקוד, או קולנוע ועיצוב. הבחירה נשמרת במכשיר.</p></div></li>
+        <li><span class="num" aria-hidden="true">2</span><div><h3>בליץ ידע</h3><p class="muted">5 שאלות. אפשר לעצור. אחרי כל תשובה יש הסבר.</p></div></li>
+        <li><span class="num" aria-hidden="true">3</span><div><h3>קריאה</h3><p class="muted">יש כיוון לפי הגיל: בערך 10, 15 או 20 דקות. אפשר לקרוא פחות או יותר. הסימון הוא של הילד או הילדה.</p></div></li>
+        <li><span class="num" aria-hidden="true">4</span><div><h3>משימה קצרה</h3><p class="muted">להסביר מחשבה אחת, בקול או לעצמך. הטקסט לא נשלח למשחק. זה לא מפגש עם מבוגר זר.</p></div></li>
+        <li><span class="num" aria-hidden="true">5</span><div><h3>העיר</h3><p class="muted">צעד שסומן מוסיף אור לכיפה. במפה יש גם הליכה, שקט, וקשר עם אדם קרוב.</p></div></li>
+      </ol>
+    </div>
+    <div class="lang-ru">
+      <h2>День в игре</h2>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">1</span><div><h3>Возраст и интерес</h3><p class="muted">Возраст: 10-13, 14-15 или 16-17. Интерес: спорт, музыка, игры и код, либо кино и дизайн. Выбор хранится на устройстве.</p></div></li>
+        <li><span class="num" aria-hidden="true">2</span><div><h3>Блиц знаний</h3><p class="muted">5 вопросов. Можно остановиться. После каждого ответа есть объяснение.</p></div></li>
+        <li><span class="num" aria-hidden="true">3</span><div><h3>Чтение</h3><p class="muted">Ориентир по возрасту: около 10, 15 или 20 минут. Можно меньше или больше. Отмечает сам ребёнок.</p></div></li>
+        <li><span class="num" aria-hidden="true">4</span><div><h3>Короткая задача</h3><p class="muted">Объяснить одну мысль вслух или себе. Текст в игру не отправляется. Это не встреча с чужим взрослым.</p></div></li>
+        <li><span class="num" aria-hidden="true">5</span><div><h3>Город</h3><p class="muted">Отмеченный шаг добавляет свет куполу. На карте также есть прогулка, тишина и связь с близким человеком.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card" id="safety">
+    <div class="lang-he">
+      <h2>בטיחות ופרטיות</h2>
+      <div class="grid">
+        <div class="box"><h3>בלי חשבון הורה</h3><p>היום אין חשבונות ואין כניסה ציבורית. המשחק לא הושק.</p></div>
+        <div class="box"><h3>מה נשאר במכשיר</h3><p>גיל, עניין, וצעדי התוכנית של היום נשמרים בדפדפן. הם לא נשלחים לשרת.</p></div>
+        <div class="box"><h3>בלי השוואה</h3><p>בתוכנית היום אין טבלת דירוג מול ילדים אחרים. אפשר לא לסגור את התוכנית.</p></div>
+        <div class="box"><h3>מתחת לגיל 14</h3><p>בלי גיל מאומת נשארים חמשת המקומות הבסיסיים, בלי משחק פתוח ברשת.</p></div>
+        <div class="box"><h3>תמונות</h3><p>העלאת תמונות כבויה כברירת מחדל.</p></div>
+        <div class="box"><h3>הודעות</h3><p>באתגרי הצוות אין הודעות פרטיות. הטקסט של משימת ההסבר לא נשלח.</p></div>
+      </div>
+      <h3>עזרה בתוך המשחק</h3>
+      <p class="muted">מסך העזרה נפתח מההגדרות. זה לא מחליף אדם קרוב. אם יש סכנה עכשיו: 100 או 101.</p>
+    </div>
+    <div class="lang-ru">
+      <h2>Безопасность и приватность</h2>
+      <div class="grid">
+        <div class="box"><h3>Нет кабинета родителя</h3><p>Сегодня нет аккаунтов и нет публичного входа. Игра не запущена.</p></div>
+        <div class="box"><h3>Что остаётся на устройстве</h3><p>Возраст, интерес и шаги сегодняшней программы хранятся в браузере. На сервер они не уходят.</p></div>
+        <div class="box"><h3>Без сравнения</h3><p>В программе дня нет рейтинга среди других детей. Программу можно не закрывать.</p></div>
+        <div class="box"><h3>Младше 14</h3><p>Без подтверждённого возраста остаются пять основных мест, без открытой игры в сети.</p></div>
+        <div class="box"><h3>Фото</h3><p>Загрузка фото выключена по умолчанию.</p></div>
+        <div class="box"><h3>Сообщения</h3><p>В вызовах команды нет личных сообщений. Текст задачи на объяснение не отправляется.</p></div>
+      </div>
+      <h3>Помощь внутри игры</h3>
+      <p class="muted">Экран помощи открывается из настроек. Это не замена близкому человеку. Если опасность сейчас: 100 или 101.</p>
+    </div>
+    <ul class="help">
+      <li><a href="tel:100"><bdi>100</bdi> <span class="lang-he">משטרה, סכנה עכשיו</span><span class="lang-ru">полиция, опасность сейчас</span></a></li>
+      <li><a href="tel:101"><bdi>101</bdi> <span class="lang-he">מד״א, עזרה רפואית דחופה</span><span class="lang-ru">скорая, срочная медицинская помощь</span></a></li>
+      <li><a href="tel:105"><bdi>105</bdi> <span class="lang-he">הגנה על ילדים ברשת. לא שירות חירום</span><span class="lang-ru">защита детей в сети. Не экстренная служба</span></a></li>
+      <li><a href="tel:1201"><bdi>1201</bdi> <span class="lang-he">ער״ן, שיחה עם אדם</span><span class="lang-ru">Эран, разговор с человеком</span></a></li>
+      <li><a href="tel:118"><bdi>118</bdi> <span class="lang-he">מוקד הרווחה, אם בבית לא בטוח</span><span class="lang-ru">социальная служба, если дома небезопасно</span></a></li>
+      <li><a href="https://sahar.org.il/help/"><span class="lang-he">סה״ר, צ׳אט או וואטסאפ</span><span class="lang-ru">САХАР, чат на иврите и арабском</span></a></li>
+    </ul>
+    <div class="lang-he">
+      <p class="muted">אם הודעה בצ׳אט נראית מסוכנת, המשחק יכול לשמור סימון בלי הטקסט: רמה, נושא, שעה. זה לא אומר שמישהו קרא את ההודעה או שייצרו קשר. התראות לליה כבויות כברירת מחדל.</p>
+    </div>
+    <div class="lang-ru">
+      <p class="muted">Если сообщение в чате похоже на опасное, игра может сохранить отметку без текста: уровень, тема, время. Это не значит, что кто-то прочитал сообщение или что с ребёнком свяжутся. Уведомления Лие по умолчанию выключены.</p>
+    </div>
+  </section>
+
+  <section class="card" id="parents">
+    <div class="lang-he">
+      <h2>איך הורים משתתפים</h2>
+      <p>היום אין כניסת הורה. אפשר לשבת ליד הילד או הילדה, לראות את תוכנית היום, ולדעת שמסך העזרה נמצא בהגדרות.</p>
+      <p class="plan">מתוכנן, עדיין לא במשחק</p>
+      <p>החלטת ליה: מבוגר יכול להיות מנטור לילד או לילדה רק ברשות ההורה. כל חומר שמבוגר מעלה עובר בדיקה, וקודם מגיע להורים. החשבון, ההרשאה והבדיקה עוד לא נבנו. יש גם שאלות פתוחות לבדיקה משפטית.</p>
+    </div>
+    <div class="lang-ru">
+      <h2>Как участвуют родители</h2>
+      <p>Сегодня входа для родителя нет. Можно сесть рядом, увидеть программу дня и знать, что экран помощи лежит в настройках.</p>
+      <p class="plan">Запланировано, в игре ещё нет</p>
+      <p>Решение Лии: взрослый может стать наставником ребёнка только с разрешения родителя. Любой материал от взрослого проверяется и сначала уходит родителям. Аккаунт, разрешение и проверка ещё не собраны. Есть и открытые вопросы для юридической проверки.</p>
+    </div>
+  </section>
+
+  <section class="card" id="partners">
+    <div class="lang-he">
+      <h2>לבית ספר, לעמותה ולחסות</h2>
+      <p>המשחק בפיתוח. פיילוט עוד לא התחיל. אין כאן רשימת שותפים.</p>
+      <p>אפשר לכתוב בטופס שבאתר. זו דרך הקשר שכבר קיימת. מחוץ לטלגרם הטופס מכין טקסט להעתקה, ושולחים אותו לבוט של LEVEXp בטלגרם.</p>
+      <a class="btn" href="./?lang=he#proposalForm" id="formLinkHe">לטופס באתר</a>
+    </div>
+    <div class="lang-ru">
+      <h2>Школе, НКО и спонсору</h2>
+      <p>Игра в разработке. Пилот ещё не начался. Списка партнёров здесь нет.</p>
+      <p>Написать можно через форму на этом сайте. Вне Telegram форма готовит текст, его копируют и отправляют боту LEVEXp в Telegram.</p>
+      <a class="btn" href="./?lang=ru#proposalForm" id="formLinkRu">Открыть форму на сайте</a>
+    </div>
+  </section>
+
+  <p class="footer">LEVEXp · <span class="lang-he">להורים ולשותפים</span><span class="lang-ru">родителям и партнёрам</span></p>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var langBtn = document.getElementById("langToggle");
+  var sizeBtn = document.getElementById("textSizeToggle");
+
+  function applyLang(lang) {
+    lang = lang === "ru" ? "ru" : "he";
+    root.dataset.uiLang = lang;
+    root.lang = lang;
+    root.dir = lang === "he" ? "rtl" : "ltr";
+    document.title = lang === "ru" ? "LEVEXp · Родителям и партнёрам" : "LEVEXp · להורים ולשותפים";
+    if (langBtn) {
+      langBtn.textContent = lang === "he" ? "Русский" : "עברית";
+      langBtn.setAttribute("aria-label", lang === "he" ? "Переключить на русский" : "מעבר לעברית");
+    }
+    if (sizeBtn) {
+      sizeBtn.setAttribute("aria-label", lang === "ru"
+        ? (root.dataset.textSize === "xl" ? "Обычный размер текста" : "Крупный текст")
+        : (root.dataset.textSize === "xl" ? "גודל טקסט רגיל" : "הגדלת טקסט"));
+    }
+    var nav = document.querySelector(".nav");
+    if (nav) nav.setAttribute("aria-label", lang === "ru" ? "Разделы страницы" : "חלקי הדף");
+    try { localStorage.setItem("levex_ui_lang", lang); } catch (e) {}
+    try {
+      var next = new URL(location.href);
+      next.searchParams.set("lang", lang);
+      history.replaceState(null, "", next.pathname + next.search + next.hash);
+    } catch (e) {}
+  }
+
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
+      applyLang(root.dataset.uiLang === "ru" ? "he" : "ru");
+    });
+  }
+
+  var params = new URLSearchParams(location.search);
+  var qLang = params.get("lang");
+  if (qLang === "ru" || qLang === "he") applyLang(qLang);
+  else {
+    try {
+      var saved = localStorage.getItem("levex_ui_lang");
+      if (saved === "ru" || saved === "he") applyLang(saved);
+    } catch (e) {}
+  }
+
+  function formHref() {
+    return "./?lang=" + (root.dataset.uiLang === "ru" ? "ru" : "he") + "#proposalForm";
+  }
+  var formHe = document.getElementById("formLinkHe");
+  var formRu = document.getElementById("formLinkRu");
+  function syncFormLinks() {
+    if (formHe) formHe.href = formHref();
+    if (formRu) formRu.href = formHref();
+  }
+  syncFormLinks();
+  if (langBtn) langBtn.addEventListener("click", syncFormLinks);
+
+  if (sizeBtn) {
+    sizeBtn.addEventListener("click", function () {
+      var isXl = root.dataset.textSize === "xl";
+      root.dataset.textSize = isXl ? "" : "xl";
+      sizeBtn.setAttribute("aria-pressed", isXl ? "false" : "true");
+      sizeBtn.innerHTML = isXl ? '<bdi dir="ltr">A+</bdi>' : '<bdi dir="ltr">A++</bdi>';
+      applyLang(root.dataset.uiLang);
+    });
+  }
+})();
+</script>
+</body>
+</html>

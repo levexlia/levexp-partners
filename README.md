@@ -2,6 +2,8 @@
 
 Static partner page for LEVEXp (Hebrew, RTL) and a small in-browser simulator.
 
+Parents and partners: `parents.html`. Hebrew on that page is a draft for a native speaker. The page describes the game as it is in the LEVEXp repo, and marks mentor accounts and parent permission as planned.
+
 ## Strings mirrored from the game
 
 Some Hebrew strings are copies of the game's i18n files and must be changed together with them:

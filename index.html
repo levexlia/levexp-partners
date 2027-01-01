@@ -1278,6 +1278,26 @@ body > .top-tools:not(#fxCanvas) {
   border-radius: 13px;
 }
 .tab > span { overflow: visible; text-overflow: clip; white-space: normal; }
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.tab-row { display: contents; }
+@media (max-width: 780px) {
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+a.tab-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--lx-cyan-soft);
+  border-color: rgba(34,225,255,.45);
+}
 
 /* Cards & Typography upgraded for effortless reading */
 .card {
@@ -1930,7 +1950,8 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     <button type="button" class="dk-open" id="dkOpen" aria-haspopup="dialog"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-deck"/></svg><span><span class="lang-he">מצגת מלאה · 7 שקפים</span><span class="lang-ru">Полная презентация · 7 слайдов</span></span><svg class="lx-ico dk-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="ניווט ראשי">
+  <nav class="tabs" aria-label="ניווט ראשי">
+    <div class="tab-row" role="tablist" aria-label="ניווט ראשי">
     <button class="tab" role="tab" id="tab-about" data-tab="about" aria-selected="true" aria-controls="panel-about">
       <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>
       <span class="lang-he">הרעיון</span><span class="lang-ru">Идея LEVEX</span>
@@ -1951,6 +1972,10 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
       <svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
       <span class="lang-he">יצירת קשר</span><span class="lang-ru">Связаться</span>
     </button>
+    </div>
+    <a class="tab tab-link" id="parentsNav" href="parents.html">
+      <span class="lang-he">להורים</span><span class="lang-ru">Родителям</span>
+    </a>
   </nav>
 
   <!-- ABOUT -->
@@ -2423,7 +2448,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
   }
 
   /* ---------- Tabs ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-tab]"));
   var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
   function showTab(name, scroll) {
     if (!name || !document.getElementById("panel-" + name)) return;
@@ -3456,6 +3481,8 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
       langBtn.textContent = lang === "he" ? "Русский" : "עברית";
       langBtn.setAttribute("aria-label", lang === "he" ? "Переключить на русский" : "מעבר לעברית");
     }
+    var parentsNav = document.getElementById("parentsNav");
+    if (parentsNav) parentsNav.href = "parents.html?lang=" + lang;
     var sfxBtn = document.getElementById("sfxBtn");
     if (sfxBtn) sfxBtn.setAttribute("aria-label", lang === "ru" ? "Звук" : "סאונד");
     var proposalForm = document.getElementById("proposalForm");
@@ -3480,6 +3507,11 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     } catch (e) {}
   }
 
+  var parentsNavReady = document.getElementById("parentsNav");
+  if (parentsNavReady) {
+    parentsNavReady.href = "parents.html?lang=" + (root.dataset.uiLang === "ru" ? "ru" : "he");
+  }
+
   if (sizeBtn) {
     sizeBtn.addEventListener("click", function () {
       var isXl = root.dataset.textSize === "xl";
@@ -3501,6 +3533,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     "#pilotCalc": "partners",
     "#partners": "partners",
     "#proposalForm": "form",
+    "#formCard": "form",
     "#form": "form"
   };
 
