@@ -1328,7 +1328,13 @@ p, li { font-size: 19px; line-height: 1.72; color: var(--lx-text); }
 .btn, .cta-link { font-size: 18px; min-height: 48px; padding: 12px 22px; }
 label { font-size: 18px; }
 #proposalForm { direction: rtl; text-align: right; }
-html[data-ui-lang="ru"] #proposalForm { direction: rtl; text-align: right; }
+html[data-ui-lang="ru"] #proposalForm { direction: ltr; text-align: left; }
+html[data-ui-lang="ru"] #proposalForm select {
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  padding-inline-start: 14px;
+  padding-inline-end: 32px;
+}
+html[data-ui-lang="ru"] pre.summary { text-align: left; direction: ltr; }
 input, textarea, select { font-size: 18px !important; padding: 14px 16px !important; }
 .err { font-size: 15px; }
 .subhead { font-size: 20px; margin: 24px 0 12px; }
@@ -2361,21 +2367,21 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
   <!-- UPDATES -->
   <section class="panel" id="panel-form" role="tabpanel" aria-labelledby="tab-form">
     <div class="card" id="formCard">
-      <h2>ספרו לנו מה בראש שלכם</h2>
-      <p class="muted small">כמה שורות מספיקות.</p>
+      <h2><span class="lang-he">ספרו לנו מה בראש שלכם</span><span class="lang-ru">Расскажите, о чём хотите поговорить</span></h2>
+      <p class="muted small"><span class="lang-he">כמה שורות מספיקות.</span><span class="lang-ru">Хватит нескольких строк.</span></p>
       <form id="proposalForm" dir="rtl" novalidate>
-        <label for="f-name">איך אפשר לקרוא לכם? <span class="req">*</span></label>
+        <label for="f-name"><span class="lang-he">איך אפשר לקרוא לכם?</span><span class="lang-ru">Как к вам обращаться?</span> <span class="req">*</span></label>
         <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="שם מלא או שם פרטי">
-        <p class="err" data-err="name">נשמח לדעת איך לקרוא לכם</p>
+        <p class="err" data-err="name"><span class="lang-he">נשמח לדעת איך לקרוא לכם</span><span class="lang-ru">Напишите, как к вам обращаться.</span></p>
 
-        <label for="f-org">ארגון / תפקיד</label>
+        <label for="f-org"><span class="lang-he">ארגון / תפקיד</span><span class="lang-ru">Организация или роль</span></label>
         <input id="f-org" name="org" type="text" autocomplete="organization" maxlength="120" placeholder="למשל: רכזת נוער ברשות, מייסד סטארטאפ, מורה">
 
-        <label for="f-contact">איך אפשר ליצור איתכם קשר? <span class="req">*</span></label>
+        <label for="f-contact"><span class="lang-he">איך אפשר ליצור איתכם קשר?</span><span class="lang-ru">Как с вами связаться?</span> <span class="req">*</span></label>
         <input id="f-contact" name="contact" type="text" maxlength="120" placeholder="טלפון, אימייל או @username בטלגרם">
-        <p class="err" data-err="contact">חסרה דרך ליצירת קשר, מספיקה אחת.</p>
+        <p class="err" data-err="contact"><span class="lang-he">חסרה דרך ליצירת קשר, מספיקה אחת.</span><span class="lang-ru">Нужен хотя бы один способ связи.</span></p>
 
-        <label for="f-type">על מה נדבר? <span class="req">*</span></label>
+        <label for="f-type"><span class="lang-he">על מה נדבר?</span><span class="lang-ru">О чём поговорим?</span> <span class="req">*</span></label>
         <select id="f-type" name="type">
           <option value="">בחירת נושא…</option>
           <option value="invest">השקעה / מענק</option>
@@ -2385,14 +2391,14 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
           <option value="pilot">פיילוט / ניסוי משותף</option>
           <option value="other">משהו אחר</option>
         </select>
-        <p class="err" data-err="type">עוד לא נבחר נושא לשיחה.</p>
+        <p class="err" data-err="type"><span class="lang-he">עוד לא נבחר נושא לשיחה.</span><span class="lang-ru">Сначала выберите тему разговора.</span></p>
 
-        <label for="f-details">מה הרעיון? <span class="req">*</span></label>
+        <label for="f-details"><span class="lang-he">מה הרעיון?</span><span class="lang-ru">В чём идея?</span> <span class="req">*</span></label>
         <textarea id="f-details" name="details" maxlength="1500" placeholder="ספרו בכמה שורות מה בראש שלכם ומה אפשר לבנות ביחד."></textarea>
         <div class="counter"><span id="detailsCount">0</span>/1500</div>
-        <p class="err" data-err="details">עוד כמה מילים, לפחות 10 תווים</p>
+        <p class="err" data-err="details"><span class="lang-he">עוד כמה מילים, לפחות 10 תווים</span><span class="lang-ru">Нужно ещё несколько слов, хотя бы 10 знаков.</span></p>
 
-        <button class="btn has-ico" type="submit" id="submitBtn"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg>שליחת ההצעה</button>
+        <button class="btn has-ico" type="submit" id="submitBtn"><svg class="lx-ico" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg><span class="lang-he">שליחת ההצעה</span><span class="lang-ru">Отправить</span></button>
         <p class="note" id="envNote"></p>
       </form>
     </div>
@@ -2478,22 +2484,112 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
   var envNote = document.getElementById("envNote");
   var submitted = false;
 
-  var TYPE_LABELS = {
-    invest: "השקעה / מענק",
-    youth: "בית ספר / עמותה / תנועת נוער",
-    sponsor: "חסות ומותגים",
-    content_tech: "תוכן, קהילה וטכנולוגיה",
-    pilot: "פיילוט / ניסוי משותף",
-    other: "משהו אחר"
+  var FORM_COPY = {
+    he: {
+      namePh: "שם מלא או שם פרטי",
+      orgPh: "למשל: רכזת נוער ברשות, מייסד סטארטאפ, מורה",
+      contactPh: "טלפון, אימייל או @username בטלגרם",
+      detailsPh: "ספרו בכמה שורות מה בראש שלכם ומה אפשר לבנות ביחד.",
+      typeEmpty: "בחירת נושא…",
+      types: {
+        invest: "השקעה / מענק",
+        youth: "בית ספר / עמותה / תנועת נוער",
+        sponsor: "חסות ומותגים",
+        content_tech: "תוכן, קהילה וטכנולוגיה",
+        pilot: "פיילוט / ניסוי משותף",
+        other: "משהו אחר"
+      },
+      envTg: "ההצעה תישלח ישירות לצוות LEVEXp דרך הבוט.",
+      envHint: "אפשר להעתיק את ההצעה ולשלוח אותה לבוט בטלגרם.",
+      envBrowser: "הדף נפתח בדפדפן רגיל. כדי לשלוח ישירות, אפשר לפתוח אותו מתוך הבוט בטלגרם, או להעתיק את ההצעה ולשלוח אותה לבוט.",
+      summaryTitle: "הצעה לשיתוף פעולה · LEVEXp",
+      summaryName: "שם: ",
+      summaryOrg: "ארגון / תפקיד: ",
+      summaryContact: "איש קשר: ",
+      summaryType: "סוג: ",
+      summaryDetails: "פירוט: ",
+      sentTitle: "ההצעה בדרך אלינו!",
+      sentText: "תודה! ההצעה נשלחה לצוות LEVEXp. החלון ייסגר בעוד רגע.",
+      failTitle: "השליחה לא הצליחה",
+      failText: "לא הצלחנו לשלוח את ההצעה מתוך טלגרם. אפשר להעתיק אותה ולשלוח אותה לבוט של LEVEXp בטלגרם.",
+      readyTitle: "ההצעה מוכנה",
+      readyText: "הדף נפתח מחוץ לטלגרם, ולכן ההצעה לא נשלחה אוטומטית. אפשר להעתיק אותה ולשלוח אותה לבוט של LEVEXp בטלגרם.",
+      copy: "העתקת ההצעה",
+      copied: "הועתק",
+      copyManual: "אפשר לסמן ולהעתיק ידנית מהתיבה",
+      again: "שליחת הצעה נוספת"
+    },
+    ru: {
+      namePh: "Имя или полное имя",
+      orgPh: "Например: школа, организация, учитель",
+      contactPh: "Телефон, почта или Telegram",
+      detailsPh: "Коротко: о чём хотите поговорить и что можно сделать вместе.",
+      typeEmpty: "Выберите тему",
+      types: {
+        invest: "Инвестиция или грант",
+        youth: "Школа, организация или молодёжное движение",
+        sponsor: "Спонсорство и бренды",
+        content_tech: "Контент, сообщество и технологии",
+        pilot: "Пилот или совместная проверка",
+        other: "Другое"
+      },
+      envTg: "Сообщение уйдёт команде LEVEXp через бота.",
+      envHint: "Можно скопировать текст и отправить его боту в Telegram.",
+      envBrowser: "Страница открыта в обычном браузере. Чтобы отправить сразу, откройте её из бота в Telegram, или скопируйте текст и отправьте боту.",
+      summaryTitle: "Сообщение для LEVEXp",
+      summaryName: "Имя: ",
+      summaryOrg: "Организация или роль: ",
+      summaryContact: "Связь: ",
+      summaryType: "Тема: ",
+      summaryDetails: "Текст: ",
+      sentTitle: "Сообщение уже в пути",
+      sentText: "Спасибо. Сообщение ушло команде LEVEXp. Окно скоро закроется.",
+      failTitle: "Отправить не получилось",
+      failText: "Не удалось отправить сообщение из Telegram. Можно скопировать текст и отправить его боту LEVEXp.",
+      readyTitle: "Текст готов",
+      readyText: "Страница открыта вне Telegram, поэтому сообщение не ушло само. Можно скопировать текст и отправить его боту LEVEXp.",
+      copy: "Скопировать текст",
+      copied: "Скопировано",
+      copyManual: "Можно выделить текст и скопировать его вручную.",
+      again: "Написать ещё раз"
+    }
   };
+
+  function formLang() {
+    return document.documentElement.dataset.uiLang === "ru" ? "ru" : "he";
+  }
+  function formCopy() { return FORM_COPY[formLang()]; }
+  function typeLabels() { return formCopy().types; }
+
+  function applyFormLang() {
+    var t = formCopy();
+    var lang = formLang();
+    form.setAttribute("dir", lang === "ru" ? "ltr" : "rtl");
+    field("f-name").placeholder = t.namePh;
+    field("f-org").placeholder = t.orgPh;
+    field("f-contact").placeholder = t.contactPh;
+    details.placeholder = t.detailsPh;
+    var options = typeSelect.options;
+    if (options[0]) options[0].textContent = t.typeEmpty;
+    for (var i = 1; i < options.length; i++) {
+      var key = options[i].value;
+      if (t.types[key]) options[i].textContent = t.types[key];
+    }
+    envNote.textContent = inTelegram ? t.envTg : (tgHint ? t.envHint : t.envBrowser);
+    var copyBtn = document.getElementById("copyBtn");
+    var againBtn = document.getElementById("againBtn");
+    if (copyBtn && copyBtn.textContent !== t.copied && copyBtn.textContent !== t.copyManual) copyBtn.textContent = t.copy;
+    if (againBtn) againBtn.textContent = t.again;
+  }
 
   /* early hint from the head detector: inside Telegram even if telegram-web-app.js failed to load */
   var tgHint = inTelegram || window.__lxInTg === true;
-  envNote.textContent = inTelegram
-    ? "ההצעה תישלח ישירות לצוות LEVEXp דרך הבוט."
-    : tgHint
-    ? "אפשר להעתיק את ההצעה ולשלוח אותה לבוט בטלגרם."
-    : "הדף נפתח בדפדפן רגיל. כדי לשלוח ישירות, אפשר לפתוח אותו מתוך הבוט בטלגרם, או להעתיק את ההצעה ולשלוח אותה לבוט.";
+  applyFormLang();
+  var langBtnForForm = document.getElementById("langToggle");
+  if (langBtnForForm) {
+    langBtnForForm.addEventListener("click", function () { setTimeout(applyFormLang, 0); });
+  }
+  window.lxApplyFormLang = applyFormLang;
 
   details.addEventListener("input", function () { detailsCount.textContent = String(details.value.length); });
 
@@ -2525,12 +2621,12 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
 
   function summaryText(d) {
     return [
-      "הצעה לשיתוף פעולה · LEVEXp",
-      "שם: " + d.name,
-      "ארגון / תפקיד: " + (d.org || "-"),
-      "איש קשר: " + d.contact,
-      "סוג: " + (TYPE_LABELS[d.type] || d.type),
-      "פירוט: " + d.details
+      formCopy().summaryTitle,
+      formCopy().summaryName + d.name,
+      formCopy().summaryOrg + (d.org || "-"),
+      formCopy().summaryContact + d.contact,
+      formCopy().summaryType + (typeLabels()[d.type] || d.type),
+      formCopy().summaryDetails + d.details
     ].join("\n");
   }
 
@@ -2543,18 +2639,20 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     var copy = document.getElementById("copyBtn");
     var ico = successCard.querySelector(".big");
     if (ico) ico.hidden = (mode === "tgerror"); /* no check mark on the failure screen */
+    var t = formCopy();
+    copy.textContent = t.copy;
     if (mode === "telegram") {
-      title.textContent = "ההצעה בדרך אלינו!";
-      text.textContent = "תודה! ההצעה נשלחה לצוות LEVEXp. החלון ייסגר בעוד רגע.";
+      title.textContent = t.sentTitle;
+      text.textContent = t.sentText;
       sum.hidden = true; copy.hidden = true;
     } else if (mode === "tgerror") {
-      title.textContent = "השליחה לא הצליחה";
-      text.textContent = "לא הצלחנו לשלוח את ההצעה מתוך טלגרם. אפשר להעתיק אותה ולשלוח אותה לבוט של LEVEXp בטלגרם.";
+      title.textContent = t.failTitle;
+      text.textContent = t.failText;
       sum.textContent = summaryText(d);
       sum.hidden = false; copy.hidden = false;
     } else {
-      title.textContent = "ההצעה מוכנה";
-      text.textContent = "הדף נפתח מחוץ לטלגרם, ולכן ההצעה לא נשלחה אוטומטית. אפשר להעתיק אותה ולשלוח אותה לבוט של LEVEXp בטלגרם.";
+      title.textContent = t.readyTitle;
+      text.textContent = t.readyText;
       sum.textContent = summaryText(d);
       sum.hidden = false; copy.hidden = false;
     }
@@ -2571,7 +2669,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
       org: field("f-org").value.trim(),
       contact: field("f-contact").value.trim(),
       type: typeSelect.value,
-      type_label: TYPE_LABELS[typeSelect.value] || "",
+      type_label: typeLabels()[typeSelect.value] || "",
       details: details.value.trim()
     };
     if (!validate(d)) { haptic("error"); S("error"); return; }
@@ -2601,11 +2699,11 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
   document.getElementById("copyBtn").addEventListener("click", function () {
     var txt = document.getElementById("successSummary").textContent;
     var btn = this;
-    function done() { btn.textContent = "הועתק"; haptic("success"); S("copy"); }
+    function done() { btn.textContent = formCopy().copied; haptic("success"); S("copy"); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(done, function () { btn.textContent = "אפשר לסמן ולהעתיק ידנית מהתיבה"; });
+      navigator.clipboard.writeText(txt).then(done, function () { btn.textContent = formCopy().copyManual; });
     } else {
-      btn.textContent = "אפשר לסמן ולהעתיק ידנית מהתיבה";
+      btn.textContent = formCopy().copyManual;
     }
   });
 
@@ -2613,7 +2711,7 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     haptic("light"); S("click");
     submitted = false;
     document.getElementById("submitBtn").disabled = false;
-    document.getElementById("copyBtn").textContent = "העתקת ההצעה";
+    document.getElementById("copyBtn").textContent = formCopy().copy;
     successCard.hidden = true;
     formCard.hidden = false;
     if (!inTelegram) form.reset();
@@ -3486,7 +3584,8 @@ input, textarea, select { font-size: 18px !important; padding: 14px 16px !import
     var sfxBtn = document.getElementById("sfxBtn");
     if (sfxBtn) sfxBtn.setAttribute("aria-label", lang === "ru" ? "Звук" : "סאונד");
     var proposalForm = document.getElementById("proposalForm");
-    if (proposalForm) proposalForm.setAttribute("dir", "rtl");
+    if (proposalForm) proposalForm.setAttribute("dir", lang === "ru" ? "ltr" : "rtl");
+    if (window.lxApplyFormLang) window.lxApplyFormLang();
     try { localStorage.setItem("levex_ui_lang", lang); } catch (e) {}
   }
 
